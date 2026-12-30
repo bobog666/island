@@ -2,12 +2,12 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>撐到第幾天</title>
-<meta name="claude:search" content="像素風荒島求生合作遊戲，1 到 4 人一起玩。選獵人、巫醫、工匠或廚師，白天採集、做工具、蓋營火和圍牆，晚上抵擋狼、野豬和劍齒虎，看全隊能撐幾天。有 8 位元音樂和音效。Co-op pixel art island survival game for phones, with four roles, crafting, base building and night raids.">
+<title>原始部落</title>
+<meta name="claude:search" content="像素風荒島求生合作遊戲，1 到 4 人一起玩。選獵人、巫醫、工匠或廚師，白天採集、做工具、蓋營火和圍牆，晚上抵擋狼、野豬和劍齒虎，蓋起文明地標，從石器時代走到青銅時代，還能收服狗狗一起打架。有 8 位元音樂和音效。Co-op pixel art island survival game for phones, with four roles, crafting, five ages, landmarks, farms, tame dogs and night raids.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#176a78">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta property="og:title" content="撐到第幾天｜荒島求生">
+<meta property="og:title" content="原始部落｜荒島求生">
 <meta property="og:description" content="點開就能一起玩，不用安裝、不用登入。">
 <style>
 /* 字型：Cubic 11（俐方體11號）子集。Copyright (c) ACh-K; (c) 2005 M+ FONTS PROJECT; (c) 2002-2004 COZ. Licensed under the SIL Open Font License 1.1: https://scripts.sil.org/OFL  原始檔：https://github.com/ACh-K/Cubic-11 */
@@ -57,7 +57,7 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
 <canvas id="world"></canvas><canvas id="over"></canvas><div id="red"></div>
 
 <main id="home">
-  <header><h1>撐到<br>第幾天</h1><p>荒島求生，1 到 4 人一起玩</p></header>
+  <header><h1>原始<br>部落</h1><p>荒島求生，1 到 4 人一起玩</p></header>
   <section class="box pan gap" id="s-start">
     <label class="gap" style="gap:6px"><span>你的名字</span><input type="text" id="nick" maxlength="8" autocomplete="off" enterkeyhint="done" placeholder="朋友看得到的名字"></label>
     <div class="gap" style="gap:10px"><span>你的專長</span><div id="faces" role="group" aria-label="選專長"></div><div id="roleinfo"></div></div>
@@ -78,6 +78,7 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     <button class="btn hot" id="b-start">出發</button>
     <button class="btn" id="b-back">離開房間</button>
   </section>
+  <section class="box pan" id="growing" hidden style="text-align:center;font-size:20px">正在長出一座島…</section>
 </main>
 
 <style>
@@ -93,12 +94,12 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
 #day{top:calc(8px + var(--sat));left:50%;transform:translateX(-50%);text-align:center;font-size:22px;line-height:1.1;white-space:nowrap}
 #clock{width:104px;height:10px;margin:7px auto 0;box-shadow:0 0 0 2px var(--ink);background:linear-gradient(90deg,#ffd75e 0 66.6%,#3d4f8f 66.6%);position:relative}
 #clock b{position:absolute;top:-4px;width:6px;height:18px;margin-left:-3px;background:#fff7e0;box-shadow:0 0 0 2px var(--ink)}
-#sky{font-size:14px;margin-top:6px}
+#sky{font-size:15px;margin-top:5px;line-height:1.25}#agen{color:#ffd98a}
 #side{position:absolute;right:calc(12px + var(--sar));top:calc(10px + var(--sat));display:grid;justify-items:end;gap:10px}
 #mini{width:88px;height:88px;box-shadow:0 0 0 3px var(--ink);pointer-events:auto}
 #mini.big{width:min(76vw,340px);height:min(76vw,340px)}
 .sq{pointer-events:auto;color:var(--ink);width:44px;height:44px;padding:0;background:var(--cream);box-shadow:inset 0 -4px 0 #d8b67c,0 0 0 3px var(--ink);display:grid;place-items:center;font-size:18px}
-#bag{position:absolute;left:0;right:0;bottom:calc(6px + var(--sab));display:flex;justify-content:center;gap:4px 10px;flex-wrap:wrap;padding:0 12px;color:#fff7e0;font-size:16px;text-shadow:0 2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
+#bag{position:absolute;left:0;right:0;bottom:calc(6px + var(--sab));display:flex;justify-content:center;gap:4px 9px;flex-wrap:wrap;padding:0 8px;color:#fff7e0;font-size:16px;text-shadow:0 2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
 #bag span{display:flex;align-items:center;gap:2px}#bag canvas{width:22px;height:22px}
 #goal{position:absolute;left:50%;transform:translateX(-50%);top:calc(112px + var(--sat));max-width:300px;pointer-events:none;display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 8px;align-items:center;text-align:left;font-size:15px;line-height:1.3;padding:7px 10px 9px 8px;background:#2b1c22e6;color:#fff7e0;box-shadow:0 0 0 2px var(--ink);word-break:keep-all;overflow-wrap:anywhere}
 #goal>canvas{width:30px;height:32px;object-fit:contain}#goal .cost{grid-column:2;font-size:15px}#goal .cost .ok{color:#b8f08a}
@@ -124,8 +125,8 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
 <div id="hud" hidden>
   <div id="pad"><div id="stick"><b></b></div></div>
   <div id="bars" class="t"></div><div id="mates" class="t"></div>
-  <div id="day" class="t"><span id="dayn"></span><div id="clock"><b></b></div><div id="sky"></div></div>
-  <div id="side"><canvas id="mini" width="64" height="64" role="img" aria-label="小地圖"></canvas><button class="sq" id="b-menu" aria-label="選單">選單</button></div>
+  <div id="day" class="t"><span id="dayn"></span><div id="clock"><b></b></div><div id="sky"><span id="agen"></span><span id="wxn"></span></div></div>
+  <div id="side"><canvas id="mini" width="96" height="96" role="img" aria-label="小地圖"></canvas><button class="sq" id="b-menu" aria-label="選單">選單</button></div>
   <button id="goal" type="button"></button><div id="toast" class="pan" role="status"></div>
   <div id="bag"></div>
   <div id="talk" hidden></div>
@@ -141,6 +142,7 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
 .it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--dark);padding:10px;box-shadow:0 0 0 3px var(--ink)}
 .it>canvas{width:44px;height:48px;object-fit:contain}.it h3{font-size:18px}.it p{font-size:14px;color:#e6cba0}
 .cost{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:14px}.cost span{display:flex;align-items:center;gap:3px}.cost canvas{width:20px;height:20px}.cost .no{color:#ff9f8a}
+.it.age{background:#7a3a24;box-shadow:0 0 0 3px var(--ink),0 0 0 6px #ffc94a;margin:3px 3px 4px;grid-template-columns:52px minmax(0,1fr) auto}.it.age>canvas{width:52px;height:64px}.chk{display:grid;gap:1px;font-size:15px;color:#ffcfae}.chk .y{color:#b8f08a}
 .it.top{background:#6b4129;box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--sand);margin:6px 3px 4px}.it.lock{grid-template-columns:minmax(0,1fr);background:none;box-shadow:none;color:#e6cba0;font-size:15px;padding:4px 2px}.sec{font-size:15px;color:#ffd98a;padding-top:4px}
 #intro{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(86vw,340px);padding:16px;text-align:center;z-index:4}#intro>canvas{width:81px;height:108px;margin:-10px auto 0}#intro h2{font-size:28px;color:#ffd98a}#intro #roleinfo2{text-align:left}
 #veil{position:absolute;inset:0;background:#2b1c22b8;display:grid;place-items:center;padding:16px;overflow-y:auto}
@@ -158,15 +160,15 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
 /* 荒島規則：地圖、採集、合成、野獸、天氣。只處理資料，不碰畫面。
    S＝存檔內容（可直接轉成 JSON）；R＝執行時的包裝 {S, M(地圖), ev(事件), 變更紀錄} */
 (function (root) {
-  const N = 64, DAY = 140, LEN = 210;            // 一天 210 秒：前 140 秒白天，後 70 秒夜晚
-  const REACH = 1.45, MAXP = 4, CAP = 60;         // 每種東西最多放 60 個
+  const N = 96, DAY = 140, LEN = 210;            // 一天 210 秒：前 140 秒白天，後 70 秒夜晚
+  const REACH = 1.45, MAXP = 4;
 
   const ITEM = {
-    wood: '木頭', stone: '石頭', hide: '獸皮', berry: '莓果', coco: '椰子',
-    water: '淨水', meat: '生肉', fish: '生魚', steak: '烤肉', grill: '烤魚',
+    wood: '木頭', stone: '石頭', hide: '獸皮', seed: '種子', clay: '陶土', copper: '銅礦', berry: '莓果', coco: '椰子',
+    water: '淨水', meat: '生肉', fish: '生魚', steak: '烤肉', grill: '烤魚', yam: '地瓜', egg: '雞蛋',
   };
   const FOOD = { // 飽、水、血
-    berry: [9, 5, 0], coco: [12, 28, 0], water: [0, 45, 0], steak: [42, 0, 4], grill: [32, 4, 3], fish: [8, 0, -4], meat: [10, 0, -6],
+    berry: [9, 5, 0], coco: [12, 28, 0], water: [0, 45, 0], steak: [42, 0, 4], grill: [32, 4, 3], yam: [34, 6, 0], egg: [18, 0, 3], fish: [8, 0, -4], meat: [10, 0, -6],
   };
   const COOKED = { meat: 'steak', fish: 'grill' };
   const NODE = [null,
@@ -177,33 +179,66 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     { n: '樹枝', hp: 1, give: ['wood', 2], back: 2 },
     { n: '漂流木', hp: 1, give: ['wood', 2], back: 1 },
     { n: '碎石', hp: 1, give: ['stone', 2], back: 3 },
+    { n: '野穀', hp: 1, give: ['seed', 2], back: 2, age: 2 },
+    { n: '陶土', hp: 2, give: ['clay', 3], back: 3, age: 3 },
+    { n: '銅礦', hp: 5, need: 'pick', give: ['copper', 4], back: 5, solid: 1, age: 4 },
   ];
-  /* t＝工具（全隊共用），s＝建築（要擺到地上）。材料只有木頭、石頭、獸皮，每樣最多用兩種。
-     solid：1＝都擋住，2＝只擋野獸（人可以翻過去）；at＝第幾批解鎖 */
+  /* t＝工具（全隊共用），s＝建築（要擺到地上），at＝哪個時代學會。每樣最多用兩種材料。
+     solid：1＝都擋住，2＝只擋野獸（人可以翻過去）；g＝分類（tool 工具、war 防禦、home 村落、mark 地標） */
   const MAKE = {
+    // 石器時代：木頭、石頭
     axe: { t: 1, at: 0, n: '石斧', d: '可以砍樹，木頭變多', c: { wood: 2, stone: 2 } },
-    fire: { s: 1, at: 0, n: '營火', d: '取暖、烤食物，野獸靠近會變慢', c: { wood: 5 }, hp: 120, solid: 1 },
-    spear: { t: 1, at: 1, n: '石矛', d: '攻擊力加倍，也能在淺灘叉魚', c: { wood: 4, stone: 2 } },
-    hut: { s: 1, at: 1, n: '草棚', d: '擋雨擋風，晚上待在裡面會回血', c: { wood: 10 }, hp: 90 },
-    rain: { s: 1, at: 2, n: '集水器', d: '自己積乾淨的水，下雨更快', c: { wood: 8 }, hp: 50, solid: 1 },
-    wall: { s: 1, at: 2, n: '木牆', d: '野獸過不來，人可以翻過去', c: { wood: 3 }, hp: 75, solid: 2, fix: 'wood' },
-    pick: { t: 1, at: 2, n: '石鎬', d: '可以挖大岩石，石頭變多', c: { wood: 3, stone: 5 } },
-    trap: { s: 1, at: 3, n: '尖刺陷阱', d: '野獸踩到會受傷，可用八次', c: { wood: 3, stone: 3 }, hp: 8 },
-    torch: { t: 1, at: 3, n: '火把', d: '晚上看得更遠，也比較不冷', c: { wood: 6 } },
-    coat: { t: 1, at: 4, n: '獸皮衣', d: '全隊更保暖，受傷減少', c: { hide: 8 } },
-    bow: { t: 1, at: 4, n: '獵弓', d: '遠遠就能射中野獸', c: { wood: 8, hide: 4 } },
-    basket: { s: 1, at: 4, n: '魚簍', d: '放在淺灘，會自己抓魚', c: { wood: 8 }, hp: 50, solid: 1, wet: 1 },
-    swall: { s: 1, at: 5, n: '石牆', d: '比木牆耐打很多', c: { stone: 6 }, hp: 200, solid: 2, fix: 'stone' },
-    fang: { t: 1, at: 5, n: '獵王矛', d: '最強的近身武器', c: { stone: 15, hide: 12 }, need: 'spear' },
+    fire: { s: 1, at: 0, g: 'home', n: '營火', d: '取暖、烤食物，野獸靠近會變慢', c: { wood: 5 }, hp: 120, solid: 1 },
+    spear: { t: 1, at: 0, n: '石矛', d: '攻擊力加倍，也能在淺灘叉魚', c: { wood: 4, stone: 2 } },
+    hut: { s: 1, at: 0, g: 'home', n: '草棚', d: '擋雨擋風，晚上待在裡面會回血', c: { wood: 10 }, hp: 90 },
+    rain: { s: 1, at: 0, g: 'home', n: '接水葉', d: '自己積乾淨的水，下雨更快', c: { wood: 8 }, hp: 50, solid: 1 },
+    // 部落時代：獸皮
+    pick: { t: 1, at: 1, n: '石鎬', d: '可以挖大岩石，石頭變多', c: { wood: 3, stone: 5 } },
+    wall: { s: 1, at: 1, g: 'war', n: '尖木牆', d: '野獸過不來，人可以翻過去', c: { wood: 3 }, hp: 75, solid: 2, fix: 'wood' },
+    coat: { t: 1, at: 1, n: '獸皮衣', d: '全隊更保暖，受傷減少', c: { hide: 5 } },
+    tent: { s: 1, at: 1, g: 'home', n: '獸皮帳篷', d: '昏倒的人會在這裡提早醒來', c: { wood: 8, hide: 3 }, hp: 120 },
+    bow: { t: 1, at: 1, n: '獵弓', d: '遠遠就能射中野獸', c: { wood: 8, hide: 3 } },
+    torch: { t: 1, at: 1, n: '火把', d: '晚上看得更遠，也比較不冷', c: { wood: 6 } },
+    trap: { s: 1, at: 1, g: 'war', n: '尖刺陷阱', d: '野獸踩到會受傷，可用十次', c: { wood: 3, stone: 3 }, hp: 10 },
+    // 農耕時代：種子
+    farm: { s: 1, at: 2, g: 'home', n: '地瓜田', d: '會自己長，長好就能收成', c: { wood: 3, seed: 3 }, hp: 40 },
+    coop: { s: 1, at: 2, g: 'home', n: '雞圍欄', d: '養雞，每隔一陣子有雞蛋', c: { wood: 10, seed: 4 }, hp: 70, solid: 1 },
+    basket: { s: 1, at: 2, g: 'home', n: '魚簍', d: '放在淺灘，會自己抓魚', c: { wood: 8 }, hp: 50, solid: 1, wet: 1 },
+    tower: { s: 1, at: 2, g: 'war', n: '瞭望箭塔', d: '自動射附近的野獸', c: { wood: 14, stone: 4 }, hp: 120, solid: 1, fix: 'wood' },
+    shield: { t: 1, at: 2, n: '獸皮盾', d: '全隊受傷再減少', c: { wood: 8, hide: 5 } },
+    well: { s: 1, at: 2, g: 'home', n: '石井', d: '一直有乾淨的水', c: { stone: 12, wood: 4 }, hp: 150, solid: 1 },
+    road: { s: 1, at: 2, g: 'home', n: '石板路', d: '走在上面會變快', c: { stone: 1 }, hp: 40 },
+    // 陶器時代：陶土
+    kiln: { s: 1, at: 3, g: 'home', n: '陶窯', d: '燒出陶甕，背包每樣可以放 100 個', c: { clay: 8, stone: 8 }, hp: 160, solid: 1 },
+    bwall: { s: 1, at: 3, g: 'war', n: '土磚牆', d: '比尖木牆耐打很多', c: { clay: 2, stone: 3 }, hp: 210, solid: 2, fix: 'stone' },
+    house: { s: 1, at: 3, g: 'home', n: '泥屋', d: '不冷、回血快，昏倒的人很快醒來', c: { clay: 8, wood: 12 }, hp: 260 },
+    sling: { s: 1, at: 3, g: 'war', n: '投石台', d: '自動丟石頭，砸傷一整群野獸', c: { wood: 14, stone: 16 }, hp: 170, solid: 1, fix: 'stone' },
+    helm: { t: 1, at: 3, n: '獸骨頭盔', d: '全隊受傷再減少', c: { hide: 8, clay: 4 } },
+    // 青銅時代：銅礦
+    sword: { t: 1, at: 4, n: '青銅劍', d: '最強的近身武器', c: { copper: 8, wood: 4 } },
+    baxe: { t: 1, at: 4, n: '青銅斧鎬', d: '砍樹挖礦快一倍', c: { copper: 6, wood: 4 } },
+    armor: { t: 1, at: 4, n: '青銅甲', d: '全隊受傷大幅減少', c: { copper: 10, hide: 6 } },
+    cwall: { s: 1, at: 4, g: 'war', n: '銅刺牆', d: '最硬的牆，撞上來的野獸會受傷', c: { copper: 2, stone: 4 }, hp: 330, solid: 2, fix: 'stone' },
+    brazier: { s: 1, at: 4, g: 'home', n: '祭火台', d: '永遠不會熄的大火堆', c: { copper: 6, wood: 10 }, hp: 300, solid: 1 },
+    // 文明地標：蓋好就進入下一個時代
+    totem: { s: 1, at: 0, g: 'mark', n: '圖騰柱', d: '旁邊的隊友攻擊更強', c: { wood: 15, stone: 8 }, hp: 400, solid: 1 },
+    stones: { s: 1, at: 1, g: 'mark', n: '巨石陣', d: '旁邊的隊友會一直回血', c: { stone: 24, wood: 10 }, hp: 600, solid: 1 },
+    barn: { s: 1, at: 2, g: 'mark', n: '祖靈穀倉', d: '田、雞、魚、水都產得更快', c: { wood: 30, seed: 10 }, hp: 500, solid: 1 },
+    forge: { s: 1, at: 3, g: 'mark', n: '大熔爐', d: '全隊的武器都更強', c: { stone: 30, clay: 14 }, hp: 600, solid: 1 },
+    temple: { s: 1, at: 4, g: 'mark', n: '祖靈神殿', d: '附近的野獸變慢，隊友一直回血', c: { stone: 40, copper: 18 }, hp: 900, solid: 1 },
   };
-  const STAGE = [ // 每一批的解鎖條件，和還沒解鎖時的說明
-    [() => true, ''],
-    [(S) => S.tech.axe && S.did.fire, '做好石斧、蓋好營火，就會學到新東西'],
-    [(S) => S.tech.spear && S.did.hut, '做好石矛、蓋好草棚，就會學到新東西'],
-    [(S) => S.tech.pick && S.day >= 3, '有石鎬，而且撐到第 3 天，就會學到新東西'],
-    [(S) => S.day >= 4, '撐到第 4 天，就會學到新東西'],
-    [(S) => S.day >= 6 && (S.tech.coat || S.tech.bow), '有獸皮衣或獵弓，而且撐到第 6 天，就會學到新東西'],
+  /* 文明：每個時代有一座地標，先達成 need 的條件才能蓋；day3＝撐到第 3 天 */
+  const AGE = [
+    { n: '石器時代', mark: 'totem', need: ['axe', 'fire', 'spear', 'hut'] },
+    { n: '部落時代', mark: 'stones', need: ['pick', 'coat', 'tent', 'day3'], mat: 'hide' },
+    { n: '農耕時代', mark: 'barn', need: ['farm', 'coop', 'tower', 'day5'], mat: 'seed' },
+    { n: '陶器時代', mark: 'forge', need: ['kiln', 'house', 'bwall', 'day7'], mat: 'clay' },
+    { n: '青銅時代', mark: 'temple', need: ['sword', 'armor', 'brazier', 'day10'], mat: 'copper' },
+    { n: '祖靈時代', mark: '', need: [] },
   ];
+  const met = (S, x) => (x.slice(0, 3) === 'day' ? S.day >= +x.slice(3) : !!(S.tech[x] || S.did[x]));
+  const ROOF = { hut: 1.1, tent: 1.6, house: 2.6 }, LIMIT = { rain: 5, well: 6, basket: 3, coop: 3, farm: 1 }, RATE = { rain: 0.022, well: 0.08, basket: 0.018, coop: 0.017, farm: 0.0125 }, YIELD = { rain: ['water', 1], well: ['water', 1], basket: ['fish', 1], coop: ['egg', 1], farm: ['yam', 4] };
+  const cap = (S) => (S.did.kiln ? 100 : 60);
   /* 專長：角色編號就是專長編號 */
   const ROLE = [
     { n: '獵人', p: '攻擊力特別高，打獵多拿一份', s: '戰吼', d: '嚇呆附近所有野獸', cd: 35 },
@@ -218,6 +253,7 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     wolf: { n: '狼', hp: 24, v: 3.3, r: 0.32, dmg: 8, give: ['hide', 1], more: ['meat', 1], cost: 1 },
     boar: { n: '野豬', hp: 60, v: 2.6, r: 0.4, dmg: 13, smash: 2, give: ['hide', 2], more: ['meat', 3], cost: 2.2 },
     saber: { n: '劍齒虎', hp: 190, v: 3.7, r: 0.5, dmg: 21, smash: 1.6, give: ['hide', 6], more: ['meat', 5], cost: 5 },
+    dog: { n: '狗狗', hp: 60, v: 4.6, r: 0.28, dmg: 7, calm: 1, cost: 0 },
     mammoth: { n: '猛瑪象', hp: 420, v: 1.7, r: 0.8, dmg: 26, smash: 5, give: ['hide', 12], more: ['meat', 12], cost: 11 },
   };
 
@@ -238,7 +274,7 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     const t = new Uint8Array(N * N), n = new Uint8Array(N * N), at = (x, y) => y * N + x;
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const nx = ((x + 0.5) / N) * 2 - 1, ny = ((y + 0.5) / N) * 2 - 1, r = Math.hypot(nx, ny);
-      const e = fbm(x / 11, y / 11, seed) * 0.85 + 0.42 - r * r * 1.15, w = fbm(x / 8 + 50, y / 8, seed + 9), q = fbm(x / 9, y / 9 + 80, seed + 21);
+      const e = fbm(x / 14, y / 14, seed) * 0.85 + 0.42 - r * r * 1.15, w = fbm(x / 8 + 50, y / 8, seed + 9), q = fbm(x / 9, y / 9 + 80, seed + 21);
       let k = e < 0.2 ? DEEP : e < 0.28 ? WET : e < 0.38 ? SAND : w > 0.54 ? WOODS : GRASS;
       if (e > 0.46 && q > 0.63) k = ROCKY;
       if (e > 0.44 && q < 0.3) k = POND;
@@ -257,7 +293,7 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     // 沙灘不能緊貼池塘旁邊消失：池塘邊補草
     const ponds = []; for (let k = 0; k < N * N; k++) if (t[k] === POND) ponds.push(k);
     const rocks = t.filter((k) => k === ROCKY).length, dry = best.filter((k) => t[k] > WET).length;
-    if (ponds.length < 8 || rocks < 45 || dry < 950) return null;
+    if (ponds.length < 24 || rocks < 130 || dry < 2300) return null;
     // 起點：沙灘上、離淡水不遠
     let sp = null, sc = 1e9;
     for (const k of best) if (t[k] === SAND) {
@@ -268,8 +304,8 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     }
     const R = rng(seed ^ 0x5bd1);
     const TABLE = {
-      [WOODS]: [[1, 0.2], [3, 0.05], [5, 0.055], [7, 0.012]], [GRASS]: [[1, 0.04], [3, 0.03], [5, 0.04], [7, 0.028]],
-      [SAND]: [[2, 0.055], [6, 0.075], [7, 0.05]], [ROCKY]: [[4, 0.24], [7, 0.12], [1, 0.02]],
+      [WOODS]: [[1, 0.2], [3, 0.05], [5, 0.055], [7, 0.012]], [GRASS]: [[1, 0.04], [3, 0.03], [5, 0.04], [7, 0.028], [8, 0.02], [9, 0.006]],
+      [SAND]: [[2, 0.055], [6, 0.075], [7, 0.05], [9, 0.035]], [ROCKY]: [[4, 0.2], [7, 0.11], [1, 0.02], [10, 0.06]],
     };
     for (let k = 0; k < N * N; k++) {
       const row = TABLE[t[k]]; if (!row) continue;
@@ -282,8 +318,8 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
   /* ---------- 建立與查詢 ---------- */
   function fresh(seed) {
     return {
-      v: 2, gid: Math.floor(Math.random() * 1e9), seed, ph: 'play', day: 1, t: 0, pz: '', wx: { k: 0, a: 0, b: 0 },
-      nd: {}, st: [], id: 1, did: {}, stage: 0, inv: { wood: 0, stone: 0, hide: 0, berry: 0, coco: 2, water: 0, meat: 0, fish: 0, steak: 0, grill: 0 },
+      v: 3, gid: Math.floor(Math.random() * 1e9), seed, ph: 'play', day: 1, t: 0, pz: '', wx: { k: 0, a: 0, b: 0 },
+      nd: {}, st: [], id: 1, did: {}, age: 0, inv: { wood: 0, stone: 0, hide: 0, berry: 0, coco: 2, water: 0, meat: 0, fish: 0, steak: 0, grill: 0, seed: 0, clay: 0, copper: 0, yam: 0, egg: 0 },
       tech: {}, pl: [], mob: [], raid: [], fa: 3, boss: '',
     };
   }
@@ -293,8 +329,10 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     return R;
   }
   const say = (R, kind, x, y, val, who) => { R.ev.push([kind, +x.toFixed(2), +y.toFixed(2), val === undefined ? 0 : val, who || '']); };
-  const lit = (q) => q.k === 'fire' && q.f > 0;
-  const nodeAt = (R, k) => { const id = R.M.n[k]; if (!id) return 0; const q = R.S.nd[k]; return q && q[0] <= 0 && !NODE[id].stay ? 0 : id; };
+  const isFire = (q) => q.k === 'fire' || q.k === 'brazier', lit = (q) => (q.k === 'fire' && q.f > 0) || q.k === 'brazier', warmR = (q) => (q.k === 'brazier' ? 5 : 3.3);
+  const has = (S, k) => !!S.did[k] && S.st.some((q) => q.k === k && !(q.p < 1)); // 地標還站著才有效果
+  const near = (S, k, o, r) => S.st.some((q) => q.k === k && !(q.p < 1) && Math.hypot(q.x + 0.5 - o.x, q.y + 0.5 - o.y) < r);
+  const nodeAt = (R, k) => { const id = R.M.n[k]; if (!id || NODE[id].age > R.S.age || R.grid.has(k)) return 0; const q = R.S.nd[k]; return q && q[0] <= 0 && !NODE[id].stay ? 0 : id; };
   const empty = (R, k) => { const q = R.S.nd[k]; return !!q && q[0] <= 0; };
   const isNight = (S) => S.t >= DAY;
   const weather = (S) => (S.wx.k && S.t >= S.wx.a && S.t < S.wx.b ? S.wx.k : 0);
@@ -337,15 +375,16 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     for (const Q of S.pl) if (Q !== P && Q.on && Q.dn > 0) offer({ k: 'rev', o: Q }, Q.x, Q.y, 1.5, -4);
     if (best) return best;
     const reach = S.tech.bow ? 5.6 : S.tech.spear ? 1.9 : 1.5;
-    for (const m of S.mob) if (m.md !== 2) offer({ k: 'mob', o: m }, m.x, m.y, (MOB[m.k].calm ? Math.min(reach, 4) : reach) + MOB[m.k].r, MOB[m.k].calm ? -0.6 : -3);
-    if (best && !MOB[best.o.k].calm) return best;
+    const mine = S.mob.some((m) => m.own === P.id);
+    for (const m of S.mob) if (m.k === 'dog') { if (!m.own && !mine) offer({ k: 'dog', o: m }, m.x, m.y, 2, -1.2); } else if (m.md !== 2) offer({ k: 'mob', o: m }, m.x, m.y, (MOB[m.k].calm ? Math.min(reach, 4) : reach) + MOB[m.k].r, MOB[m.k].calm ? -0.6 : -3);
+    if (best && best.k === 'mob' && !MOB[best.o.k].calm) return best;
     const cx = Math.floor(P.x), cy = Math.floor(P.y);
     for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) {
       const x = cx + i, y = cy + j; if (x < 0 || y < 0 || x >= N || y >= N) continue;
       const k = y * N + x, q = R.grid.get(k), id = nodeAt(R, k);
       if (q) {
-        const use = q.k === 'fire' || (q.k === 'rain' && q.f >= 1) || (q.k === 'basket' && q.f >= 1) || (MAKE[q.k].fix && q.h < MAKE[q.k].hp - 5);
-        if (use) offer({ k: 'st', o: q }, x + 0.5, y + 0.5, REACH, 0);
+        const use = q.p < 1 || q.k === 'fire' || (q.k === 'brazier' && cookable(S, q)) || (YIELD[q.k] && q.f >= 1) || (MAKE[q.k].fix && q.h < MAKE[q.k].hp - 5);
+        if (use) offer({ k: 'st', o: q }, x + 0.5, y + 0.5, REACH, q.p < 1 ? -0.5 : q.k !== 'fire' || cookable(S, q) ? 0 : q.f > 60 ? 0.95 : q.f > 30 ? 0.4 : -0.3); // 火還旺時，先撿旁邊的東西
       } else if (id && !empty(R, k)) offer({ k: 'nd', i: k, id }, x + 0.5, y + 0.5, REACH, 0);
       else if (R.M.t[k] === POND && P.wa < 97) offer({ k: 'pond' }, x + 0.5, y + 0.5, 1.35, 0.35);
       else if (R.M.t[k] === WET && S.tech.spear && !best) offer({ k: 'fish' }, x + 0.5, y + 0.5, 1.1, 1.4);
@@ -354,29 +393,35 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
   }
   const verb = (R, T) => {
     if (!T) return '';
-    if (T.k === 'rev') return '救人'; if (T.k === 'mob') return '攻擊'; if (T.k === 'pond') return '喝水'; if (T.k === 'fish') return '叉魚';
-    if (T.k === 'nd') return { 1: '砍樹', 2: '採椰子', 3: '採莓果', 4: '挖石', 5: '撿樹枝', 6: '撿木頭', 7: '撿石頭' }[T.id];
-    const q = T.o; if (q.k === 'rain') return '裝水'; if (q.k === 'basket') return '收魚';
-    if (q.k === 'fire') return cookable(R.S, q) ? '烤食物' : '添柴';
+    if (T.k === 'rev') return '救人'; if (T.k === 'dog') return '餵肉'; if (T.k === 'mob') return '攻擊'; if (T.k === 'pond') return '喝水'; if (T.k === 'fish') return '叉魚';
+    if (T.k === 'nd') return { 1: '砍樹', 2: '採椰子', 3: '採莓果', 4: '挖石', 5: '撿樹枝', 6: '撿木頭', 7: '撿石頭', 8: '採種子', 9: '挖陶土', 10: '挖銅礦' }[T.id];
+    const q = T.o; if (q.p < 1) return '動手蓋'; if (YIELD[q.k]) return { rain: '裝水', well: '打水', basket: '收魚', coop: '撿雞蛋', farm: '收成' }[q.k];
+    if (isFire(q)) return cookable(R.S, q) ? '烤食物' : '添柴';
     return '修理';
   };
-  const cookable = (S, q) => (q.f > 25 || (q.f > 0 && !S.inv.wood)) && q.c.length < 3 && (S.inv.meat > 0 || S.inv.fish > 0);
+  const cookable = (S, q) => (q.k === 'brazier' || q.f > 25 || (q.f > 0 && !S.inv.wood)) && q.c.length < 3 && (S.inv.meat > 0 || S.inv.fish > 0);
 
   function give(R, P, item, n, x, y) {
-    const I = R.S.inv, k = Math.min(n, Math.max(0, CAP - I[item])); if (P) P.s.g += k; if (!k) { say(R, 'full', x, y, item, P && P.id); return; }
+    const I = R.S.inv, k = Math.min(n, Math.max(0, cap(R.S) - I[item])); if (P) P.s.g += k; if (!k) { say(R, 'full', x, y, item, P && P.id); return; }
     I[item] += k; R.di = true; say(R, 'get', x, y, item + ':' + k, P && P.id);
   }
-  const attack = (S, P) => (S.tech.fang ? 19 : S.tech.spear ? 11 : S.tech.axe ? 6 : 4) * (P.c === HUNT ? 1.4 : 1);
+  const power = (S, P) => (P.c === HUNT ? 1.4 : 1) * (near(S, 'totem', P, 6) ? 1.2 : 1) * (has(S, 'forge') ? 1.25 : 1);
+  const attack = (S, P) => (S.tech.sword ? 20 : S.tech.spear ? 11 : S.tech.axe ? 6 : 4) * power(S, P);
   const cost = (key, P) => { const D = MAKE[key], c = {}; for (const m in D.c) c[m] = D.s && P && P.c === BUILD ? Math.ceil((D.c[m] * 2) / 3) : D.c[m]; return c; };
-  const open = (S, key) => !!MAKE[key] && MAKE[key].at <= S.stage;
+  const open = (S, key) => { const D = MAKE[key]; return !!D && (D.g === 'mark' ? D.at === S.age && AGE[S.age].need.every((x) => met(S, x)) && !S.st.some((q) => q.k === key) : D.at <= S.age); };
 
   function use(R, P) {
     const S = R.S, T = target(R, P); P.cd = 0.45;
     if (!T) return;
     if (T.k === 'rev') { P.cd = 0; return; }
+    if (T.k === 'dog') {
+      const m = T.o; P.cd = 0.8; const f = S.inv.meat >= 2 ? 'meat' : S.inv.steak >= 1 ? 'steak' : '';
+      if (!f) { say(R, 'bad', P.x, P.y, '要 2 個生肉或 1 個烤肉才能收服', P.id); return; }
+      S.inv[f] -= f === 'meat' ? 2 : 1; R.di = true; m.own = P.id; m.h = MOB.dog.hp; m.zz = 0; say(R, 'tame', m.x, m.y, 0, P.id); return;
+    }
     if (T.k === 'mob') {
       const m = T.o, far = T.d > 2 + MOB[m.k].r; if (far) P.cd = 0.75;
-      const dmg = Math.round(far ? 9 * (P.c === HUNT ? 1.4 : 1) : attack(S, P));
+      const dmg = Math.round(far ? (S.age >= 4 ? 14 : 9) * power(S, P) : attack(S, P));
       if (far) say(R, 'arrow', P.x, P.y, m.x.toFixed(1) + ':' + m.y.toFixed(1), P.id);
       m.h -= dmg; m.mad = 8; say(R, 'hit', m.x, m.y, dmg + ':' + m.i, P.id);
       const D = MOB[m.k], a = Math.hypot(m.x - P.x, m.y - P.y) || 1;
@@ -390,19 +435,22 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     if (T.k === 'nd') {
       const D = NODE[T.id], k = T.i;
       if (D.need && !S.tech[D.need]) { P.cd = 0.9; say(R, 'bad', P.x, P.y, D.need === 'axe' ? '要先做石斧才能砍樹' : '要先做石鎬才能挖岩石', P.id); return; }
-      const q = S.nd[k] || (S.nd[k] = [D.hp, 0]); q[0]--; R.dn.add(k); say(R, 'chop', T.x, T.y, T.id, P.id);
-      if (q[0] <= 0) { const food = T.id === 2 || T.id === 3; q[1] = S.day + D.back; give(R, P, D.give[0], D.give[1] + (food ? (P.c === COOK ? 2 : 0) : P.c === BUILD ? 1 : 0), T.x, T.y); if (T.id === 1 || T.id === 4) say(R, 'fell', T.x, T.y, T.id, P.id); }
+      const q = S.nd[k] || (S.nd[k] = [D.hp, 0]); q[0] -= S.tech.baxe ? 2 : 1; R.dn.add(k); say(R, 'chop', T.x, T.y, T.id, P.id);
+      if (q[0] <= 0) { const food = T.id === 2 || T.id === 3; q[1] = S.day + D.back; give(R, P, D.give[0], D.give[1] + (food ? (P.c === COOK ? 2 : 0) : P.c === BUILD ? 1 : 0), T.x, T.y); if (T.id === 1 || T.id === 4 || T.id === 10) say(R, 'fell', T.x, T.y, T.id, P.id); }
       return;
     }
     if (T.k === 'pond') { P.wa = Math.min(100, P.wa + 18); hurt(R, P, 1.5, 1); say(R, 'drink', T.x, T.y, 0, P.id); return; }
     if (T.k === 'fish') { P.cd = 1.3; const ok = Math.random() < 0.45; say(R, 'splash', T.x, T.y, 0, P.id); if (ok) give(R, P, 'fish', 1, T.x, T.y); return; }
     const q = T.o;
-    if (q.k === 'fire') {
+    if (q.p < 1) { // 地標要大家一起動手蓋
+      q.p = Math.min(1, q.p + (P.c === BUILD ? 0.055 : 0.03)); R.ds.add(q.i); say(R, 'hammer', T.x, T.y, Math.round(q.p * 100), P.id); if (q.p >= 1) ageUp(R, q); return;
+    }
+    if (isFire(q)) {
       if (cookable(S, q)) { const raw = S.inv.meat > 0 ? 'meat' : 'fish'; S.inv[raw]--; q.c.push([raw, 5, P.c === COOK ? 2 : 1]); R.di = true; R.ds.add(q.i); say(R, 'cook', T.x, T.y, raw, P.id); }
       else if (q.f > 88) { P.cd = 0.9; say(R, 'bad', P.x, P.y, '火已經很旺了', P.id); }
       else if (S.inv.wood > 0) { S.inv.wood--; q.f = Math.min(100, q.f + 22); R.di = true; R.ds.add(q.i); say(R, 'fuel', T.x, T.y, 0, P.id); }
       else { P.cd = 0.9; say(R, 'bad', P.x, P.y, '沒有木頭可以添', P.id); }
-    } else if (q.k === 'rain' || q.k === 'basket') { q.f--; R.ds.add(q.i); give(R, P, q.k === 'rain' ? 'water' : 'fish', 1, T.x, T.y); }
+    } else if (YIELD[q.k] && q.f >= 1) { const Y = YIELD[q.k]; q.f = q.k === 'farm' ? 0 : q.f - 1; R.ds.add(q.i); give(R, P, Y[0], Y[1] + (P.c === COOK && Y[0] !== 'water' ? 1 : 0), T.x, T.y); say(R, 'reap', T.x, T.y, q.k, P.id); }
     else {
       const m = MAKE[q.k].fix;
       if (S.inv[m] > 0) { S.inv[m]--; q.h = Math.min(MAKE[q.k].hp, q.h + 30); R.di = true; R.ds.add(q.i); say(R, 'fix', T.x, T.y, 0, P.id); }
@@ -410,11 +458,15 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     }
   }
 
+  function ageUp(R, q) {
+    const S = R.S; S.did[q.k] = 1; S.age = Math.min(AGE.length - 1, MAKE[q.k].at + 1); R.di = true; say(R, 'age', q.x + 0.5, q.y + 0.5, S.age);
+    S.pl.forEach((P) => { if (P.on && !P.dead) slide(R, P, 0, 0, 0.27); });
+  }
   const can = (S, key, P) => { const D = MAKE[key]; if (!D || !open(S, key) || (D.t && S.tech[key]) || (D.need && !S.tech[D.need])) return false; const c = cost(key, P); return Object.keys(c).every((m) => S.inv[m] >= c[m]); };
   function spot(R, P, key) { // 要蓋的格子，不能蓋就回傳 null
     const [dx, dy] = DIR[P.d], x = Math.floor(P.x + dx * 0.95), y = Math.floor(P.y + dy * 0.95), k = y * N + x, t = R.M.t[k];
     const okT = MAKE[key].wet ? t === WET : t >= SAND && t !== POND, id = nodeAt(R, k);
-    const ok = okT && !R.grid.get(k) && !(id && NODE[id].solid) &&
+    const ok = okT && !R.grid.get(k) && !(id && NODE[id].solid && MAKE[key].g !== 'mark') &&
       !(MAKE[key].solid === 1 && R.S.pl.some((Q) => upright(Q) && Math.abs(Q.x - x - 0.5) < 0.72 && Math.abs(Q.y - y - 0.5) < 0.72 && Q !== P));
     return { x, y, ok };
   }
@@ -429,9 +481,9 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
       pay(R, a[1], P); S.tech[a[1]] = 1; P.s.b++; say(R, 'made', P.x, P.y, a[1], P.id);
     } else if (a[0] === 'build' && MAKE[a[1]] && MAKE[a[1]].s && can(S, a[1], P)) {
       const q = spot(R, P, a[1]); if (!q.ok) { say(R, 'bad', P.x, P.y, MAKE[a[1]].wet ? '魚簍要放在淺灘' : '這裡放不下', P.id); return; }
-      pay(R, a[1], P); S.did[a[1]] = 1; const k = q.y * N + q.x;
-      if (nodeAt(R, k)) { S.nd[k] = [0, 1e6]; R.dn.add(k); }
-      const o = { i: S.id++, k: a[1], x: q.x, y: q.y, h: MAKE[a[1]].hp, f: a[1] === 'fire' ? 45 : 0, c: [] };
+      pay(R, a[1], P); const k = q.y * N + q.x, mark = MAKE[a[1]].g === 'mark'; if (!mark) S.did[a[1]] = 1;
+      const clear = (j) => { if (R.M.n[j] && !R.grid.has(j)) { S.nd[j] = [0, 1e6]; R.dn.add(j); } }; if (mark) for (let j = -2; j <= 1; j++) for (let i = -1; i <= 1; i++) clear(k + j * N + i); else clear(k);
+      const o = { i: S.id++, k: a[1], x: q.x, y: q.y, h: MAKE[a[1]].hp, f: a[1] === 'fire' ? 45 : 0, c: [] }; if (mark) o.p = 0;
       S.st.push(o); R.grid.set(k, o); R.ds.add(o.i); P.s.b++; say(R, 'built', q.x + 0.5, q.y + 0.5, a[1], P.id);
       if (MAKE[a[1]].solid === 1) slide(R, P, 0, 0, 0.27);
     } else if (a[0] === 'eat') {
@@ -442,13 +494,13 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     } else if (a[0] === 'skill') skill(R, P);
     else if (a[0] === 'raze') { // 拆掉面前的建築，還一半材料
       const [dx, dy] = DIR[P.d], q = R.grid.get(Math.floor(P.y + dy * 0.95) * N + Math.floor(P.x + dx * 0.95));
-      if (!q) { say(R, 'bad', P.x, P.y, '面前沒有建築', P.id); return; }
+      if (!q) { say(R, 'bad', P.x, P.y, '面前沒有建築', P.id); return; } if (MAKE[q.k].g === 'mark') { say(R, 'bad', P.x, P.y, '地標不能拆', P.id); return; }
       for (const m in MAKE[q.k].c) S.inv[m] += Math.floor(MAKE[q.k].c[m] / 2); R.di = true; wreck(R, q, 1);
     }
   }
   function best(S, P) { // 自動挑現在最需要的
     const thirsty = P.wa < P.fo, I = S.inv;
-    const list = thirsty ? ['water', 'coco', 'berry'] : ['steak', 'grill', 'berry', 'coco'];
+    const list = thirsty ? ['water', 'coco', 'berry'] : ['yam', 'steak', 'grill', 'egg', 'berry', 'coco'];
     const l2 = thirsty ? P.wa < 60 ? list : list.concat('steak', 'grill') : list.concat('fish', 'meat');
     const fit = l2.find((f) => I[f] > 0 && (f !== 'steak' || P.fo < 72) && (f !== 'water' || P.wa < 72));
     return fit || l2.find((f) => I[f] > 0);
@@ -458,7 +510,7 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     const S = R.S, D = ROLE[P.c]; if (P.sk > 0) { say(R, 'bad', P.x, P.y, D.s + '還要 ' + Math.ceil(P.sk) + ' 秒', P.id); return; }
     P.sk = D.cd; say(R, 'skill', P.x, P.y, P.c, P.id); const near = (o, r) => Math.hypot(o.x - P.x, o.y - P.y) < r;
     if (P.c === HUNT) for (const m of S.mob.slice()) { if (MOB[m.k].calm || m.md === 2 || !near(m, 6)) continue; m.st = MOB[m.k].cost > 4 ? 2 : 3.5; m.w = 0; m.at = 0; m.h -= 8; say(R, 'hit', m.x, m.y, '8:' + m.i, P.id); if (m.h <= 0) { S.mob.splice(S.mob.indexOf(m), 1); P.s.k++; say(R, 'die', m.x, m.y, m.k, P.id); give(R, P, MOB[m.k].give[0], MOB[m.k].give[1] + 1, m.x, m.y); } }
-    else if (P.c === HEAL) S.pl.forEach((Q) => { if (!Q.on || Q.dead || !near(Q, 6)) return; if (Q.dn > 0) { stand(Q, 50); P.s.r++; say(R, 'up', Q.x, Q.y, 0, Q.id); } else { Q.hp = Math.min(100, Q.hp + 45); say(R, 'heal', Q.x, Q.y, 45, Q.id); } });
+    else if (P.c === HEAL) S.pl.forEach((Q) => { if (!Q.on || Q.dead || !near(Q, 6)) return; if (Q.dn > 0) { stand(Q, 50); P.s.r++; say(R, 'up', Q.x, Q.y, 0, Q.id); } else { Q.hp = Math.min(100, Q.hp + 45); say(R, 'heal', Q.x, Q.y, 45, Q.id); } }), S.mob.forEach((m) => { if (m.own && near(m, 6)) { m.h = MOB.dog.hp; m.zz = 0; } });
     else if (P.c === BUILD) S.st.forEach((q) => { if (!near({ x: q.x + 0.5, y: q.y + 0.5 }, 9)) return; q.h = MAKE[q.k].hp; if (q.k === 'fire') q.f = 100; R.ds.add(q.i); say(R, 'mend', q.x + 0.5, q.y + 0.5, 0); });
     else S.pl.forEach((Q) => { if (!upright(Q)) return; Q.fo = Math.min(100, Q.fo + 35); Q.wa = Math.min(100, Q.wa + 35); Q.te = Math.min(100, Q.te + 40); say(R, 'feast', Q.x, Q.y, 0, Q.id); });
   }
@@ -467,7 +519,7 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
 
   function hurt(R, P, n, soft) {
     if (!upright(P)) return;
-    if (!soft) { n *= R.S.tech.coat ? 0.72 : 1; say(R, 'ouch', P.x, P.y, Math.round(n), P.id); }
+    if (!soft) { const T = R.S.tech; n *= (T.coat ? 0.88 : 1) * (T.shield ? 0.85 : 1) * (T.helm ? 0.85 : 1) * (T.armor ? 0.75 : 1); say(R, 'ouch', P.x, P.y, Math.round(n), P.id); }
     P.hp -= n; if (P.hp <= 0) fall(R, P);
   }
   function fall(R, P) {
@@ -476,7 +528,7 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     P.dn = 45; P.rv = 0; P.s.d++; say(R, 'down', P.x, P.y, 0, P.id);
   }
   function camp(R) { // 回到營地：最近的火、草棚或起點
-    const q = R.S.st.find(lit) || R.S.st.find((o) => o.k === 'hut') || R.S.st.find((o) => o.k === 'fire');
+    const q = R.S.st.find((o) => o.k === 'house') || R.S.st.find((o) => o.k === 'tent') || R.S.st.find(lit) || R.S.st.find((o) => o.k === 'hut') || R.S.st.find((o) => o.k === 'fire');
     const c = q ? [q.x + 0.5, q.y + 1.6] : R.M.sp.slice();
     for (let r = 0; r < 6; r++) for (let a = 0; a < 8; a++) { const x = c[0] + Math.cos(a * 0.785) * r * 0.8, y = c[1] + Math.sin(a * 0.785) * r * 0.8; if (!blocked(R, Math.floor(x), Math.floor(y))) return [x, y]; }
     return R.M.sp.slice();
@@ -498,13 +550,13 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
   /* ---------- 野獸 ---------- */
   function flow(R) { // 從玩家往外算距離，牆算「難走」而不是「不能走」
     const F = R.field && R.field.length ? R.field : new Uint16Array(N * N); F.fill(65535);
-    const B = Array.from({ length: 1200 }, () => null);
-    const push = (k, d) => { if (d < F[k] && d < 1190) { F[k] = d; (B[d] = B[d] || []).push(k); } };
+    const B = R.bk || (R.bk = []); B.length = 0;
+    const push = (k, d) => { if (d < F[k] && d < 260) { F[k] = d; (B[d] = B[d] || []).push(k); } };
     R.S.pl.forEach((P) => { if (upright(P)) push(Math.floor(P.y) * N + Math.floor(P.x), 0); });
-    for (let d = 0; d < 1200; d++) { const L = B[d]; if (!L) continue; for (let i = 0; i < L.length; i++) { const k = L[i]; if (F[k] !== d) continue;
+    for (let d = 0; d < B.length && d < 260; d++) { const L = B[d]; if (!L) continue; for (let i = 0; i < L.length; i++) { const k = L[i]; if (F[k] !== d) continue;
       for (const s of [1, -1, N, -N]) { const j = k + s; if (j < 0 || j >= N * N) continue;
         const t = R.M.t[j]; if (t === DEEP || t === POND) continue; const id = nodeAt(R, j); if (id && NODE[id].solid) continue;
-        const q = R.grid.get(j); push(j, d + (t === WET ? 2 : 1) + (q && MAKE[q.k].solid ? (q.k === 'swall' ? 14 : 8) : 0)); } } }
+        const q = R.grid.get(j); push(j, d + (t === WET ? 2 : 1) + (q && MAKE[q.k].solid ? Math.min(16, 6 + Math.round(MAKE[q.k].hp / 28)) : 0)); } } }
     R.field = F;
   }
   function place(R, min, max, ok) {
@@ -518,14 +570,34 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     }
     return null;
   }
-  const tough = (S) => 1 + 0.07 * Math.max(0, S.day - 4); // 越後面的野獸越壯
+  const tough = (S) => 1 + 0.09 * Math.max(0, S.day - 3); // 越後面的野獸越壯
   function spawn(R, k, xy, raid) { const S = R.S; S.mob.push({ i: S.id++, k, x: xy[0], y: xy[1], h: MOB[k].hp * (MOB[k].cost > 4 ? 0.55 + 0.2 * active(S).length : 1) * (MOB[k].calm ? 1 : tough(S)), cd: 1, w: 0, md: 0, mad: raid ? 999 : 0, a: 0, at: 0, d: 1 }); }
   function planRaid(R) {
     const S = R.S, d = S.day, p = Math.max(1, active(S).length);
-    let b = (1.2 + 1.5 * (d - 1) + Math.max(0, d - 6) * 1.9) * [0.5, 0.85, 1.2, 1.55][p - 1]; const L = [];
+    let b = (1.2 + 1.5 * (d - 1)) * [0.5, 0.85, 1.2, 1.55][p - 1] * (1 + 0.2 * S.age) * 1.09 ** Math.max(0, d - 5); const L = [];
     if (d % 5 === 0) { const k = d % 10 === 0 ? 'mammoth' : 'saber'; L.push(k); S.boss = k; b *= 0.7; if (d >= 15) L.push('saber'); } else S.boss = '';
-    while (b > 0.4 && L.length < 30) { const k = d >= 12 && b > 5 && Math.random() < 0.18 ? 'saber' : d >= 3 && b > 2 && Math.random() < 0.4 ? 'boar' : 'wolf'; L.push(k); b -= MOB[k].cost; }
+    while (b > 0.4 && L.length < 30) { const z = Math.random(), k = d >= 14 && b > 14 && z < 0.12 ? 'mammoth' : d >= 9 && b > 6 && z < 0.3 ? 'saber' : d >= 3 && b > 2 && z < 0.6 ? 'boar' : 'wolf'; L.push(k); b -= MOB[k].cost; }
     S.raid = L.map((k, i) => [k, DAY + 4 + (i / Math.max(1, L.length)) * 42 + Math.random() * 4]);
+  }
+  const near1 = (S, m) => S.did.temple && near(S, 'temple', m, 8);
+  function hound(R, m, dt) { // 收服的狗：跟著主人，看到野獸就去咬，受傷會趴下休息
+    const S = R.S, D = MOB.dog, P = S.pl.find((q) => q.id === m.own); m.cd -= dt; m.at = 0; m.mv = 0;
+    if (m.zz > 0) { m.zz -= dt; m.at = 3; if (m.zz <= 0) { m.zz = 0; m.h = D.hp; m.at = 0; } return; }
+    m.h = Math.min(D.hp, m.h + dt * 1.2); const c = P && P.on ? P : R.camp0 || (R.camp0 = (() => { const [x, y] = camp(R); return { x, y }; })());
+    let foe = null, bd = 7; for (const o of S.mob) if (!MOB[o.k].calm && o.md !== 2) { const d = Math.hypot(o.x - c.x, o.y - c.y); if (d < bd) { bd = d; foe = o; } }
+    const g = foe || c, dx = g.x - m.x, dy = g.y - m.y, d = Math.hypot(dx, dy), stop = foe ? 0.7 + MOB[foe.k].r : 1.5;
+    if (!foe && d > 10) { m.x = c.x + 0.6; m.y = c.y + 0.4; slide(R, m, 0, 0, D.r); return; }
+    if (d > stop) { const v = Math.min(D.v, foe ? D.v : 1.6 + d * 1.1) * dt; slide(R, m, (dx / d) * v, (dy / d) * v, D.r); m.mv = 1; if (Math.abs(dx) > 0.1) m.d = dx < 0 ? -1 : 1; }
+    else if (foe && m.cd <= 0) { m.cd = 0.85; const n = Math.round(D.dmg * (1 + 0.08 * S.day)); foe.h -= n; foe.mad = 8; say(R, 'bite', foe.x, foe.y, n + ':' + foe.i, m.own); if (foe.h <= 0) slay(R, foe, P); }
+  }
+  function slay(R, m, P) { // 不是玩家親手打倒的野獸
+    const S = R.S, D = MOB[m.k]; if (!S.mob.includes(m)) return; S.mob.splice(S.mob.indexOf(m), 1); say(R, 'die', m.x, m.y, m.k); if (P) P.s.k++; if (D.give) give(R, P || null, D.give[0], D.give[1], m.x, m.y); if (D.more) give(R, P || null, D.more[0], D.more[1], m.x, m.y - 0.5);
+  }
+  function towers(R, dt) {
+    const S = R.S; for (const q of S.st) { if (q.k !== 'tower' && q.k !== 'sling') continue; q.w = (q.w || 0) - dt; if (q.w > 0) continue; q.w = 0.3; const x = q.x + 0.5, y = q.y + 0.5; let foe = null, bd = q.k === 'tower' ? 6.5 : 7.5;
+      for (const m of S.mob) if (!MOB[m.k].calm && m.md !== 2) { const d = Math.hypot(m.x - x, m.y - y); if (d < bd && !(q.k === 'sling' && d < 1.4)) { bd = d; foe = m; } } if (!foe) continue;
+      if (q.k === 'tower') { q.w = 1.4; const n = S.age >= 4 ? 15 : 10; say(R, 'arrow', x, y - 1.6, foe.x.toFixed(1) + ':' + foe.y.toFixed(1)); foe.h -= n; say(R, 'hit', foe.x, foe.y, n + ':' + foe.i); if (foe.h <= 0) slay(R, foe, null); }
+      else { q.w = 3.8; const fx = foe.x, fy = foe.y; say(R, 'lob', x, y - 1, fx.toFixed(1) + ':' + fy.toFixed(1)); for (const m of S.mob.slice()) if (!MOB[m.k].calm && Math.hypot(m.x - fx, m.y - fy) < 1.7) { m.h -= 24; say(R, 'hit', m.x, m.y, '24:' + m.i); if (m.h <= 0) slay(R, m, null); } } }
   }
   function beasts(R, dt) {
     const S = R.S, night = isNight(S), fires = S.st.filter(lit), men = S.pl.filter(upright);
@@ -533,16 +605,18 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     if ((S.fa -= dt) <= 0) {
       S.fa = 6; const n = (k) => S.mob.filter((m) => m.k === k).length, p = active(S).length;
       if (!night && n('chick') < 3 + p) { const q = place(R, 7, 18, (t) => t === GRASS || t === WOODS); if (q) spawn(R, 'chick', q); }
+      if (n('dog') - S.mob.filter((m) => m.own).length < 2) { const q = place(R, 8, 20, (t) => t === GRASS || t === WOODS); if (q) spawn(R, 'dog', q); }
       if (n('crab') < 2 + p) { const q = place(R, 7, 20, (t) => t === SAND); if (q) spawn(R, 'crab', q); }
       if (!night && S.day >= 3 && n('wolf') < Math.min(4, Math.floor(S.day / 3))) { const q = place(R, 10, 20, (t) => t === WOODS); if (q) spawn(R, 'wolf', q); }
     }
     if ((R.ft -= dt) <= 0) { R.ft = 0.5; flow(R); }
     for (const m of S.mob.slice()) {
-      const D = MOB[m.k]; let near = null, nd = 1e9;
+      const D = MOB[m.k]; if (!S.mob.includes(m)) continue; let near = null, nd = 1e9;
       for (const P of men) { const d = Math.hypot(P.x - m.x, P.y - m.y); if (d < nd) { nd = d; near = P; } }
+      if (m.own) { hound(R, m, dt); continue; }
       if (nd > 26 && !m.at && m.mad < 100) { S.mob.splice(S.mob.indexOf(m), 1); continue; }
       let v = D.v, vx = 0, vy = 0;
-      const warm = fires.some((q) => Math.hypot(q.x + 0.5 - m.x, q.y + 0.5 - m.y) < 3.2); if (warm && !D.calm) v *= 0.55;
+      const warm = fires.some((q) => Math.hypot(q.x + 0.5 - m.x, q.y + 0.5 - m.y) < warmR(q) - 0.1); if (warm && !D.calm) v *= 0.55; if (!D.calm && near1(S, m)) v *= 0.55;
       if (R.M.t[Math.floor(m.y) * N + Math.floor(m.x)] === WET && m.k !== 'crab') v *= 0.7;
       m.mad = Math.max(0, m.mad - (m.mad > 100 ? 0 : dt)); m.cd -= dt;
       if (m.st > 0) { m.st -= dt; m.mv = 0; m.at = m.st > 0 ? 2 : 0; if (m.md !== 2) continue; }
@@ -552,9 +626,9 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
         if (near && (nd < 2.6 || (m.mad > 0 && nd < 6)) && m.k === 'chick') { vx = m.x - near.x; vy = m.y - near.y; }
         else { m.a -= dt; if (m.a <= 0) { m.a = 1 + Math.random() * 2.5; m.w = Math.random() < 0.45 ? -1 : Math.random() * 6.283; } if (m.w >= 0) { vx = Math.cos(m.w); vy = Math.sin(m.w); v *= 0.45; } }
       } else if (m.w > 0) { // 撲擊前搖，玩家來得及閃
-        m.w -= dt; if (m.w <= 0) { m.w = 0; m.cd = 1.15; const P = near; if (P && nd < 1.05 + D.r) hurt(R, P, D.dmg * (warm ? 0.75 : 1) * (1 + 0.045 * Math.max(0, S.day - 4))); m.at = 0; }
+        m.w -= dt; if (m.w <= 0) { m.w = 0; m.cd = 1.15; const P = near; const pup = S.mob.find((o) => o.own && !(o.zz > 0) && Math.hypot(o.x - m.x, o.y - m.y) < 1 + D.r); if (pup) { pup.h -= D.dmg * 0.8; if (pup.h <= 0) { pup.h = 0; pup.zz = 25; say(R, 'whine', pup.x, pup.y, 0, pup.own); } } if (P && nd < 1.05 + D.r) hurt(R, P, D.dmg * (warm ? 0.75 : 1) * (1 + 0.08 * Math.max(0, S.day - 4))); m.at = 0; }
       } else if (near && (m.mad > 0 || nd < 5.5)) {
-        if (nd < 0.8 + D.r) { if (m.cd <= 0) { m.w = 0.38; m.at = 1; say(R, 'lunge', m.x, m.y, m.k); } }
+        if (nd < 0.8 + D.r || (m.cd <= 0 && S.mob.some((o) => o.own && !(o.zz > 0) && Math.hypot(o.x - m.x, o.y - m.y) < 0.75 + D.r))) { if (m.cd <= 0) { m.w = 0.38; m.at = 1; say(R, 'lunge', m.x, m.y, m.k); } }
         else {
           const cx = Math.floor(m.x), cy = Math.floor(m.y), k = cy * N + cx, F = R.field; let bk = -1, bv = F ? F[k] : 65535;
           if (F) for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (i || j) {
@@ -564,7 +638,7 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
           }
           if (bk >= 0) {
             const wall = R.grid.get(bk);
-            if (wall && MAKE[wall.k].solid) { if (m.cd <= 0) { m.cd = 1; wall.h -= D.dmg * (D.smash || 1); R.ds.add(wall.i); say(R, 'bash', wall.x + 0.5, wall.y + 0.5, 0); if (wall.h <= 0) wreck(R, wall); } vx = (bk % N) + 0.5 - m.x; vy = Math.floor(bk / N) + 0.5 - m.y; if (Math.hypot(vx, vy) < 0.8 + D.r) vx = vy = 0; }
+            if (wall && MAKE[wall.k].solid) { if (m.cd <= 0) { m.cd = 1; wall.h -= D.dmg * (D.smash || 1); if (wall.k === 'cwall') { m.h -= 12; say(R, 'hit', m.x, m.y, '12:' + m.i); if (m.h <= 0) { slay(R, m, null); break; } } R.ds.add(wall.i); say(R, 'bash', wall.x + 0.5, wall.y + 0.5, 0); if (wall.h <= 0) wreck(R, wall); } vx = (bk % N) + 0.5 - m.x; vy = Math.floor(bk / N) + 0.5 - m.y; if (Math.hypot(vx, vy) < 0.8 + D.r) vx = vy = 0; }
             else if (nd < 2.2) { vx = near.x - m.x; vy = near.y - m.y; } else { vx = (bk % N) + 0.5 - m.x; vy = Math.floor(bk / N) + 0.5 - m.y; }
           } else { vx = near.x - m.x; vy = near.y - m.y; }
         }
@@ -572,13 +646,13 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
       const l = Math.hypot(vx, vy); m.mv = l > 0.01 ? 1 : 0;
       if (l > 0.01) { slide(R, m, (vx / l) * v * dt, (vy / l) * v * dt, Math.min(0.42, D.r), true); if (Math.abs(vx) > 0.05) m.d = vx < 0 ? -1 : 1; }
       for (const o of S.mob) if (o !== m && !D.calm) { const dx = m.x - o.x, dy = m.y - o.y, q = Math.hypot(dx, dy), w = (D.r + MOB[o.k].r) * 0.9; if (q < w && q > 0.01) slide(R, m, (dx / q) * (w - q) * 0.4, (dy / q) * (w - q) * 0.4, Math.min(0.42, D.r), true); }
-      if (!D.calm) { const q = R.grid.get(Math.floor(m.y) * N + Math.floor(m.x)); if (q && q.k === 'trap' && (q.f -= dt) <= 0) { q.f = 1.2; q.h--; m.h -= 20; R.ds.add(q.i); say(R, 'hit', m.x, m.y, 20); if (q.h <= 0) wreck(R, q); if (m.h <= 0) { S.mob.splice(S.mob.indexOf(m), 1); say(R, 'die', m.x, m.y, m.k); give(R, null, D.give[0], D.give[1], m.x, m.y); } } }
+      if (!D.calm) { const q = R.grid.get(Math.floor(m.y) * N + Math.floor(m.x)); if (q && q.k === 'trap' && (q.f -= dt) <= 0) { q.f = 1.2; q.h--; m.h -= 20; R.ds.add(q.i); say(R, 'hit', m.x, m.y, 20); if (q.h <= 0) wreck(R, q); if (m.h <= 0) { slay(R, m, null); } } }
     }
   }
 
   /* ---------- 新的一天 ---------- */
   function dawn(R) {
-    const S = R.S; S.t = 0; S.day++;
+    const S = R.S; S.t = 0; S.day++; R.camp0 = null;
     for (const k in S.nd) if (S.nd[k][0] <= 0 && S.nd[k][1] <= S.day && !R.grid.get(+k) && !S.pl.some((P) => Math.hypot(P.x - (k % N) - 0.5, P.y - Math.floor(k / N) - 0.5) < 1)) { delete S.nd[k]; R.dn.add(+k); }
     S.mob.forEach((m) => { if (!MOB[m.k].calm) { m.md = 2; m.a = 7; } }); S.raid = [];
     S.pl.forEach((P) => { if (P.on && (P.dead || P.dn)) { const [x, y] = P.dead ? camp(R) : [P.x, P.y]; Object.assign(P, { x, y, hp: 45, dn: 0, dead: 0, fo: Math.max(40, P.fo), wa: Math.max(40, P.wa), te: 80, tp: (P.tp || 0) + 1 }); } });
@@ -592,24 +666,25 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     if (!active(S).length) return;
     const before = S.t, w0 = weather(S); S.t += dt;
     if (S.day === 1 && !S.did.fire && S.t > DAY - 40) S.t = Math.max(before, DAY - 40); // 第一天：營火蓋好之前天不會黑
-    while (STAGE[S.stage + 1] && STAGE[S.stage + 1][0](S)) { S.stage++; R.di = true; say(R, 'learn', 0, 0, S.stage); }
+
     if (before < DAY - 25 && S.t >= DAY - 25) { planRaid(R); say(R, 'dusk', 0, 0, S.boss || ''); }
     if (before < DAY && S.t >= DAY) say(R, 'night', 0, 0, S.day);
     if (S.t >= LEN) dawn(R);
     const night = isNight(S), wx = weather(S); if (wx && !w0) say(R, 'rain', 0, 0, wx);
 
+    const barn = has(S, 'barn'), bed = S.st.find((q) => q.k === 'house') || S.st.find((q) => q.k === 'tent');
     for (const q of S.st.slice()) {
-      if (q.k === 'fire' && q.f > 0) {
-        const roof = S.st.some((h) => h.k === 'hut' && Math.abs(h.x - q.x) < 2.5 && Math.abs(h.y - q.y) < 2.5);
-        q.f -= dt * 0.5 * (wx && !roof ? (wx === 2 ? 2.2 : 1.5) : 1);
-        for (const c of q.c.slice()) if ((c[1] -= dt) <= 0) { q.c.splice(q.c.indexOf(c), 1); S.inv[COOKED[c[0]]] = Math.min(CAP, S.inv[COOKED[c[0]]] + (c[2] || 1)); R.di = true; R.ds.add(q.i); say(R, 'done', q.x + 0.5, q.y + 0.5, COOKED[c[0]] + ':' + (c[2] || 1)); }
+      if (lit(q)) {
+        const roof = S.st.some((h) => ROOF[h.k] && Math.abs(h.x - q.x) < 2.5 && Math.abs(h.y - q.y) < 2.5);
+        if (q.k === 'brazier') q.f = 100; else q.f -= dt * 0.5 * (wx && !roof ? (wx === 2 ? 2.2 : 1.5) : 1);
+        for (const c of q.c.slice()) if ((c[1] -= dt) <= 0) { q.c.splice(q.c.indexOf(c), 1); S.inv[COOKED[c[0]]] = Math.min(cap(S), S.inv[COOKED[c[0]]] + (c[2] || 1)); R.di = true; R.ds.add(q.i); say(R, 'done', q.x + 0.5, q.y + 0.5, COOKED[c[0]] + ':' + (c[2] || 1)); }
         if (q.f <= 0) { q.f = 0; q.c.forEach((c) => S.inv[c[0]]++); if (q.c.length) R.di = true; q.c = []; R.ds.add(q.i); say(R, 'out', q.x + 0.5, q.y + 0.5, 0); }
-      } else if (q.k === 'rain' && q.f < 5) { const o = Math.floor(q.f); q.f = Math.min(5, q.f + dt * (wx ? 0.12 : 0.022)); if (Math.floor(q.f) !== o) R.ds.add(q.i); }
-      else if (q.k === 'basket' && q.f < 3) { const o = Math.floor(q.f); q.f = Math.min(3, q.f + dt * 0.016); if (Math.floor(q.f) !== o) R.ds.add(q.i); }
+      } else if (LIMIT[q.k] && q.f < LIMIT[q.k]) { const z = q.k === 'farm' ? 4 : 1, o = Math.floor(q.f * z); q.f = Math.min(LIMIT[q.k], q.f + dt * RATE[q.k] * (wx && q.k === 'rain' ? 5.5 : wx && q.k === 'farm' ? 1.5 : 1) * (barn ? 1.6 : 1)); if (Math.floor(q.f * z) !== o) { R.ds.add(q.i); if (q.k === 'farm' && q.f >= 1) say(R, 'ripe', q.x + 0.5, q.y + 0.5, 0); } }
     }
 
     const cold = 1 + 0.06 * (S.day - 1);
     for (const P of S.pl) {
+      if (P.on && P.dead && bed) { P.dt = (P.dt || (bed.k === 'house' ? 20 : 40)) - dt; if (P.dt <= 0) { P.dt = 0; Object.assign(P, { x: bed.x + 0.5, y: bed.y + 0.8, hp: 40, dead: 0, fo: Math.max(35, P.fo), wa: Math.max(35, P.wa), te: 70, tp: (P.tp || 0) + 1 }); say(R, 'up', P.x, P.y, 0, P.id); } }
       if (!P.on || P.dead) continue;
       P.cd = Math.max(0, P.cd - dt); P.sk = Math.max(0, (P.sk || 0) - dt);
       if (P.dn > 0) {
@@ -619,23 +694,23 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
         continue;
       }
       P.fo = Math.max(0, P.fo - dt * 0.27); P.wa = Math.max(0, P.wa - dt * 0.34);
-      const fire = S.st.some((q) => lit(q) && Math.hypot(q.x + 0.5 - P.x, q.y + 0.5 - P.y) < 3.3), roof = S.st.some((q) => q.k === 'hut' && Math.abs(q.x + 0.5 - P.x) < 1.3 && Math.abs(q.y + 0.5 - P.y) < 1.3);
+      const fire = S.st.some((q) => lit(q) && Math.hypot(q.x + 0.5 - P.x, q.y + 0.5 - P.y) < warmR(q)), rq = S.st.find((q) => ROOF[q.k] && Math.abs(q.x + 0.5 - P.x) < 1.3 && Math.abs(q.y + 0.5 - P.y) < 1.3), roof = !!rq;
       P.wm = fire ? 1 : 0; P.rf = roof ? 1 : 0;
       let te = night ? -0.95 * cold : wx ? 0 : 3;
       if (wx && !roof) te -= wx === 2 ? 1.5 : 0.7;
-      if (te < 0) te *= (S.tech.coat ? 0.55 : 1) * (S.tech.torch && night ? 0.75 : 1) * (roof ? 0.5 : 1);
+      if (te < 0) te *= (S.tech.coat ? 0.55 : 1) * (S.tech.torch && night ? 0.75 : 1) * (roof ? (rq.k === 'house' ? 0.1 : rq.k === 'tent' ? 0.35 : 0.5) : 1);
       if (fire) te = Math.max(te, 0) + 6;
       P.te = Math.max(0, Math.min(100, P.te + te * dt));
       const loss = (P.fo <= 0 ? 0.9 : 0) + (P.wa <= 0 ? 1.1 : 0) + (P.te <= 0 ? 1.5 : 0);
-      if (loss) hurt(R, P, loss * dt, 1); else if (P.fo > 30 && P.wa > 30 && P.te > 25) P.hp = Math.min(100, P.hp + dt * (0.45 + (roof && night ? 1.1 : 0)));
+      if (loss) hurt(R, P, loss * dt, 1); else if (P.fo > 30 && P.wa > 30 && P.te > 25) P.hp = Math.min(100, P.hp + dt * (0.45 + (roof ? ROOF[rq.k] * (night ? 1 : 0.5) : 0) + (S.did.stones && near(S, 'stones', P, 6) ? 1 : 0) + (S.did.temple && near(S, 'temple', P, 8) ? 2 : 0)));
       if (P.hp > 0 && S.pl.some((Q) => Q !== P && Q.c === HEAL && upright(Q) && Math.hypot(Q.x - P.x, Q.y - P.y) < 3.5)) P.hp = Math.min(100, P.hp + dt * 0.9);
       if (P.in && P.in.h && P.cd <= 0 && !P.dn) use(R, P);
     }
-    beasts(R, dt);
+    beasts(R, dt); towers(R, dt);
     const L = active(S); if (L.length && L.every((P) => P.dn > 0 || P.dead)) { S.ph = 'end'; say(R, 'over', 0, 0, S.day); }
   }
 
-  root.SIM = { ROLE, STAGE, cost, open, N, DAY, LEN, MAXP, CAP, ITEM, FOOD, NODE, MAKE, MOB, DIR, DEEP, WET, SAND, GRASS, WOODS, ROCKY, POND, rng, hash, noise, gen, fresh, wrap, blocked, slide, target, verb, can, spot, best, order, join, step, nodeAt, empty, isNight, weather, active, upright, lit, camp, planRaid };
+  root.SIM = { ROLE, AGE, met, cap, isFire, ROOF, YIELD, LIMIT, cost, open, N, DAY, LEN, MAXP, ITEM, FOOD, NODE, MAKE, MOB, DIR, DEEP, WET, SAND, GRASS, WOODS, ROCKY, POND, rng, hash, noise, gen, fresh, wrap, blocked, slide, target, verb, can, spot, best, order, join, step, nodeAt, empty, isNight, weather, active, upright, lit, camp, planRaid };
 })(typeof window === 'undefined' ? globalThis : window);
 </script>
 <script>
@@ -667,16 +742,21 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     ['#1d6a8f', '#1a6186', '#23759a'], ['#46adb5', '#3fa3ad', '#5cbdc0'], ['#efdba3', '#e6cf92', '#f6e7b8'], ['#83bf5a', '#78b552', '#97cd6a'],
     ['#5a9b4b', '#519145', '#69a955'], ['#a3a08f', '#96937f', '#b3b0a0'], ['#3f93c4', '#3989ba', '#59a8d3'],
   ].map((r) => r.map(RGB));
+  function weave(cells, div, seed) { // 可以無縫重複的雜訊圖，事先算好再查表，省下大量計算
+    const w = cells * div, t = new Float32Array(w * w), H1 = (x, y) => SIM.hash(x % cells, y % cells, seed);
+    for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) { const X = Math.floor(x / div), Y = Math.floor(y / div), u = x / div - X, v = y / div - Y, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); t[y * w + x] = (H1(X, Y) * (1 - a) + H1(X + 1, Y) * a) * (1 - b) + (H1(X, Y + 1) * (1 - a) + H1(X + 1, Y + 1) * a) * b; }
+    return { t, w };
+  }
   A.ground = function (M) {
     const N = SIM.N, Z = 16, c = cv(N * Z, N * Z), g = c.getContext('2d'), im = g.createImageData(N * Z, N * Z), d = im.data, W = N * Z;
-    const T = new Uint8Array(W * W), rank = [0, 1, 3, 4, 5, 5, 2];
+    const JX = weave(48, 5, 3), JY = weave(48, 5, 7), TN = weave(40, 7, 11), GR = weave(128, 1, 5); const T = new Uint8Array(W * W), rank = [0, 1, 3, 4, 5, 5, 2];
     for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) {
-      const jx = (SIM.noise(x / 5, y / 5, 3) - 0.5) * 9, jy = (SIM.noise(x / 5, y / 5, 7) - 0.5) * 9;
+      const q = (y % JX.w) * JX.w + (x % JX.w), jx = (JX.t[q] - 0.5) * 9, jy = (JY.t[q] - 0.5) * 9;
       const tx = Math.max(0, Math.min(N - 1, Math.floor((x + jx) / Z))), ty = Math.max(0, Math.min(N - 1, Math.floor((y + jy) / Z)));
       T[y * W + x] = M.t[ty * N + tx];
     }
     for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) {
-      const i = y * W + x, t = T[i], h = SIM.hash(x, y, 5), n = SIM.noise(x / 7, y / 7, 11);
+      const i = y * W + x, t = T[i], h = GR.t[(y & 127) * 128 + (x & 127)], n = TN.t[(y % TN.w) * TN.w + (x % TN.w)];
       let q = GROUND[t][n > 0.62 ? 2 : n < 0.36 ? 1 : 0];
       if (t >= 2 && t <= 5 && h > 0.965) q = GROUND[t][h > 0.983 ? 2 : 1];
       let k = 1; const dn = y + 1 < W ? T[i + W] : t, dn2 = y + 2 < W ? T[i + 2 * W] : t, up = y > 1 ? T[i - 2 * W] : t;
@@ -725,6 +805,9 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     S.tuft = spr(16, 14, (p) => { [[3, 12, 1, 5], [5, 12, 4, 3], [8, 12, 8, 1], [10, 12, 12, 3], [12, 12, 14, 6]].forEach((q, i) => p.l(q[0], q[1], q[2], q[3], i % 2 ? '#c6d860' : '#a0bf4c')); }, '#476c34');
     S.twig = spr(18, 14, (p) => { p.l(3, 10, 13, 5, '#a9743f', 2); p.l(3, 9, 13, 4, '#d8b082'); p.l(6, 5, 9, 8, '#93623a', 2); p.l(10, 6, 12, 10, '#93623a', 2); p.r(13, 3, 3, 2, '#74b350'); p.r(5, 3, 2, 2, '#74b350'); }, '#4a3020');
     S.drift = spr(20, 12, (p) => { p.l(3, 8, 15, 4, '#b98c5e', 3); p.l(3, 7, 15, 3, '#d8b082'); p.l(10, 5, 12, 1, '#a0744a', 2); p.r(2, 7, 2, 4, '#e6c79a'); }, '#5b3b28');
+    S.grain = spr(16, 18, (p) => { [[4, 16, 2, 5], [7, 16, 6, 3], [10, 16, 11, 4], [12, 16, 14, 7]].forEach((q, i) => { p.l(q[0], q[1], q[2], q[3], '#b9a03c'); p.r(q[2] - 1, q[3] - 1, 3, 5, i % 2 ? '#f2c84b' : '#ffdf7a'); }); }, '#6b5320');
+    S.claylump = spr(18, 14, (p) => { p.e(9, 8, 7, 4, '#b5613a'); p.e(7, 6, 4, 3, '#d17f50'); p.r(5, 5, 3, 1, '#eda074'); p.e(13, 10, 3, 2, '#9c4f2e'); }, '#5a2a1a');
+    S.ore = spr(22, 20, (p) => { p.e(11, 12, 9, 7, '#6b6a66'); p.e(9, 10, 7, 6, '#86857c'); [[5, 9], [10, 7], [13, 12], [8, 14], [16, 14]].forEach(([x, y], i) => { p.r(x, y, 3, 2, '#e08a3c'); p.r(x, y, 1, 1, '#ffd08a'); if (i % 2) p.r(x + 1, y + 2, 2, 1, '#4fae8e'); }); }, '#33313a');
     S.pebble = spr(16, 12, (p) => { p.e(5, 7, 3, 3, '#a9a79b'); p.e(11, 8, 3, 2, '#8d8b80'); p.r(4, 5, 2, 1, '#d2d0c4'); p.r(10, 7, 2, 1, '#b9b7aa'); }, '#4a4743');
     S.stump = spr(14, 12, (p) => { p.r(3, 5, 8, 5, '#7a4d2c'); p.e(7, 5, 4, 2, '#d8b082'); p.r(6, 4, 2, 1, '#a9743f'); }, INK);
 
@@ -736,7 +819,7 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
       { hair: '#f3e3b0', hi: '#fff8dc', skin: '#c98a5d', sh: '#a86d45', top: '#e8b63c', low: '#8a5a33', band: '#46adb5', tail: 1 },
     ];
     A.LOOK = LOOK;
-    const man = (L, v, f) => spr(18, 24, (p) => { // v: 0 正面 1 背面 2 側面（朝右）；f: 0 站 1/2 走
+    const man = (L, v, f, gear) => spr(18, 24, (p) => { // v: 0 正面 1 背面 2 側面（朝右）；f: 0 站 1/2 走
       const up = f ? 1 : 0, y = 3 - 0;
       // 腳
       if (v === 2) { p.r(f === 1 ? 5 : f === 2 ? 9 : 7, 19, 3, 3, L.sh); p.r(f === 1 ? 10 : f === 2 ? 6 : 8, 19, 3, f ? 2 : 3, L.skin); }
@@ -744,6 +827,7 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
       // 身體與衣服
       p.r(5, 13 - up + 1, 8, 4, L.top); p.r(5, 17, 8, 2, L.low); for (let i = 0; i < 4; i++) p.r(5 + i * 2, 19, 1, 1, L.low);
       if (v === 0) { p.r(5, 14, 2, 1, L.skin); p.r(7, 15, 2, 1, L.skin); } p.r(5, 16, 8, 1, L.band);
+      if (gear) { const a = gear > 1 ? '#e08a3c' : '#b98048', b = gear > 1 ? '#ffd08a' : '#e6cba0'; p.r(5, 14 - up, 8, 3, a); p.r(5, 14 - up, 8, 1, b); if (gear > 1) { p.r(3, 13 - up, 3, 2, b); p.r(12, 13 - up, 3, 2, b); } }
       // 手
       if (v !== 2) { p.r(3, 14 + (f === 1 ? 1 : 0), 2, 4, L.skin); p.r(13, 14 + (f === 2 ? 1 : 0), 2, 4, L.sh); } else p.r(f === 1 ? 10 : f === 2 ? 6 : 8, 14, 2, 4, L.sh);
       // 頭
@@ -762,7 +846,7 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
       if (L.long && v !== 1) { p.r(12, hy + 1, 3, 3, '#ff8fa3'); p.r(13, hy + 2, 1, 1, '#ffe27a'); }
       if (L.tail) { p.r(12, hy - 2, 1, 5, '#fff4dc'); p.r(13, hy - 1, 1, 4, '#46adb5'); }
     });
-    S.man = LOOK.map((L) => [0, 1, 2].map((v) => [0, 1, 2].map((f) => man(L, v, f))));
+    S.men = [0, 1, 2].map((q) => LOOK.map((L) => [0, 1, 2].map((v) => [0, 1, 2].map((f) => man(L, v, f, q))))); S.man = S.men[0];
 
     /* ---------- 動物（都朝右） ---------- */
     const two = (w, h, fn) => [0, 1].map((f) => spr(w, h, (p) => fn(p, f)));
@@ -789,6 +873,12 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
       for (let i = 0; i < 18; i++) p.r(54 + Math.round(Math.sin(i / 5) * 2), 22 + i, 4, 1, i % 3 ? '#7d5038' : '#6f4632');
       p.l(49, 28, 52, 36, '#fff7e0', 3); p.l(52, 36, 59, 37, '#fff7e0', 3); p.r(59, 33, 2, 5, '#fff7e0');
     });
+    const COAT = [['#c98a4b', '#e6b074', '#fff0d8'], ['#4a4148', '#6a5f68', '#f2e6d8'], ['#e8dcc4', '#fff6e2', '#c98a5d'], ['#8a5a3a', '#b07a4e', '#2f2430']];
+    S.dogs = COAT.map(([a, b, c]) => [0, 1, 2].map((f) => spr(24, 18, (p) => {
+      if (f === 2) { p.e(11, 13, 8, 3, a); p.e(11, 12, 7, 2, b); p.r(16, 10, 6, 5, b); p.r(20, 13, 2, 1, INK); p.r(17, 12, 2, 1, INK); p.r(15, 9, 2, 4, c); p.r(2, 12, 3, 2, a); return; }
+      p.l(1, f ? 4 : 6, 4, 9, a, 2); p.e(10, 10, 6, 3, a); p.e(10, 9, 5, 2, b); p.r(7, 12, 6, 1, c); p.r(13, 4, 7, 7, b); p.r(19, 7, 3, 3, c); p.r(21, 7, 1, 1, INK); p.r(17, 6, 1, 2, INK); p.r(13, 3, 2, 5, a); p.r(18, 3, 2, 2, a); p.r(19, 10, 2, 1, '#e56a7a'); (f ? [4, 8, 11, 15] : [5, 7, 12, 14]).forEach((x, i) => p.r(x, 12, 2, i % 2 === f ? 3 : 4, i % 2 ? a : b));
+    })));
+    S.dog = S.dogs[0]; S.wolf0 = S.wolf;
     S.chick = two(16, 16, (p, f) => { p.r(2, 4, 3, 5, '#c8553d'); p.e(7, 9, 5, 4, '#f7e7c1'); p.r(4, 8, 5, 3, '#d9a25c'); p.r(9, 3, 4, 5, '#f7e7c1'); p.r(10, 1, 3, 2, '#d8324a'); p.r(13, 5, 2, 1, '#f2a02e'); p.r(11, 4, 1, 1, INK); p.r(f ? 6 : 5, 13, 1, 2, '#f2a02e'); p.r(f ? 8 : 9, 13, 1, 2, '#f2a02e'); });
     S.crab = two(18, 13, (p, f) => { p.e(9, 7, 5, 3, '#e2603c'); p.r(6, 5, 5, 1, '#ff9468'); p.r(7, 2, 1, 3, '#e2603c'); p.r(10, 2, 1, 3, '#e2603c'); p.r(7, 1, 1, 1, INK); p.r(10, 1, 1, 1, INK); p.r(1, 3 + f, 3, 3, '#e2603c'); p.r(14, 4 - f, 3, 3, '#e2603c'); [3, 5, 12, 14].forEach((x, i) => p.r(x, 9 + ((i + f) % 2), 1, 2, '#b8432a')); });
 
@@ -802,7 +892,9 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     const post = (p, x, y, h, a, b, c) => { p.r(x, y, 4, h, a); p.r(x, y, 1, h, b); p.r(x + 3, y, 1, h, c); p.r(x + 1, y - 1, 2, 1, b); };
     S.wall = spr(18, 26, (p) => { for (let i = 0; i < 4; i++) post(p, 1 + i * 4, 4 + (i % 2), 20 - (i % 2), '#93623a', '#c08a57', '#6a4126'); p.r(1, 10, 16, 2, '#d8c08a'); p.r(1, 18, 16, 2, '#d8c08a'); });
     S.gate = spr(18, 26, (p) => { p.r(1, 2, 3, 22, '#6a4126'); p.r(14, 2, 3, 22, '#6a4126'); p.r(1, 2, 16, 3, '#8a5a33'); p.r(1, 2, 16, 1, '#c08a57'); [5, 8, 11].forEach((x) => { p.r(x, 9, 2, 14, '#c08a57'); p.r(x + 1, 9, 1, 14, '#a9743f'); }); p.r(4, 13, 10, 1, '#d8c08a'); p.r(4, 19, 10, 1, '#d8c08a'); });
-    S.swall = spr(18, 26, (p) => { p.r(1, 6, 16, 18, '#77766f'); [[1, 4, 7, 5], [9, 5, 8, 4], [1, 10, 5, 4], [7, 10, 10, 4], [1, 15, 9, 4], [11, 15, 6, 4], [1, 20, 6, 4], [8, 20, 9, 4]].forEach(([x, y, w, h], i) => { p.r(x, y, w, h, i % 2 ? '#a9a79b' : '#96958b'); p.r(x, y, w, 1, '#cfcdc0'); }); p.r(3, 13, 4, 1, '#7fa05c'); });
+const brick = (x0, w, h, a, b, hi, sh) => spr(w + 2, h + 2, (p) => { p.r(1, 4, w, h - 3, sh); for (let y = 0, i = 0; y < h - 5; y += 5, i++) for (let x = i % 2 ? -4 : 0; x < w; x += 8) { const l = Math.max(0, x), q = Math.min(w, x + 7) - l; if (q > 0) { p.r(1 + l, 4 + y, q, 4, (i + x) % 3 ? a : b); p.r(1 + l, 4 + y, q, 1, hi); } } });
+    S.bwall = brick(0, 16, 24, '#b5613a', '#c67346', '#e39a6c', '#7a3a24');
+    S.cwall = (() => { const c = brick(0, 16, 24, '#96958b', '#a9a79b', '#cfcdc0', '#5f5e59'), p = pen(c.getContext('2d')); [3, 8, 13].forEach((x) => { p.r(x, 0, 2, 5, '#e08a3c'); p.r(x, 0, 1, 5, '#ffd08a'); p.r(x - 1, 14, 3, 2, '#e08a3c'); p.r(x, 12, 1, 2, '#ffd08a'); }); return c; })();
     S.hut = spr(48, 44, (p) => {
       p.r(6, 20, 3, 21, '#7a4d2c'); p.r(39, 20, 3, 21, '#7a4d2c'); p.r(6, 20, 1, 21, '#a9743f'); p.r(39, 20, 1, 21, '#a9743f'); p.r(10, 22, 28, 10, '#4a3428');
       for (let i = 0; i < 22; i++) { const w = 7 + i * 0.78; p.r(Math.round(24 - w), 3 + i, Math.round(w * 2), 1, i % 5 === 4 ? '#a8853f' : i % 5 < 2 ? '#dcb95f' : '#c9a24c'); }
@@ -812,9 +904,39 @@ input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;
     S.trap = spr(18, 16, (p) => { p.r(2, 11, 14, 3, '#7a4d2c'); [3, 6, 9, 12].forEach((x, i) => { p.r(x, 6 - (i % 2), 3, 6, '#cfcdc0'); p.r(x + 1, 3 - (i % 2), 1, 3, '#fff'); p.r(x + 2, 7, 1, 5, '#96958b'); }); });
     S.basket = [0, 1].map((f) => spr(20, 16, (p) => { p.e(10, 9, 7, 5, '#b98c5e'); for (let i = 0; i < 6; i++) p.r(4 + i * 2, 5, 1, 9, '#8a5a33'); p.r(3, 8, 14, 1, '#d8b082'); p.r(3, 11, 14, 1, '#d8b082'); p.e(10, 5, 5, 2, '#4a3428'); if (f) { p.r(8, 3, 5, 3, '#8fd0e8'); p.r(13, 2, 2, 4, '#5fa9c9'); } }));
 
+    /* ---------- 村落、防禦 ---------- */
+    S.tent = spr(46, 40, (p) => { for (let i = 0; i < 30; i++) { const w = 2 + i * 0.68; p.r(Math.round(23 - w), 7 + i, Math.round(w), 1, i % 9 === 8 ? '#a06a3e' : '#c98f5a'); p.r(23, 7 + i, Math.round(w), 1, i % 9 === 8 ? '#8a5a33' : '#b07a48'); } [[12, 28], [16, 20], [30, 24], [33, 32]].forEach(([x, y]) => { p.r(x, y, 4, 3, '#7a4d2c'); p.r(x + 1, y - 1, 2, 5, '#7a4d2c'); }); for (let i = 0; i < 17; i++) p.r(Math.round(23 - i * 0.34), 20 + i, Math.round(1 + i * 0.68), 1, '#3a2620'); p.l(20, 0, 25, 8, '#8a5a33', 2); p.l(26, 0, 21, 8, '#a9743f', 2); p.r(4, 36, 38, 1, '#6a4126'); });
+    S.farm = [0, 1, 2, 3, 4].map((f) => spr(18, 18, (p) => { p.r(1, 3, 16, 14, '#7a4a30'); [5, 9, 13].forEach((y) => { p.r(1, y, 16, 2, '#5d3524'); p.r(1, y - 1, 16, 1, '#94603f'); }); if (f) [4, 9, 14].forEach((x, i) => [4, 10].forEach((y, j) => { const h = f; p.r(x - 1, y + 3 - h, 2, h + 1, '#4f9443'); p.r(x - 2, y + 3 - h, 4, 1 + (f > 2 ? 1 : 0), '#74b350'); if (f === 4) { p.r(x - 2, y + 4, 4, 2, '#c2478a'); p.r(x - 2, y + 4, 1, 1, '#f08ac0'); } })); }, '#4a2c1e'));
+    S.coop = [0, 1].map((f) => spr(36, 32, (p) => { p.r(4, 12, 14, 12, '#a9743f'); for (let i = 0; i < 9; i++) p.r(11 - i, 4 + i, i * 2 + 1, 1, i % 3 ? '#dcb95f' : '#a8853f'); p.r(8, 16, 6, 8, '#3a2620'); [2, 10, 18, 26, 33].forEach((x) => p.r(x, 20, 2, 10, '#8a5a33')); p.r(1, 22, 34, 2, '#c08a57'); p.r(1, 27, 34, 1, '#a9743f'); p.e(24, 17, 4, 3, '#f7e7c1'); p.r(26, 11, 3, 5, '#f7e7c1'); p.r(27, 9, 2, 2, '#d8324a'); p.r(29, 13, 2, 1, '#f2a02e'); p.r(28, 12, 1, 1, INK); if (f) { p.e(17, 28, 2, 2, '#fff7e0'); p.e(21, 28, 2, 2, '#fff7e0'); } }));
+    S.tower = spr(30, 54, (p) => { p.l(6, 18, 3, 51, '#7a4d2c', 3); p.l(21, 18, 24, 51, '#6a4126', 3); p.l(6, 34, 23, 46, '#93623a', 2); p.l(23, 34, 6, 46, '#93623a', 2); p.r(3, 18, 24, 4, '#a9743f'); p.r(3, 18, 24, 1, '#d8b082'); [3, 9, 15, 21, 25].forEach((x) => p.r(x, 11, 2, 7, '#8a5a33')); p.r(3, 12, 24, 1, '#c08a57'); for (let i = 0; i < 8; i++) p.r(15 - i * 1.7 - 1, 2 + i, i * 3.4 + 3, 1, i % 3 === 2 ? '#a8853f' : '#dcb95f'); p.r(5, 9, 2, 4, '#7a4d2c'); p.r(23, 9, 2, 4, '#7a4d2c'); p.l(11, 12, 19, 14, '#fff7e0'); });
+    S.well = [0, 1].map((f) => spr(26, 32, (p) => { p.r(3, 5, 2, 18, '#7a4d2c'); p.r(21, 5, 2, 18, '#7a4d2c'); for (let i = 0; i < 6; i++) p.r(13 - i * 2 - 1, 1 + i, i * 4 + 3, 1, i % 3 ? '#dcb95f' : '#a8853f'); p.r(5, 10, 16, 2, '#a9743f'); p.r(12, 12, 2, 7, '#d8b082'); p.e(13, 23, 10, 6, '#77766f'); p.e(13, 21, 10, 4, '#b3b1a4'); p.e(13, 21, 7, 3, f ? '#4fb0e0' : '#2b3a4a'); if (f) p.r(9, 20, 4, 1, '#d5f2ff'); [[4, 25], [10, 27], [17, 26]].forEach(([x, y]) => p.r(x, y, 5, 1, '#5f5e59')); }));
+    S.road = [0, 1, 2, 3].map((f) => spr(16, 16, (p) => { [[1, 2, 6, 5], [8, 1, 7, 4], [2, 8, 4, 6], [7, 6, 8, 5], [7, 12, 7, 3]].forEach(([x, y, w, h], i) => { const X = f % 2 ? 16 - x - w : x, Y = f > 1 ? 16 - y - h : y; p.r(X, Y, w, h, i % 2 ? '#a9a79b' : '#b9b7aa'); p.r(X, Y, w, 1, '#d2d0c4'); }); }, '#7d7b70'));
+    S.kiln = spr(32, 36, (p) => { p.r(13, 2, 6, 8, '#8f4a2e'); p.r(12, 2, 8, 2, '#c67346'); p.e(16, 21, 13, 13, '#b5613a'); p.e(13, 18, 9, 9, '#cf7d50'); p.r(3, 29, 26, 5, '#8f4a2e'); p.e(16, 27, 5, 6, '#3a1d18'); p.e(16, 29, 3, 3, '#f2762e'); p.e(16, 30, 2, 2, '#ffe27a'); p.e(28, 31, 3, 3, '#d8a06a'); p.r(27, 27, 3, 2, '#8f5a3a'); p.e(4, 32, 2, 2, '#d8a06a'); });
+    S.house = spr(50, 48, (p) => { p.r(7, 21, 36, 25, '#c98f5a'); p.r(7, 21, 36, 4, '#a06a3e'); p.r(7, 40, 36, 6, '#a9743f'); [[10, 28], [36, 34], [12, 36], [33, 27]].forEach(([x, y]) => p.r(x, y, 4, 1, '#e0b07c')); p.r(20, 28, 10, 18, '#3a2620'); p.r(18, 26, 14, 2, '#7a4d2c'); p.e(36, 32, 2, 2, '#3a2620'); for (let i = 0; i < 20; i++) { const w = 5 + i * 1.02; p.r(Math.round(25 - w), 3 + i, Math.round(w * 2), 1, i % 5 === 4 ? '#9c7a35' : i % 5 < 2 ? '#e0bd63' : '#cba24c'); } for (let i = 0; i < 12; i++) p.r(2 + i * 4, 22 + (i % 2) * 2, 3, 3, '#cba24c'); p.r(19, 1, 12, 3, '#8a5a33'); });
+    S.sling = spr(34, 34, (p) => { p.e(17, 26, 14, 6, '#77766f'); p.e(17, 23, 14, 6, '#a9a79b'); [[6, 24], [13, 27], [22, 26], [26, 22]].forEach(([x, y]) => p.r(x, y, 5, 1, '#77766f')); p.l(10, 24, 16, 10, '#7a4d2c', 2); p.l(24, 24, 17, 10, '#7a4d2c', 2); p.l(6, 18, 27, 4, '#a9743f', 3); p.r(3, 16, 6, 5, '#6a4126'); p.e(27, 4, 3, 3, '#b3b1a4'); p.e(27, 25, 3, 3, '#8d8b80'); p.e(24, 23, 2, 2, '#8d8b80'); });
+    S.brazier = spr(24, 26, (p) => { p.r(9, 12, 6, 10, '#7a4d2c'); p.r(5, 21, 14, 3, '#96958b'); p.r(5, 21, 14, 1, '#cfcdc0'); p.e(12, 9, 9, 4, '#b8682c'); p.r(3, 6, 18, 3, '#e08a3c'); p.r(3, 6, 18, 1, '#ffd08a'); p.r(8, 14, 8, 2, '#e08a3c'); });
+    /* ---------- 文明地標 ---------- */
+    S.totem = spr(26, 62, (p) => { p.r(8, 5, 10, 54, '#93623a'); p.r(8, 5, 2, 54, '#b98048'); p.r(16, 5, 2, 54, '#6a4126'); p.r(2, 9, 22, 4, '#d8552f'); p.r(2, 9, 22, 1, '#ff8a5a'); p.r(1, 12, 4, 3, '#46adb5'); p.r(21, 12, 4, 3, '#46adb5'); const face = (y, c, e) => { p.r(6, y, 14, 14, c); p.r(8, y + 4, 4, 3, '#fff7e0'); p.r(14, y + 4, 4, 3, '#fff7e0'); p.r(10, y + 5, 2, 2, INK); p.r(14, y + 5, 2, 2, INK); p.r(9, y + 10, 8, 2, INK); p.r(10, y + 10, 1, 1, '#fff'); p.r(15, y + 10, 1, 1, '#fff'); p.r(6, y, 14, 2, e); }; face(3, '#ffc94a', '#e8472b'); face(21, '#46adb5', '#fff7e0'); face(39, '#d8552f', '#ffc94a'); p.r(4, 56, 18, 4, '#77766f'); p.r(4, 56, 18, 1, '#b3b1a4'); });
+    S.stones = spr(66, 46, (p) => { const st = (x, y, w, h) => { p.r(x, y, w, h, '#8d8b80'); p.r(x, y, 2, h, '#b9b7aa'); p.r(x + w - 2, y, 2, h, '#6b6a62'); p.r(x + 2, y + h - 6, 3, 3, '#7fa05c'); }; st(16, 8, 8, 24); st(42, 8, 8, 24); p.r(13, 3, 40, 6, '#a9a79b'); p.r(13, 3, 40, 1, '#d2d0c4'); st(2, 16, 9, 27); st(17, 17, 9, 27); st(39, 17, 9, 27); st(55, 16, 9, 27); p.r(0 + 1, 11, 27, 6, '#b3b1a4'); p.r(1, 11, 27, 1, '#dedccf'); p.r(37, 11, 28, 6, '#b3b1a4'); p.r(37, 11, 28, 1, '#dedccf'); p.r(28, 38, 9, 4, '#77766f'); p.r(31, 26, 3, 3, '#7ed0cc'); p.r(20, 24, 2, 5, '#7ed0cc'); p.r(43, 24, 2, 5, '#7ed0cc'); });
+    S.barn = spr(56, 54, (p) => { [8, 20, 34, 45].forEach((x) => p.r(x, 38, 4, 14, '#6a4126')); p.r(5, 22, 46, 18, '#b98048'); for (let i = 0; i < 6; i++) p.r(5, 22 + i * 3, 46, 1, '#93623a'); p.r(22, 25, 12, 15, '#4a3020'); p.r(24, 27, 8, 13, '#6a4126'); p.l(24, 40, 20, 52, '#d8b082', 2); p.l(31, 40, 27, 52, '#d8b082', 2); [43, 47].forEach((y) => p.r(23, y, 8, 1, '#d8b082')); for (let i = 0; i < 20; i++) { const w = 6 + i * 1.08; p.r(Math.round(28 - w), 3 + i, Math.round(w * 2), 1, i % 5 === 4 ? '#a8853f' : i % 5 < 2 ? '#f0cf74' : '#dcb95f'); } p.r(20, 1, 16, 3, '#d8552f'); [[9, 26], [40, 26]].forEach(([x, y]) => { p.r(x + 2, y, 2, 10, '#b9a03c'); p.r(x, y, 6, 4, '#ffdf7a'); }); });
+    S.forge = spr(54, 56, (p) => { p.r(21, 2, 12, 16, '#77766f'); p.r(19, 2, 16, 3, '#a9a79b'); for (let i = 0; i < 34; i++) { const w = 9 + i * 0.5; p.r(Math.round(27 - w), 17 + i, Math.round(w * 2), 1, i % 7 === 6 ? '#5f5e59' : '#8d8b80'); p.r(Math.round(27 - w), 17 + i, 3, 1, '#b3b1a4'); } for (let y = 18; y < 50; y += 7) for (let x = 14 + (y % 2) * 4; x < 42; x += 9) p.r(x, y, 1, 6, '#5f5e59'); p.e(27, 42, 10, 10, '#3a1d18'); p.e(27, 45, 8, 7, '#e8472b'); p.e(27, 46, 6, 5, '#f79a2e'); p.e(27, 48, 3, 3, '#ffe27a'); p.r(36, 48, 14, 4, '#e08a3c'); p.r(36, 48, 14, 1, '#ffd08a'); p.r(3, 46, 9, 7, '#6b6a66'); p.r(5, 47, 2, 2, '#e08a3c'); p.r(8, 49, 2, 2, '#e08a3c'); });
+    S.temple = spr(76, 72, (p) => { const st = (x, y, w, h) => { p.r(x, y, w, h, '#9c9a8e'); p.r(x, y, w, 2, '#d2d0c4'); for (let a = x + 5; a < x + w - 3; a += 11) p.r(a, y + 4 + (a % 3), 5, 1, '#7d7b70'); p.r(x + 3, y + h - 3, 4, 2, '#7fa05c'); }; st(2, 58, 72, 12); st(9, 47, 58, 12); st(16, 36, 44, 12); p.r(22, 22, 32, 15, '#93623a'); [22, 30, 43, 51].forEach((x) => { p.r(x, 20, 3, 17, '#6a4126'); p.r(x, 20, 1, 17, '#b98048'); }); p.r(33, 23, 10, 14, '#3a2620'); p.e(38, 31, 3, 5, '#f2762e'); p.e(38, 33, 2, 3, '#ffe27a'); for (let i = 0; i < 17; i++) { const w = 5 + i * 1.12; p.r(Math.round(38 - w), 5 + i, Math.round(w * 2), 1, i % 5 === 4 ? '#a8853f' : i % 5 < 2 ? '#f0cf74' : '#dcb95f'); } p.l(33, 0, 38, 8, '#e08a3c', 2); p.l(43, 0, 38, 8, '#e08a3c', 2); p.e(38, 14, 4, 4, '#e08a3c'); p.e(38, 14, 2, 2, '#46adb5'); p.r(32, 47, 12, 23, '#b9b7aa'); for (let y = 48; y < 70; y += 4) p.r(32, y, 12, 1, '#77766f'); [5, 63].forEach((x) => { p.r(x, 44, 8, 14, '#d8552f'); p.r(x, 44, 8, 2, '#ffc94a'); p.r(x + 1, 48, 2, 2, '#fff7e0'); p.r(x + 5, 48, 2, 2, '#fff7e0'); p.r(x + 1, 53, 6, 2, INK); }); });
+
     /* ---------- 圖示 ---------- */
     const I = (A.I = {}), ic = (k, fn) => { I[k] = spr(16, 16, fn); };
     ic('wood', (p) => { p.r(2, 8, 11, 4, '#93623a'); p.r(2, 8, 11, 1, '#c08a57'); p.r(5, 4, 9, 4, '#a9743f'); p.r(5, 4, 9, 1, '#d8b082'); p.r(12, 8, 2, 4, '#e6c79a'); p.r(13, 4, 2, 4, '#e6c79a'); });
+    ic('seed', (p) => { [[4, 9], [8, 6], [11, 10], [7, 12]].forEach(([x, y], i) => { p.e(x, y, 2, 2, i % 2 ? '#f2c84b' : '#d9a83a'); p.r(x - 1, y - 1, 1, 1, '#fff0b8'); }); p.l(9, 5, 12, 2, '#74b350', 2); });
+    ic('clay', (p) => { p.e(8, 10, 6, 4, '#b5613a'); p.e(7, 7, 4, 3, '#d17f50'); p.r(5, 6, 3, 1, '#eda074'); });
+    ic('copper', (p) => { p.e(8, 9, 6, 5, '#7a7972'); p.r(4, 7, 4, 3, '#e08a3c'); p.r(9, 9, 4, 3, '#e08a3c'); p.r(7, 5, 3, 2, '#ffd08a'); p.r(5, 11, 2, 1, '#4fae8e'); });
+    ic('yam', (p) => { p.l(3, 5, 11, 10, '#a83a6a', 4); p.e(8, 8, 4, 3, '#c2478a'); p.r(5, 6, 4, 1, '#f08ac0'); p.r(2, 4, 2, 2, '#74b350'); });
+    ic('egg', (p) => { p.e(8, 9, 4, 5, '#fff7e0'); p.e(7, 7, 2, 2, '#ffffff'); p.r(6, 12, 5, 1, '#e6cba0'); });
+    ic('shield', (p) => { p.e(8, 8, 6, 6, '#a9743f'); p.e(8, 8, 4, 4, '#d8b082'); p.r(7, 2, 2, 12, '#6a4126'); p.r(2, 7, 12, 2, '#6a4126'); p.e(8, 8, 2, 2, '#d8552f'); });
+    ic('helm', (p) => { p.e(8, 8, 5, 5, '#fff7e0', 1); p.r(3, 8, 11, 4, '#fff7e0'); p.r(5, 8, 2, 2, INK); p.r(10, 8, 2, 2, INK); p.l(2, 6, 1, 2, '#d8b082', 2); p.l(13, 6, 14, 2, '#d8b082', 2); p.r(6, 12, 1, 2, '#fff7e0'); p.r(9, 12, 1, 2, '#fff7e0'); });
+    ic('sword', (p) => { p.l(5, 10, 12, 2, '#e08a3c', 3); p.l(5, 10, 12, 2, '#ffd08a'); p.l(3, 8, 7, 13, '#b8682c', 2); p.l(1, 13, 4, 11, '#6a4126', 2); });
+    ic('baxe', (p) => { p.l(3, 13, 10, 5, '#6a4126', 2); p.r(8, 2, 5, 6, '#e08a3c'); p.r(12, 1, 2, 8, '#ffd08a'); p.l(5, 3, 8, 3, '#e08a3c', 2); });
+    ic('armor', (p) => { p.r(4, 3, 8, 11, '#e08a3c'); p.r(4, 3, 8, 1, '#ffd08a'); p.r(2, 4, 2, 5, '#b8682c'); p.r(12, 4, 2, 5, '#b8682c'); p.r(7, 5, 2, 8, '#b8682c'); p.r(5, 7, 1, 4, '#ffd08a'); p.r(6, 3, 4, 2, '#6a4126'); p.r(4, 12, 8, 2, '#a9743f'); });
+    ic('dog', (p) => { p.r(4, 4, 8, 8, '#e6b074'); p.r(2, 3, 3, 6, '#c98a4b'); p.r(11, 3, 3, 6, '#c98a4b'); p.r(5, 6, 2, 2, INK); p.r(9, 6, 2, 2, INK); p.r(6, 9, 4, 3, '#fff0d8'); p.r(7, 9, 2, 1, INK); p.r(7, 12, 2, 2, '#e56a7a'); });
+    ic('age', (p) => { p.r(6, 2, 5, 12, '#93623a'); p.r(3, 4, 11, 2, '#d8552f'); p.r(6, 6, 5, 4, '#ffc94a'); p.r(7, 7, 1, 1, INK); p.r(9, 7, 1, 1, INK); p.r(5, 13, 7, 1, '#77766f'); });
     ic('stone', (p) => { p.e(8, 9, 6, 5, '#8d8b80'); p.e(7, 7, 4, 3, '#b3b1a4'); p.r(5, 5, 3, 1, '#d9d7cb'); });
 ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 3, 9, 12], [12, 1, 12, 14]].forEach(([x, a, , b], i) => { p.r(x, a + 1, 2, b - a - 2, i ? '#ffb03c' : '#ffe27a'); p.r(x - 1, a, 2, 2, i ? '#ffb03c' : '#ffe27a'); p.r(x - 1, b - 2, 2, 2, i ? '#ffb03c' : '#ffe27a'); }); });
     ic('sk1', (p) => { p.r(6, 2, 4, 12, '#fff7e0'); p.r(2, 6, 12, 4, '#fff7e0'); p.r(7, 3, 2, 10, '#5fbf5a'); p.r(3, 7, 10, 2, '#5fbf5a'); });
@@ -847,7 +969,7 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
     ic('make', (p) => { p.l(3, 13, 10, 6, '#a9743f', 3); p.r(7, 2, 7, 5, '#a9a79b'); p.r(7, 2, 7, 1, '#d9d7cb'); });
     ic('eat', (p) => { p.e(7, 7, 5, 5, '#c97a3f'); p.e(6, 5, 3, 2, '#e8a866'); p.l(10, 10, 13, 13, '#fff7e0', 2); });
     ic('chat', (p) => { p.r(2, 3, 12, 8, '#f7e7c1'); p.r(4, 11, 3, 2, '#f7e7c1'); [4, 7, 10].forEach((x) => p.r(x, 6, 2, 2, '#8a5a33')); });
-    A.icon = (k) => I[k] || (S[k] && (Array.isArray(S[k]) ? S[k][S[k].length - 1] : S[k]));
+    A.icon = (k) => (k === 'farm' ? S.farm[4] : k === 'road' ? S.road[0] : null) || I[k] || (S[k] && (Array.isArray(S[k]) ? S[k][S[k].length - 1] : S[k]));
   };
 
   /* ---------- 首頁插畫：夕陽下的營地 ---------- */
@@ -905,6 +1027,11 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
     f_grass: [N(3200, 0.04, 0.09)], f_sand: [N(6000, 0.05, 0.08)], f_water: [N(1500, 0.09, 0.09, { to: 4200 })], f_rock: [Z(5200, 0.025, 0.07)], hop: [P(25, 220, 440, 0.1, 0.1)],
     /* 採集 */
     chop1: [N(1700, 0.09, 0.4), P('t', 190, 80, 0.09, 0.4)], chop4: [Z(9000, 0.07, 0.3), N(5200, 0.05, 0.25), P(12, 1500, 900, 0.05, 0.08)], chop2: [N(3800, 0.14, 0.25), P('t', 260, 170, 0.08, 0.25)], chop3: [N(5200, 0.06, 0.2), N(6800, 0.06, 0.16, { t: 0.06 })], chop5: [N(2600, 0.05, 0.3)], chop6: [N(1500, 0.07, 0.3), P('t', 170, 120, 0.06, 0.3)], chop7: [Z(7000, 0.05, 0.22), Z(8200, 0.04, 0.16, { t: 0.05 })],
+    chop8: [N(5600, 0.07, 0.25), N(7400, 0.06, 0.2, { t: 0.05 })], chop9: [N(800, 0.1, 0.4), P('t', 130, 90, 0.08, 0.35)], chop10: [Z(11000, 0.08, 0.3), P(12, 2100, 1700, 0.09, 0.12), N(5200, 0.04, 0.2)], fell10: [Z(9000, 0.2, 0.3), N(1400, 0.35, 0.35, { to: 300 }), P(12, 1800, 900, 0.3, 0.12)],
+    reap: [N(4200, 0.1, 0.25), P(25, 'G5', 0, 0.06, 0.12, { t: 0.06 }), P(25, 'D6', 0, 0.12, 0.12, { t: 0.12 })], ripe: run(12, 'D5 G5 B5', 0.07, 0.1),
+    hammer: [N(1100, 0.07, 0.4), P('t', 210, 120, 0.08, 0.4), P(50, 880, 0, 0.03, 0.08)], lob: [N(1800, 0.25, 0.25, { to: 5200, up: 1 }), P('t', 120, 260, 0.2, 0.3)], boom: [P('t', 110, 36, 0.3, 0.6), N(900, 0.35, 0.4, { to: 160 })],
+    age: run(50, 'C5 . C5 C5 G5 . E5 G5 C6 . . G5 C6 E6', 0.11, 0.17).concat(run(25, 'E4 . E4 E4 C5 . G4 C5 E5 . . E5 G5 C6', 0.11, 0.12), run('t', 'C3 . . C3 G3 . . G3 C4 . . G3 C4 C4', 0.11, 0.4), [0, 0.33, 0.44, 0.88, 1.21].map((t) => N(500, 0.14, 0.3, { t }))),
+    tame: run(25, 'G5 . B5 D6', 0.07, 0.15).concat([P(50, 520, 760, 0.07, 0.2, { t: 0.34 }), P(50, 560, 820, 0.08, 0.2, { t: 0.46 })]), dog_cry: [P(50, 430, 640, 0.06, 0.2, { b: 0.04 }), N(2200, 0.04, 0.15), P(50, 450, 660, 0.07, 0.2, { t: 0.14, b: 0.04 })], bite: [P(50, 300, 180, 0.08, 0.2, { b: 0.1 }), N(3400, 0.06, 0.3)], whine: [P(25, 900, 620, 0.2, 0.14), P(25, 860, 520, 0.28, 0.14, { t: 0.24 })],
     fell1: [N(2600, 0.5, 0.2, { to: 700, up: 1 }), P('t', 140, 48, 0.35, 0.45, { t: 0.3 }), N(700, 0.3, 0.32, { t: 0.42 })], fell4: [N(1400, 0.4, 0.5, { to: 300 }), Z(3000, 0.2, 0.25, { t: 0.05 }), P('t', 100, 40, 0.3, 0.5)],
     get: [P(50, 'B5', 0, 0.05, 0.11), P(50, 'E6', 0, 0.16, 0.11, { t: 0.05 })], get_food: [P(25, 'G5', 0, 0.05, 0.12), P(25, 'C6', 0, 0.05, 0.12, { t: 0.05 }), P(25, 'E6', 0, 0.12, 0.12, { t: 0.1 })], get_hide: [P(50, 'D5', 0, 0.06, 0.12), P(50, 'A5', 0, 0.14, 0.12, { t: 0.06 })],
     /* 製作、建造、營火 */
@@ -1032,7 +1159,7 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
   async function unlock(code) {
     if (!root.crypto || !crypto.subtle) throw new Error('insecure');
     const base = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveBits']);
-    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('isle-days-v2'), iterations: 80000 }, base, 384));
+    const bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('tribe-v3'), iterations: 80000 }, base, 384));
     topic = 'isle1/' + [...bits.slice(0, 16)].map((v) => v.toString(16).padStart(2, '0')).join('');
     key = await crypto.subtle.importKey('raw', bits.slice(16), 'AES-GCM', false, ['encrypt', 'decrypt']);
   }
@@ -1163,7 +1290,7 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
   const pic = (s, w, h) => { const c = A.cv(w || s.width, h || s.height), g = c.getContext('2d'); g.imageSmoothingEnabled = false; const k = Math.min(1, c.width / s.width, c.height / s.height); g.drawImage(s, Math.round((c.width - s.width * k) / 2), Math.round(c.height - s.height * k), Math.round(s.width * k), Math.round(s.height * k)); return c; };
   const COL = ['#e8472b', '#ff8fa3', '#4fb0e0', '#ffd75e'];
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  A.build();
+  A.build(); $('hand').getContext('2d').drawImage(A.I.hand, 0, 0);
 
   let uid = null; try { uid = sessionStorage.getItem('isle.uid') || localStorage.getItem('isle.uid'); if (!uid) { uid = NET.id; localStorage.setItem('isle.uid', uid); } } catch (e) { uid = NET.id; }
   NET.id = uid;
@@ -1181,7 +1308,7 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
   function me() { nick = clean($('nick').value) || ['阿海', '小椰', '阿石', '小火'][face]; $('nick').value = nick; store.set('nick', nick); NET.nick = nick; NET.char = face; return { id: uid, n: nick, c: face }; }
   function home() {
     G.role = ''; G.R = null; G.me = null; G.ended = 0; $('hud').hidden = true; $('home').hidden = false; $('intro').hidden = true; $('veil').hidden = true; $('lost').hidden = true; $('craft').hidden = true; show('s-start');
-    SND.music('title'); const L = store.get('saves2', []), b = $('b-load'); b.hidden = !L.length; if (L.length) b.textContent = '繼續第 ' + L[0].day + ' 天（' + L[0].names.join('、') + '）';
+    SND.music('title'); const L = store.get('saves3', []), b = $('b-load'); b.hidden = !L.length; if (L.length) b.textContent = '繼續第 ' + L[0].day + ' 天（' + L[0].names.join('、') + '）';
     const r = store.get('best', []), box = $('recs'); box.textContent = ''; if (r.length) { box.append(el('span', '', '最佳紀錄')); r.slice(0, 3).forEach((q) => box.append(el('span', '', '第 ' + q.day + ' 天　' + q.names.join('、')))); }
   }
   const room = () => {
@@ -1208,7 +1335,7 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
   const link = () => location.origin + location.pathname + '#' + NET.code;
   async function invite(btn) {
     const old = '傳邀請連結給朋友', url = link(), text = '一起來荒島求生，點開就能玩。房間代碼 ' + NET.code;
-    if (navigator.share) try { await navigator.share({ title: '撐到第幾天', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    if (navigator.share) try { await navigator.share({ title: '原始部落', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(url); btn.textContent = '連結已複製，貼給朋友就好'; } catch (e) { btn.textContent = url; } setTimeout(() => { btn.textContent = old; }, 4000);
   }
 
@@ -1224,17 +1351,18 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
     $('home').hidden = true; $('hud').hidden = false; $('veil').hidden = true; $('lost').hidden = true; G.build = ''; G.hold = false; G.inv = 1; G.me = G.R.S.pl.find((P) => P.id === uid) || null; hud(true); lockScreen(); if (G.me && G.seen !== G.R.S.gid) { G.seen = G.R.S.gid; intro(); }
   }
   function intro() { const b = $('intro'), c = G.me.c, d = el('div'); b.textContent = ''; d.id = 'roleinfo2'; const box = el('div'); box.id = 'roleinfo'; roleText(box, c); d.append(box); const k = el('button', 'btn hot', '知道了'); k.onclick = () => { b.hidden = true; SND.play('ok'); }; b.append(pic(A.S.man[c][0][0]), el('h2', '', '你是' + ROLE[c].n), d, k); b.hidden = false; SND.play('start'); }
-  function launch(S) { // 房主或單人
+  function launch(S) { $('s-room').hidden = $('s-start').hidden = true; $('growing').hidden = false; setTimeout(() => { launch1(S); $('growing').hidden = true; }, 60); }
+  function launch1(S) { // 房主或單人
     const old = S; S = S || Z.fresh(Math.floor(Math.random() * 1e9)); if (old) { S.pl.forEach((P) => { P.on = 0; }); S.pz = ''; }
     adopt(S); G.crew.forEach((p) => Z.join(G.R, p.id, p.n, p.c)); G.load = null; G.q++; G.at = performance.now(); enter();
     if (G.role === 'host') NET.links.forEach((L) => sendInit(L.id));
   }
   function save() {
-    if (!G.R || !G.me || G.R.S.ph !== 'play') return; const S = strip(G.R.S), L = store.get('saves2', []).filter((q) => q.gid !== S.gid);
-    L.unshift({ gid: S.gid, day: S.day, names: S.pl.map((P) => P.n), at: Date.now(), S }); while (L.length > 3) L.pop(); if (!store.set('saves2', L)) store.set('saves2', L.slice(0, 1));
+    if (!G.R || !G.me || G.R.S.ph !== 'play') return; const S = strip(G.R.S), L = store.get('saves3', []).filter((q) => q.gid !== S.gid);
+    L.unshift({ gid: S.gid, day: S.day, names: S.pl.map((P) => P.n), at: Date.now(), S }); while (L.length > 3) L.pop(); if (!store.set('saves3', L)) store.set('saves3', L.slice(0, 1));
   }
   function finish() {
-    if (G.ended) return; G.ended = 1; const S = G.R.S; store.set('saves2', store.get('saves2', []).filter((q) => q.gid !== S.gid)); SND.play('over'); $('intro').hidden = true; G.build = ''; G.hold = false; $('craft').hidden = true;
+    if (G.ended) return; G.ended = 1; const S = G.R.S; store.set('saves3', store.get('saves3', []).filter((q) => q.gid !== S.gid)); SND.play('over'); $('intro').hidden = true; G.build = ''; G.hold = false; $('craft').hidden = true;
     const best = store.get('best', []), top = !best.length || S.day > best[0].day; best.push({ day: S.day, names: S.pl.map((P) => P.n), at: Date.now() }); best.sort((a, b) => b.day - a.day); store.set('best', best.slice(0, 5));
     setTimeout(() => { if (G.R && G.R.S === S && S.ph === 'end') endCard(S, top); }, 1500);
   }
@@ -1255,11 +1383,11 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
   function snapshot() {
     const S = G.R.S;
     return { t: 's', a: [r2(S.t), S.day, S.pz], p: S.pl.map((P) => (P.on ? [r2(P.x), r2(P.y), P.d, P.mv || 0, r0(P.hp * 10) / 10, r0(P.fo), r0(P.wa), r0(P.te), r0(P.dn * 10) / 10, r2(P.rv), P.dead, P.in && P.in.h ? 1 : 0, P.tl || '', P.tp || 0, (P.wm || 0) + (P.rf || 0) * 2, Math.ceil(P.sk || 0)] : 0)),
-      m: S.mob.map((m) => [m.i, m.k, r2(m.x), r2(m.y), r0(m.h), m.d, m.mv || 0, m.at || 0, m.md]), f: S.st.filter((q) => q.k === 'fire').map((q) => [q.i, r0(q.f)]) };
+      m: S.mob.map((m) => { const v = [m.i, m.k, r2(m.x), r2(m.y), r0(m.h), m.d, m.mv || 0, m.at || 0, m.md]; if (m.own) v.push(m.own); return v; }), f: S.st.filter((q) => q.k === 'fire').map((q) => [q.i, r0(q.f)]) };
   }
   function patches() {
     const R = G.R, S = R.S, w = { t: 'w' }; let any = false;
-    if (R.di) { w.inv = S.inv; w.tech = S.tech; w.did = S.did; w.stage = S.stage; R.di = false; any = true; G.inv = 1; }
+    if (R.di) { w.inv = S.inv; w.tech = S.tech; w.did = S.did; w.age = S.age; R.di = false; any = true; G.inv = 1; }
     if (R.dn.size) { w.nd = [...R.dn].map((k) => [k, S.nd[k] || 0]); R.dn.clear(); any = true; }
     if (R.ds.size) { w.st = [...R.ds].map((i) => [i, S.st.find((q) => q.i === i) || 0]); R.ds.clear(); any = true; }
     if (R.roster) { w.pl = strip({ pl: S.pl, mob: [] }).pl; R.roster = false; any = true; }
@@ -1312,7 +1440,7 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
     if (G.role !== 'join') return;
     if (m.t === 'full') { $('roomn').textContent = '這個房間已經有四個人了。'; $('roomn').classList.add('warn'); return; }
     if (m.t === 'lobby' && Array.isArray(m.pl)) { const k = G.crew.length; G.crew = m.pl.slice(0, 4).map((p) => ({ id: String(p.id), n: clean(p.n), c: p.c & 3 })); if (G.crew.length > k) SND.play('join'); room(); return; }
-    if (m.t === 'init' && m.S && m.S.v === 2) {
+    if (m.t === 'init' && m.S && m.S.v === 3) {
       const old = G.me, was = G.R && G.R.S, S = m.S; S.pl.forEach((P) => { P.n = clean(P.n); const o = was && was.gid === S.gid && was.pl.find((q) => q.id === P.id); if (o) { P.rx = o.rx; P.ry = o.ry; if (P.id === uid && (o.tp || 0) === (P.tp || 0)) { P.x = o.x; P.y = o.y; P.d = o.d; } } });
       if (was && was.gid === S.gid) S.mob.forEach((q) => { const o = was.mob.find((z) => z.i === q.i); if (o) { q.rx = o.rx; q.ry = o.ry; } });
       const R = adopt(S); R.q = m.q; G.inv = 1; G.me = S.pl.find((P) => P.id === uid) || null; if (!old || !was || was.gid !== S.gid || $('hud').hidden) enter(); if (S.ph === 'end') finish(); return;
@@ -1320,15 +1448,15 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
     const R = G.R; if (!R) { if ((m.t === 's' || m.t === 'w') && performance.now() - (G.ask || 0) > 1500) { G.ask = performance.now(); NET.send('host', { t: 'need' }); } return; } const S = R.S;
     if (m.t === 'w') {
       if (m.q !== R.q + 1) { if (m.q > R.q && performance.now() - (G.ask || 0) > 1500) { G.ask = performance.now(); NET.send('host', { t: 'need' }); } if (m.q <= R.q) return; } else R.q = m.q;
-      if (m.inv) { S.inv = m.inv; S.tech = m.tech; S.did = m.did; S.stage = m.stage; G.inv = 1; }
+      if (m.inv) { S.inv = m.inv; S.tech = m.tech; S.did = m.did; S.age = m.age; G.inv = 1; }
       if (m.nd) m.nd.forEach(([k, v]) => { if (v) S.nd[k] = v; else delete S.nd[k]; });
-      if (m.st) m.st.forEach(([i, q]) => { const j = S.st.findIndex((o) => o.i === i); if (j >= 0) { R.grid.delete(S.st[j].y * N + S.st[j].x); S.st.splice(j, 1); } if (q) { S.st.push(q); R.grid.set(q.y * N + q.x, q); } });
+      if (m.st) m.st.forEach(([i, q]) => { const j = S.st.findIndex((o) => o.i === i); let pop0 = 0; if (j >= 0) { pop0 = S.st[j].pop || 0; R.grid.delete(S.st[j].y * N + S.st[j].x); S.st.splice(j, 1); } if (q) { if (pop0) q.pop = pop0; S.st.push(q); R.grid.set(q.y * N + q.x, q); } });
       if (m.pl) { m.pl.forEach((P) => { P.n = clean(P.n); const o = S.pl.find((q) => q.id === P.id); if (o) { P.rx = o.rx; P.ry = o.ry; if (P.id === uid) { P.x = o.x; P.y = o.y; } } }); S.pl = m.pl; G.me = S.pl.find((P) => P.id === uid) || null; }
       if (m.ev) m.ev.forEach(event);
     } else if (m.t === 's' && Array.isArray(m.p)) {
       [S.t, S.day, S.pz] = m.a;
       m.p.forEach((v, i) => { const P = S.pl[i]; if (!P || !v) return; const mine = P.id === uid; if (!mine || (P.tp || 0) !== v[13] || v[8] > 0) { P.x = v[0]; P.y = v[1]; if (!mine) P.d = v[2]; if (mine && (P.tp || 0) !== v[13]) { P.rx = undefined; G.cam = null; } } if (!mine) { P.mv = v[3]; P.in = { h: v[11] }; P.tl = v[12]; } P.hp = v[4]; P.fo = v[5]; P.wa = v[6]; P.te = v[7]; P.dn = v[8]; P.rv = v[9]; P.dead = v[10]; P.tp = v[13]; P.wm = v[14] & 1; P.rf = v[14] >> 1; P.sk = v[15]; });
-      const old = new Map(S.mob.map((q) => [q.i, q])); S.mob = m.m.filter((v) => Z.MOB[v[1]]).map((v) => Object.assign(old.get(v[0]) || {}, { i: v[0], k: v[1], x: v[2], y: v[3], h: v[4], d: v[5], mv: v[6], at: v[7], md: v[8] }));
+      const old = new Map(S.mob.map((q) => [q.i, q])); S.mob = m.m.filter((v) => Z.MOB[v[1]]).map((v) => Object.assign(old.get(v[0]) || {}, { i: v[0], k: v[1], x: v[2], y: v[3], h: v[4], d: v[5], mv: v[6], at: v[7], md: v[8], own: v[9] || '' }));
       m.f.forEach(([i, f]) => { const q = S.st.find((o) => o.i === i); if (q) q.f = f; });
     }
   };
@@ -1350,9 +1478,9 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
   const boss = (k) => Z.MOB[k] && Z.MOB[k].cost > 4;
   function event(e) {
     const [k, x, y, v, who] = e; if (!G.R) return; const S = G.R.S, mine = who === uid;
-    if (k === 'get') { const [i, n] = String(v).split(':'); snd(i === 'hide' ? 'get_hide' : Z.FOOD[i] ? 'get_food' : 'get', x, y); if (mine) G.fly.push({ ic: i, n: Math.min(4, +n), x, y, l: 0 }); pop(x, y - 0.4, '+' + n, '#fff7e0', i); if (i === 'hide') tip('hide', '野獸會掉獸皮，之後可以做獸皮衣和獵弓'); if (i === 'meat') tip('meat', '生肉拿到營火旁，按「烤食物」再吃'); }
+    if (k === 'get') { const [i, n] = String(v).split(':'); snd(i === 'hide' ? 'get_hide' : Z.FOOD[i] ? 'get_food' : 'get', x, y); if (mine) G.tut.got = 1; if (mine) G.fly.push({ ic: i, n: Math.min(4, +n), x, y, l: 0 }); pop(x, y - 0.4, '+' + n, '#fff7e0', i); if (i === 'hide') tip('hide', '野獸會掉獸皮，可以做獸皮衣、帳篷和獵弓'); if (i === 'meat') tip('meat', '生肉拿到營火旁，按「烤食物」再吃'); }
     else if (k === 'full') { if (mine) { note1('背包裡的' + Z.ITEM[v] + '滿了'); SND.play('full'); } }
-    else if (k === 'chop') { const c = { 1: ['#7a4d2c', '#5fa953'], 2: ['#5fa953', '#a9743f'], 3: ['#d8324a', '#43894a'], 4: ['#a9a79b', '#77766f'], 5: ['#a9743f', '#74b350'], 6: ['#b98c5e'], 7: ['#a9a79b'] }[v]; snd('chop' + v, x, y); bits(x, y, 8, c || ['#fff']); G.shake = { x: Math.floor(x), y: Math.floor(y), l: 0.2 }; }
+    else if (k === 'chop') { const c = { 1: ['#7a4d2c', '#5fa953'], 2: ['#5fa953', '#a9743f'], 3: ['#d8324a', '#43894a'], 4: ['#a9a79b', '#77766f'], 5: ['#a9743f', '#74b350'], 6: ['#b98c5e'], 7: ['#a9a79b'], 8: ['#ffdf7a', '#f2c84b'], 9: ['#b5613a', '#d17f50'], 10: ['#e08a3c', '#ffd08a', '#77766f'] }[v]; snd('chop' + v, x, y); bits(x, y, 8, c || ['#fff']); G.shake = { x: Math.floor(x), y: Math.floor(y), l: 0.2 }; }
     else if (k === 'fell') { snd('fell' + v, x, y); bits(x, y - (v === 1 ? 0.8 : 0), 22, v === 1 ? ['#5fa953', '#3f8a49', '#9ad16f', '#7a4d2c'] : ['#a9a79b', '#77766f', '#d2d0c4'], 3.4); if (mine) quake(2); }
     else if (k === 'hit') { const [d, id] = String(v).split(':'), m = S.mob.find((q) => q.i === +id); snd('hit', x, y); pop(x, y - 0.6, '-' + d, '#ffe27a'); bits(x, y - 0.3, 7, ['#d8324a', '#fff7e0']); if (m) { m.fl = 0.16; if (m.k === 'chick') snd('chick_cry', x, y); } if (mine) quake(1.4); }
     else if (k === 'ouch') { snd('ouch', x, y); pop(x, y - 1, '-' + v, '#ff8b8b'); bits(x, y - 0.6, 6, ['#d8324a']); const P = S.pl.find((q) => q.id === who); if (P) P.fl = 0.2; if (mine) { quake(4); $('red').style.transition = 'none'; $('red').style.opacity = 0.75; requestAnimationFrame(() => requestAnimationFrame(() => { $('red').style.transition = 'opacity .5s'; $('red').style.opacity = 0; })); try { navigator.vibrate && navigator.vibrate(60); } catch (q) { /* 不支援 */ } tip('dodge', '野獸頭上出現驚嘆號就快退開，可以躲掉攻擊'); } }
@@ -1362,13 +1490,18 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
     else if (k === 'fuel' || k === 'cook') { snd(k, x, y); bits(x, y, 12, ['#ffe27a', '#f79a2e', '#e8472b'], 2.6); } else if (k === 'drink' || k === 'splash') { snd(k, x, y); bits(x, y, 8, ['#d5f2ff', '#59b8e0']); if (mine) G.tut.ate = 1; } else if (k === 'fix') { snd('fix', x, y); bits(x, y, 6, ['#ffe27a']); }
     else if (k === 'eat') { snd(v === 'water' ? 'drink' : 'eat', x, y); pop(x, y - 1.2, '', '', v); if (mine) G.tut.ate = 1; } else if (k === 'arrow') { snd('arrow', x, y); const [a, b] = String(v).split(':'); G.bits.push({ x, y: y - 0.5, vx: (a - x) / 0.14, vy: (b - y) / 0.14, c: '#fff7e0', l: 0.14, g: 0, s: 2 }); }
     else if (k === 'bad') { if (mine) { note1(v); SND.play('bad'); } } else if (k === 'say') { const P = S.pl.find((q) => q.id === who); SND.play('say' + v); if (P) { P.say = TALK[v]; P.sayT = 3; } }
-    else if (k === 'built') { snd('built', x, y); const q = S.st.find((z) => z.x === Math.floor(x) && z.y === Math.floor(y)); if (q) q.pop = 1; bits(x, y + 0.3, 14, ['#e6cba0', '#d8b082'], 2.4); if (v === 'fire') ring(x, y, 3.2, '#ffb03c'); if (v === 'wall') tip('wall', '人可以直接翻過木牆，野獸不行'); }
+    else if (k === 'built') { snd('built', x, y); const q = S.st.find((z) => z.x === Math.floor(x) && z.y === Math.floor(y)); if (q) q.pop = 1; bits(x, y + 0.3, 14, ['#e6cba0', '#d8b082'], 2.4); if (v === 'fire') ring(x, y, 3.2, '#ffb03c'); if (v === 'wall') tip('wall', '人可以直接翻過牆，野獸不行'); const D = Z.MAKE[v]; if (D && D.g === 'mark') toast('地基打好了，大家一起按住「動手蓋」', 3400); }
     else if (k === 'made') { const D = Z.MAKE[v]; SND.play('made'); G.show = { ic: v, l: 1.5 }; if (D) toast((mine ? '' : name(who)) + '做好了' + D.n + '，全隊都能用', 2300); } else if (k === 'done') { const [i, n] = String(v).split(':'); snd('done', x, y); pop(x, y - 0.8, '+' + n, '#fff7e0', i); }
-    else if (k === 'learn') { const L = Object.keys(Z.MAKE).filter((q) => Z.MAKE[q].at === v); setTimeout(() => { SND.play('learn'); toast('學會新東西：' + L.map((q) => Z.MAKE[q].n).join('、'), 3200); }, 1400); G.fresh = v; }
+    else if (k === 'age') { SND.play('age'); ring(x, y, 9, '#ffc94a'); ring(x, y, 6, '#fff7e0'); quake(5); bits(x, y - 1, 60, ['#ffc94a', '#e8472b', '#46adb5', '#fff7e0'], 6); G.card = { a: Z.AGE[v].n, b: v === 5 ? '你們完成了整個文明' : '文明升級了', l: 4 }; const L = Object.keys(Z.MAKE).filter((q) => Z.MAKE[q].at === v && Z.MAKE[q].g !== 'mark'); if (L.length) setTimeout(() => toast('學會 ' + L.length + ' 樣新東西，按「製作」看看', 3600), 3600); const m = Z.AGE[v].mat; if (m && m !== 'hide') setTimeout(() => toast('島上出現新材料：' + Z.ITEM[m], 3600), 4000); G.seek = {}; }
+    else if (k === 'hammer') { snd('hammer', x, y); bits(x, y, 6, ['#d8b082', '#a9a79b', '#fff7e0'], 2.4); const q = S.st.find((z) => z.x === Math.floor(x) && z.y === Math.floor(y)); if (q) q.sh = 0.15; }
+    else if (k === 'tame') { snd('tame', x, y); pop(x, y - 0.8, '收服了', '#ffb3c0', 'hp'); ring(x, y, 1.6, '#ff8fa3'); bits(x, y - 0.4, 12, ['#ff8fa3', '#fff7e0']); if (mine) toast('狗狗跟著你了，會幫你打野獸', 2800); }
+    else if (k === 'bite') { const [d, id] = String(v).split(':'), m = S.mob.find((q) => q.i === +id); snd('bite', x, y); pop(x, y - 0.6, '-' + d, '#ffd0a0'); bits(x, y - 0.3, 5, ['#d8324a', '#fff7e0']); if (m) m.fl = 0.16; } else if (k === 'whine') { snd('whine', x, y); if (mine) toast('狗狗受傷了，趴著休息一下就會好', 2400); }
+    else if (k === 'reap') { snd('reap', x, y); bits(x, y, 8, ['#74b350', '#ffdf7a']); } else if (k === 'ripe') { snd('ripe', x, y); pop(x, y - 0.6, '', '', 'yam', 1.6); }
+    else if (k === 'lob') { snd('lob', x, y); const [a, b] = String(v).split(':').map(Number); G.bits.push({ x, y, vx: (a - x) / 0.35, vy: (b - y) / 0.35, c: '#77766f', l: 0.35, g: 0, s: 5 }); setTimeout(() => { if (!G.R) return; snd('boom', a, b); ring(a, b, 1.8, '#e6cba0'); bits(a, b, 18, ['#a9a79b', '#77766f', '#e6cba0'], 4); if (G.me && Math.hypot(G.me.x - a, G.me.y - b) < 6) quake(2.5); }, 330); }
     else if (k === 'skill') { const P = S.pl.find((q) => q.id === who); snd('skill' + v, x, y, 1); if (mine) G.tut.sk = 1; ring(x, y, v === 3 ? 7 : v === 2 ? 9 : 6, ['#ffb03c', '#9af08a', '#d5f2ff', '#ffe27a'][v]); ring(x, y, v === 3 ? 5 : 4, '#fff7e0'); if (v === 0) { quake(5); if (S.mob.some((m) => !Z.MOB[m.k].calm)) SND.play('stun'); } if (P) { P.say = ROLE[v].s + '！'; P.sayT = 1.6; } }
     else if (k === 'heal') { snd('heal', x, y); pop(x, y - 1, '+' + v, '#b8f08a', 'hp'); bits(x, y - 0.5, 8, ['#b8f08a', '#fff7e0']); } else if (k === 'mend') { snd('mend', x, y); bits(x, y, 6, ['#ffe27a', '#d5f2ff']); } else if (k === 'feast') { snd('feast', x, y); pop(x, y - 1.1, '吃飽了', '#ffe27a', 'steak'); bits(x, y - 0.6, 8, ['#ffe27a', '#f79a2e']); }
     else if (k === 'dusk') { SND.play('dusk'); toast(v === 'mammoth' ? '天快黑了，地面在震動…今晚有猛瑪象' : v === 'saber' ? '天快黑了，遠處有低吼…今晚有劍齒虎' : '天快黑了，回營火旁邊', 3400); }
-    else if (k === 'night') { SND.play('night'); G.card = { a: '第 ' + v + ' 夜', b: '守住營火', l: 2.6 }; } else if (k === 'dawn') { SND.play('dawn'); G.card = { a: '第 ' + v + ' 天', b: v === 2 ? '撐過第一晚了' : '', l: 2.8 }; if (v === 2) store.set('tut', 1); } else if (k === 'rain') { SND.play(v === 2 ? 'thunder' : 'rain'); toast(v === 2 ? '暴風雨來了，快躲進草棚' : '下雨了，身體會變冷，火也燒得快', 2600); }
+    else if (k === 'night') { SND.play('night'); G.card = { a: '第 ' + v + ' 夜', b: '守住營火', l: 2.6 }; } else if (k === 'dawn') { SND.play('dawn'); G.card = { a: '第 ' + v + ' 天', b: v === 2 ? '撐過第一晚了' : '', l: 2.8 }; if (v === 2) { store.set('tut', 1); setTimeout(() => tip('dog', '野外看到狗狗，帶 2 個生肉去餵，就會跟著你打架'), 3200); } } else if (k === 'rain') { SND.play(v === 2 ? 'thunder' : 'rain'); toast(v === 2 ? '暴風雨來了，快躲進草棚' : '下雨了，身體會變冷，火也燒得快', 2600); }
     else if (k === 'roar') { SND.play(v + '_cry'); quake(4); toast(Z.MOB[v].n + '出現了', 2200); } else if (k === 'out') { snd('out', x, y); toast('營火熄了，添柴可以再點燃', 2200); }
     else if (k === 'shoo' || k === 'meow') { /* 保留 */ }
     else if (k === 'down') { SND.play('down'); if (!mine) toast(name(who) + '倒下了，快去救人', 2600); } else if (k === 'up') { SND.play('up'); ring(x, y, 1.6, '#b8f08a'); toast(name(who) + '站起來了', 1600); } else if (k === 'gone') { SND.play('gone'); if (!mine) toast(name(who) + '昏過去了，天亮才會醒', 2600); } else if (k === 'wind') { SND.play('wind'); toast('你撐著最後一口氣站起來，今天不能再倒了', 3000); }
@@ -1384,7 +1517,7 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
   pad.addEventListener('pointerdown', (e) => { if (joy.id !== null) return; e.preventDefault(); joy.id = e.pointerId; try { pad.setPointerCapture(e.pointerId); } catch (q) { /* 略過 */ } const b = pad.getBoundingClientRect(); joy.ox = e.clientX; joy.oy = e.clientY; joy.x = joy.y = 0; stick.style.left = e.clientX - b.left + 'px'; stick.style.top = e.clientY - b.top + 'px'; stick.style.opacity = 1; SND.wake(); });
   pad.addEventListener('pointermove', (e) => { if (e.pointerId !== joy.id) return; let x = (e.clientX - joy.ox) / 46, y = (e.clientY - joy.oy) / 46; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } joy.x = x; joy.y = y; knob.style.transform = 'translate(' + x * 36 + 'px,' + y * 36 + 'px)'; });
   const up = (e) => { if (e.pointerId !== joy.id) return; joy.id = null; joy.x = joy.y = 0; rest(); }; ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => pad.addEventListener(t, up));
-  const act = $('act'), press = (v) => { if (v === G.hold) return; if (v && G.build) { ask(['build', G.build]); const D = Z.MAKE[G.build], S = G.R.S; const c = Z.cost(G.build, G.me); if (!Object.keys(c).every((m) => S.inv[m] >= c[m] * 2) || !['wall', 'swall', 'trap'].includes(G.build)) setBuild(''); return; } G.hold = v; G.poke = 1; act.classList.toggle('on', v); };
+  const act = $('act'), press = (v) => { if (v === G.hold) return; if (v && G.build) { ask(['build', G.build]); const D = Z.MAKE[G.build], S = G.R.S; const c = Z.cost(G.build, G.me); if (!Object.keys(c).every((m) => S.inv[m] >= c[m] * 2) || !['wall', 'bwall', 'cwall', 'trap', 'road', 'farm'].includes(G.build)) setBuild(''); return; } G.hold = v; G.poke = 1; act.classList.toggle('on', v); };
   act.addEventListener('pointerdown', (e) => { e.preventDefault(); SND.wake(); try { act.setPointerCapture(e.pointerId); } catch (q) { /* 略過 */ } press(true); }); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => act.addEventListener(t, () => press(false)));
   addEventListener('contextmenu', (e) => { if (!$('hud').hidden) e.preventDefault(); }); addEventListener('gesturestart', (e) => e.preventDefault()); let lastTap = 0; $('hud').addEventListener('touchend', (e) => { if (e.timeStamp - lastTap < 320 && e.cancelable && !e.target.closest('.btn,.sheet')) e.preventDefault(); lastTap = e.timeStamp; }, { passive: false });
   addEventListener('keydown', (e) => { if (/INPUT/.test(e.target.tagName) || $('hud').hidden) return; const k = e.key.toLowerCase(); if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault(); if (key[k]) return; key[k] = 1; if (k === ' ' || k === 'j') press(true); else if (k === 'e') eat(); else if (k === 'r' || k === 'k') useSkill(); else if (k === 'b' || k === 'q') $('craft').hidden ? openCraft() : closeCraft(); else if (k === 'escape') { if (G.build) setBuild(''); else if (!$('craft').hidden) closeCraft(); else menu(); } else if (k >= '1' && k <= '6') ask(['say', k - 1]); });
@@ -1396,22 +1529,31 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
   TALK.forEach((t, i) => { const b = el('button', 'btn', t); b.onclick = () => { ask(['say', i]); $('talk').hidden = true; }; $('talk').append(b); }); $('mini').onclick = () => $('mini').classList.toggle('big'); setBuild('');
 
   /* ================= 製作面板、選單 ================= */
-  let tab = 'm'; const TABS = [['m', '製作'], ['f', '食物']], ORDER = ['axe', 'fire', 'spear', 'hut', 'rain', 'pick', 'wall', 'torch', 'trap', 'coat', 'bow', 'basket', 'fang', 'swall'];
-  const todo = (S) => ORDER.find((k) => Z.open(S, k) && !(Z.MAKE[k].t ? S.tech[k] : S.did[k]) && !(Z.MAKE[k].need && !S.tech[Z.MAKE[k].need]));
-  function openCraft() { if (!G.me || !Z.upright(G.me)) return; if (!$('craft').hidden) return closeCraft(); SND.play('open'); setBuild(''); $('craft').hidden = false; $('talk').hidden = true; G.fresh = 0; drawCraft(); } const closeCraft = () => { if (!$('craft').hidden) SND.play('close'); $('craft').hidden = true; }; $('b-close').onclick = closeCraft;
+  let tab = 'm'; const TABS = [['m', '工具'], ['s', '建築'], ['f', '食物']], GN = { home: '村落', war: '防禦' };
+  const ORDER = ['axe', 'fire', 'spear', 'hut', 'rain', 'totem', 'pick', 'coat', 'tent', 'wall', 'bow', 'torch', 'trap', 'stones', 'farm', 'coop', 'tower', 'well', 'shield', 'barn', 'kiln', 'house', 'bwall', 'sling', 'helm', 'forge', 'sword', 'armor', 'brazier', 'baxe', 'cwall', 'temple', 'basket', 'road'];
+  const own = (S, k) => (Z.MAKE[k].t ? S.tech[k] : S.did[k]);
+  function todo(S) { // 現在最建議做的：先完成升級條件，條件齊了就蓋地標
+    const A1 = Z.AGE[S.age], need = A1.need.filter((x) => Z.MAKE[x] && !own(S, x)); if (A1.mark && Z.open(S, A1.mark)) return A1.mark;
+    const easy = need.find((k) => Z.can(S, k, G.me)) || need.find((k) => !(Z.MAKE[k].c.hide > S.inv.hide)); if (easy) return easy; return ORDER.find((k) => Z.MAKE[k].g !== 'mark' && Z.open(S, k) && !own(S, k) && !(Z.MAKE[k].c.hide > S.inv.hide)) || need[0];
+  }
+  const needText = (x) => (x.slice(0, 3) === 'day' ? '撐到第 ' + x.slice(3) + ' 天' : Z.MAKE[x].n);
+  function openCraft() { if (!G.me || !Z.upright(G.me)) return; if (!$('craft').hidden) return closeCraft(); SND.play('open'); setBuild(''); $('craft').hidden = false; $('talk').hidden = true; const b0 = todo(G.R.S); if (b0) tab = Z.MAKE[b0].t ? 'm' : 's'; drawCraft(); } const closeCraft = () => { if (!$('craft').hidden) SND.play('close'); $('craft').hidden = true; }; $('b-close').onclick = closeCraft;
   const costRow = (S, k) => { const c = el('div', 'cost'), n = Z.cost(k, G.me); Object.keys(n).forEach((q) => { const s = el('span', S.inv[q] < n[q] ? 'no' : 'ok'); s.append(pic(A.I[q]), Z.ITEM[q] + ' ' + S.inv[q] + '/' + n[q]); c.append(s); }); return c; };
   const begin = (k) => { if (Z.MAKE[k].t) ask(['make', k]); else { closeCraft(); setBuild(k); SND.play('ok'); } };
   function drawCraft() {
     const S = G.R.S, box = $('list'), top = box.scrollTop, tb = $('tabs'); tb.textContent = ''; TABS.forEach(([k, n]) => { const b = el('button', '', n); b.setAttribute('aria-pressed', String(k === tab)); b.onclick = () => { tab = k; SND.play('tab'); drawCraft(); $('list').scrollTop = 0; }; tb.append(b); }); box.textContent = '';
     if (tab === 'f') { let n = 0; Object.keys(Z.FOOD).forEach((k) => { if (!S.inv[k]) return; n++; const [a, w, h] = Z.FOOD[k], d = el('div', 'it'), m = el('div'); d.append(pic(A.I[k])); m.append(el('h3', '', Z.ITEM[k] + ' × ' + S.inv[k]), el('p', '', [a ? '飽 +' + a : '', w ? '水 +' + w : '', h ? '血 ' + (h > 0 ? '+' : '') + h : ''].filter(Boolean).join('　') + (k === 'meat' || k === 'fish' ? '，烤過更好' : ''))); const b = el('button', 'btn', k === 'water' ? '喝' : '吃'); b.onclick = () => ask(['eat', k]); d.append(m, b); box.append(d); }); if (!n) box.append(el('p', '', '還沒有食物。白天去採莓果、椰子，或打野雞和螃蟹。')); }
     else {
-      const card = (k, cls) => { const D = Z.MAKE[k], d = el('div', 'it' + cls), m = el('div'); d.append(pic(A.icon(k))); m.append(el('h3', '', D.n), el('p', '', D.d), costRow(S, k)); const b = el('button', 'btn hot', D.t ? '做' : '蓋'); b.disabled = !Z.can(S, k, G.me); b.onclick = () => begin(k); d.append(m, b); return d; };
-      const best = todo(S), L = Object.keys(Z.MAKE).filter((k) => Z.open(S, k) && k !== best && !(Z.MAKE[k].t && S.tech[k]) && !(Z.MAKE[k].need && !S.tech[Z.MAKE[k].need])); L.sort((a, b) => Z.can(S, b, G.me) - Z.can(S, a, G.me));
-      if (best) { box.append(el('p', 'sec', '建議先做這個')); box.append(card(best, ' top')); } if (L.length) { box.append(el('p', 'sec', '也可以做')); L.forEach((k) => box.append(card(k, ''))); }
-      const nx = Z.STAGE[S.stage + 1]; if (nx) box.append(el('div', 'it lock', nx[1])); const own = Object.keys(S.tech).filter((k) => Z.MAKE[k]); if (own.length) box.append(el('div', 'it lock', '已經有：' + own.map((k) => Z.MAKE[k].n).join('、')));
+      const card = (k, cls) => { const D = Z.MAKE[k], d = el('div', 'it' + cls), m = el('div'); d.append(pic(A.icon(k))); m.append(el('h3', '', D.n + (D.at === S.age && D.at > 0 && !own(S, k) ? '（新）' : '')), el('p', '', D.d), costRow(S, k)); const b = el('button', 'btn hot', D.t ? '做' : '蓋'); b.disabled = !Z.can(S, k, G.me); b.onclick = () => begin(k); d.append(m, b); return d; };
+      const A1 = Z.AGE[S.age], best = todo(S), kind = tab === 'm' ? 't' : 's';
+      if (A1.mark) { const k = A1.mark, site = S.st.some((q) => q.k === k), ready = Z.open(S, k), d = el('div', 'it age'), m = el('div'), c = el('div', 'chk'); d.append(pic(A.icon(k))); m.append(el('h3', '', '升級到' + Z.AGE[S.age + 1].n), el('p', '', site ? '地基打好了，大家一起按住「動手蓋」' : ready ? '條件齊了，可以蓋' + Z.MAKE[k].n + '（' + Z.MAKE[k].d + '）' : '達成下面的條件，就能蓋' + Z.MAKE[k].n)); if (!ready && !site) A1.need.forEach((x) => { const y = Z.met(S, x); c.append(el('span', y ? 'y' : '', (y ? '完成　' : '還沒　') + needText(x))); }); m.append(ready ? costRow(S, k) : c); d.append(m); if (ready) { const b = el('button', 'btn hot', '蓋'); b.disabled = !Z.can(S, k, G.me); b.onclick = () => begin(k); d.append(b); } box.append(d); }
+      const L = Object.keys(Z.MAKE).filter((k) => Z.MAKE[k][kind] && Z.MAKE[k].g !== 'mark' && Z.open(S, k) && !(Z.MAKE[k].t && S.tech[k]) && k !== best); const rank = (k) => (Z.can(S, k, G.me) ? 0 : 2) + (own(S, k) ? 1 : 0) - Z.MAKE[k].at * 0.1; L.sort((a, b) => rank(a) - rank(b));
+      if (best && Z.MAKE[best][kind] && Z.MAKE[best].g !== 'mark') { box.append(el('p', 'sec', '建議先做這個')); box.append(card(best, ' top')); }
+      if (kind === 't') { if (L.length) box.append(el('p', 'sec', '也可以做')); L.forEach((k) => box.append(card(k, ''))); const have = ORDER.filter((k) => Z.MAKE[k].t && S.tech[k]); if (have.length) box.append(el('div', 'it lock', '已經有：' + have.map((k) => Z.MAKE[k].n).join('、'))); }
+      else ['home', 'war'].forEach((q) => { const M1 = L.filter((k) => Z.MAKE[k].g === q); if (M1.length) box.append(el('p', 'sec', GN[q])); M1.forEach((k) => box.append(card(k, ''))); });
     } box.scrollTop = top;
   }
-  const HOW = ['左邊拖曳移動。右邊大按鈕會自動變成採集、攻擊、喝水、添柴或救人，按住就會一直做。', '畫面上方的提示會告訴你下一步，黃色箭頭會帶路。提示變成橘色時，點一下就能製作。', '四條狀態：血沒了會倒地，飽和水用「吃喝」補，暖要靠營火。', '背包和工具全隊共用，一個人做好，大家都能用。', '每個人都有大招，按下去之後要等一下才能再用。', '隊友倒地時，站到旁邊按住「救人」。來不及救，天亮會醒過來。全員倒下就結束。'];
+  const HOW = ['左邊拖曳移動。右邊大按鈕會自動變成採集、攻擊、喝水、添柴或救人，按住就會一直做。', '畫面上方的提示會告訴你下一步，黃色箭頭會帶路。提示變成橘色時，點一下就能製作。', '四條狀態：血沒了會倒地，飽和水用「吃喝」補，暖要靠營火。', '背包和工具全隊共用，一個人做好，大家都能用。', '每個時代有一座地標。達成條件、蓋好地標，就會進入下一個時代，學會更多東西。', '野外的狗狗，餵 2 個生肉就會跟著你，幫你打野獸。', '每個人都有大招，按下去之後要等一下才能再用。', '隊友倒地時，站到旁邊按住「救人」。來不及救，天亮會醒過來。全員倒下就結束。'];
   function menu() {
     const v = $('v-menu'); v.textContent = ''; const S = G.R.S; v.append(el('h2', '', G.role === 'solo' ? '選單' : '房間 ' + NET.code)); const bt = (t, f, c) => { const b = el('button', 'btn' + (c || ''), t); b.onclick = () => { SND.play('tap'); f(b); }; v.append(b); return b; }; bt('回到遊戲', () => { $('veil').hidden = true; }, ' hot');
     if (G.role !== 'solo') { bt('傳邀請連結給朋友', invite); const L = G.role === 'host' ? [...NET.links.values()] : NET.host_ ? [NET.host_] : []; if (L.length) v.append(el('p', 'small', L.every((q) => q.p2p) ? '連線方式：手機直連' : '連線方式：經由中繼站，反應會慢一點')); }
@@ -1423,49 +1565,61 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
   /* ================= 抬頭資訊 ================= */
   const BAR = [['hp', '#e23b4a', '血'], ['fo', '#e08a3c', '飽'], ['wa', '#4fb0e0', '水'], ['te', '#f2b63c', '暖']]; BAR.forEach(([k, c, n]) => { const d = el('div'), i = el('i'), b = el('b'); d.id = 'bar-' + k; b.style.setProperty('--c', c); i.append(b); d.append(el('span', '', n), i); $('bars').append(d); });
   function miniBase(M) { const c = A.cv(N, N), g = c.getContext('2d'), C = ['#1d6a8f', '#46adb5', '#efdba3', '#83bf5a', '#4f8f45', '#a3a08f', '#3f93c4']; for (let k = 0; k < N * N; k++) { g.fillStyle = M.n[k] === 1 && M.t[k] === 4 ? '#3f7a3b' : C[M.t[k]]; g.fillRect(k % N, Math.floor(k / N), 1, 1); } return c; }
+  /* 從腳下往外走一遍，箭頭只指向真的走得到的東西 */
+  function reach() {
+    const c = G.seek.reach, t = performance.now(), P = G.me, R = G.R; if (c && t - c.t < 900) return c.D; const D = c ? c.D : new Int16Array(N * N), Q = [Math.floor(P.y) * N + Math.floor(P.x)]; D.fill(-1); D[Q[0]] = 0;
+    for (let i = 0; i < Q.length && D[Q[i]] < 70; i++) for (const d of [1, -1, N, -N]) { const j = Q[i] + d; if (D[j] !== -1) continue; D[j] = -2; if (Z.blocked(R, j % N, Math.floor(j / N), false)) continue; D[j] = D[Q[i]] + 1; Q.push(j); }
+    G.seek.reach = { t, D }; return D;
+  }
+  const walk = (D, k) => { let b = 1e9; for (const d of [0, 1, -1, N, -N]) { const v = D[k + d]; if (v >= 0 && v < b) b = v; } return b; };
   /* 找最近的東西，給箭頭用；每半秒重找一次 */
   function near(what) {
     const c = G.seek[what], t = performance.now(), P = G.me, R = G.R, S = R.S; if (c && t - c.t < 500) return c.p; let ok, p = null, bd = 1e9;
-    if (what === 'fire' || what === 'rain') S.st.forEach((q) => { if (q.k !== what || (what === 'rain' && q.f < 1)) return; const d = Math.hypot(q.x + 0.5 - P.x, q.y + 0.5 - P.y); if (d < bd) { bd = d; p = { x: q.x + 0.5, y: q.y + 0.5 }; } });
+    if (what === 'fire' || what === 'rain') S.st.forEach((q) => { if (what === 'fire' ? !Z.isFire(q) : !((q.k === 'rain' || q.k === 'well') && q.f >= 1)) return; const d = Math.hypot(q.x + 0.5 - P.x, q.y + 0.5 - P.y); if (d < bd) { bd = d; p = { x: q.x + 0.5, y: q.y + 0.5 }; } });
     else if (what === 'game') S.mob.forEach((m) => { if (!Z.MOB[m.k].calm) return; const d = Math.hypot(m.x - P.x, m.y - P.y); if (d < bd) { bd = d; p = { x: m.x, y: m.y }; } });
-    else { if (what === 'pond') ok = (k) => R.M.t[k] === Z.POND; else { const L = { wood: S.tech.axe ? [1, 5, 6] : [5, 6], stone: S.tech.pick ? [4, 7] : [7], food: [2, 3] }[what] || []; ok = (k) => { const id = Z.nodeAt(R, k); return id && L.includes(id) && !Z.empty(R, k); }; }
-      for (let k = 0; k < N * N; k++) { const d = Math.hypot((k % N) + 0.5 - P.x, Math.floor(k / N) + 0.5 - P.y); if (d < bd && ok(k)) { bd = d; p = { x: (k % N) + 0.5, y: Math.floor(k / N) + 0.5 }; } } }
+    else { if (what === 'pond') ok = (k) => R.M.t[k] === Z.POND; else { const L = { wood: S.tech.axe ? [1, 5, 6] : [5, 6], stone: S.tech.pick ? [4, 7] : [7], seed: [8], clay: [9], copper: [10], food: [2, 3] }[what] || []; ok = (k) => { const id = Z.nodeAt(R, k); return id && L.includes(id) && !Z.empty(R, k); }; }
+      const D = reach(); for (let k = N; k < N * N - N; k++) { const d = walk(D, k) + Math.hypot((k % N) + 0.5 - P.x, Math.floor(k / N) + 0.5 - P.y) * 0.1; if (d < bd && ok(k)) { bd = d; p = { x: (k % N) + 0.5, y: Math.floor(k / N) + 0.5 }; } } }
     G.seek[what] = { t, p }; return p;
   }
   /* 現在最該做的一件事：ic 圖示、t 說明、at 箭頭指向、hand 手指指向、make 點一下就做、warn 緊急 */
   function guide(S) {
-    const P = G.me, I = S.inv, U = G.tut, fire = S.st.filter((q) => q.k === 'fire'), night = Z.isNight(S), learn = S.day === 1 && !store.get('tut', 0), T1 = G.T;
+    const P = G.me, I = S.inv, U = G.tut, fire = S.st.filter(Z.isFire), site = S.st.find((q) => q.p < 1), night = Z.isNight(S), learn = S.day === 1 && !store.get('tut', 0), T1 = G.T;
     if (P.dead) return { ic: 'hp', t: '你昏過去了，天亮會在營地醒來' }; if (P.dn > 0) return { ic: 'hp', t: '等隊友來救你，還有 ' + Math.ceil(P.dn) + ' 秒', warn: 1 };
     const hurt1 = S.pl.find((q) => q !== P && q.on && q.dn > 0); if (hurt1) return { ic: 'hp', t: '去救' + hurt1.n + '，站到旁邊按住「救人」', at: hurt1, warn: 1, hand: T1 && T1.k === 'rev' ? 'act' : '' };
-    if (G.build) return { ic: G.build, t: Z.MAKE[G.build].wet ? '走到海邊淺灘，按「放下」' : '走到空地，按「放下」', hand: learn ? 'act' : '' };
+    if (G.build) return { ic: G.build, t: Z.MAKE[G.build].wet ? '走到海邊淺灘，按「放下」' : Z.MAKE[G.build].g === 'mark' ? '在營地旁選個好位置，按「放下」' : '走到空地，按「放下」', hand: learn ? 'act' : '' };
     if (P.wa < 24) return I.water || I.coco ? { ic: 'wa', t: '口渴了，按「吃喝」', hand: 'eat', warn: 1 } : { ic: 'wa', t: '口渴了，跟著箭頭去喝水', at: near('rain') || near('pond'), warn: 1 };
     if (P.fo < 24) return Object.keys(Z.FOOD).some((k) => k !== 'water' && I[k]) ? { ic: 'fo', t: '餓了，按「吃喝」', hand: 'eat', warn: 1 } : { ic: 'fo', t: '餓了，跟著箭頭去找食物', at: near('food') || near('game'), warn: 1 };
     if (P.te < 28 && fire.length) return { ic: 'te', t: fire.some(Z.lit) ? '好冷，回到營火旁邊' : '好冷，回去添柴生火', at: near('fire'), warn: 1 };
-    if (fire.length && (night || S.t > Z.DAY - 18)) { const f = near('fire'), d = f ? Math.hypot(f.x - P.x, f.y - P.y) : 0, low = fire.every((q) => q.f < 30); return low ? { ic: 'te', t: I.wood ? '營火快熄了，快去添柴' : '營火快熄了，先去找木頭', at: I.wood ? f : near('wood'), warn: 1 } : { ic: 'fire', t: d > 6 ? '天黑了，回到營火旁邊' : learn ? '野獸來了就靠近按住大按鈕，看到驚嘆號快退開' : '守住營火，等到天亮', at: d > 6 ? f : null }; }
-    if (learn && U.mv < 2.2) return { ic: 'hand', t: '拖曳左邊的搖桿，走走看', hand: 'stick' };
-    if (learn && !P.s.g && !S.tech.axe) return { ic: 'wood', t: T1 && T1.k === 'nd' ? '按住右邊的大按鈕，撿起來' : '走到黃色箭頭那裡', at: near('wood'), hand: T1 && T1.k === 'nd' ? 'act' : '' };
+    if (fire.length && (night || S.t > Z.DAY - 18)) { const f = near('fire'), d = f ? Math.hypot(f.x - P.x, f.y - P.y) : 0, low = fire.every((q) => q.k !== 'brazier' && q.f < 30); return low ? { ic: 'te', t: I.wood ? '營火快熄了，快去添柴' : '營火快熄了，先去找木頭', at: I.wood ? f : near('wood'), warn: 1 } : { ic: 'fire', t: d > 6 ? '天黑了，回到營火旁邊' : learn ? '野獸來了就靠近按住大按鈕，看到驚嘆號快退開' : '守住營火，等到天亮', at: d > 6 ? f : null }; }
+    if (learn && U.mv < 2.2 && !S.tech.axe) return { ic: 'hand', t: '拖曳左邊的搖桿，走走看', hand: 'stick' };
+    if (learn && !U.got && !S.tech.axe && !Z.can(S, 'axe', P)) return { ic: 'wood', t: T1 && T1.k === 'nd' ? '按住右邊的大按鈕，撿起來' : '走到黃色箭頭那裡', at: near('wood'), hand: T1 && T1.k === 'nd' ? 'act' : '' };
     if (learn && S.did.fire && !U.sk && !P.sk) return { ic: 'sk' + P.c, t: '試試你的大招「' + ROLE[P.c].s + '」', hand: 'skill' };
     if (learn && S.did.fire && !U.ate && (I.coco || I.berry || I.water)) return { ic: 'eat', t: '會餓也會渴，按「吃喝」補充', hand: 'eat' };
-    const k = todo(S); if (!k) return null; const D = Z.MAKE[k], c = Z.cost(k, P), miss = Object.keys(c).find((m) => I[m] < c[m]);
+    if (site) { const d = Math.hypot(site.x + 0.5 - P.x, site.y + 0.5 - P.y); return { ic: site.k, t: (d > 2 ? '一起去蓋' : '按住大按鈕，蓋') + Z.MAKE[site.k].n + '　' + Math.round(site.p * 100) + '%', at: d > 1.6 ? { x: site.x + 0.5, y: site.y + 0.5 } : null, hand: learn && d <= 1.6 ? 'act' : '' }; }
+    const k = todo(S); if (!k) { const A1 = Z.AGE[S.age], w = A1.need.find((x) => !Z.met(S, x)); return w ? { ic: 'age', t: needText(w) + '，就能蓋' + Z.MAKE[A1.mark].n } : null; } const D = Z.MAKE[k], c = Z.cost(k, P), miss = Object.keys(c).find((m) => I[m] < c[m]);
     if (!miss) return { ic: k, t: '材料夠了，點這裡' + (D.t ? '做' : '蓋') + D.n, make: k, hand: learn ? 'goal' : '' };
-    return { ic: k, t: (k === 'fire' ? '天黑前要蓋好' : D.t ? '做一把' : '蓋一個').replace('做一把', k === 'coat' ? '做一件' : '做一把') + D.n, need: k, at: miss === 'hide' ? null : near(miss), sub: miss === 'hide' ? '打倒野獸會掉獸皮' : '' };
+    return { ic: k, t: (k === 'fire' ? '天黑前要蓋好' : D.g === 'mark' ? '收集材料，蓋' : D.t ? '下一步：做' : '下一步：蓋') + D.n, need: k, at: miss === 'hide' ? null : near(miss), sub: miss === 'hide' ? '晚上的野獸會掉獸皮' : '' };
   }
   let hudAt = 0;
   function hud(force) {
     const now = performance.now(); if (!force && now - hudAt < 160) return; hudAt = now; const R = G.R, S = R.S, P = G.me; if (!P) return;
     BAR.forEach(([k]) => { const d = $('bar-' + k); d.lastChild.firstChild.style.width = Math.max(0, Math.min(100, P[k])) + '%'; d.classList.toggle('low', P[k] < 25); });
-    $('dayn').textContent = '第 ' + S.day + ' 天'; $('clock').firstElementChild.style.left = Math.min(100, (S.t / Z.LEN) * 100) + '%'; const w = Z.weather(S); $('sky').textContent = S.pz ? S.pz + '按了暫停' : w === 2 ? '暴風雨' : w === 1 ? '下雨' : '';
+    $('dayn').textContent = '第 ' + S.day + ' 天'; $('clock').firstElementChild.style.left = Math.min(100, (S.t / Z.LEN) * 100) + '%'; const w = Z.weather(S); $('agen').textContent = Z.AGE[S.age].n; $('wxn').textContent = S.pz ? '　' + S.pz + '按了暫停' : w === 2 ? '　暴風雨' : w === 1 ? '　下雨' : '';
     const mates = $('mates'), L = S.pl.filter((q) => q !== P && q.on), sig = L.map((q) => q.id + q.n).join(); if (mates.dataset.s !== sig) { mates.dataset.s = sig; mates.textContent = ''; L.forEach((q) => { const d = el('div'), i = el('i'); i.append(el('b')); d.append(i, el('span', '', q.n)); d.lastChild.style.color = ['#ffb19c', '#ffc2cf', '#a9dcf5', '#ffe9a0'][q.c]; mates.append(d); }); } L.forEach((q, i) => { mates.children[i].firstChild.firstChild.style.width = Math.max(0, q.hp) + '%'; });
     const q0 = (G.goal = $('intro').hidden ? guide(S) : null), gl = $('goal'), sig0 = q0 ? [q0.ic, q0.t, q0.make, q0.warn, q0.need ? Object.keys(Z.cost(q0.need, P)).map((m) => S.inv[m]).join() : ''].join() : '';
     if (gl.dataset.s !== sig0) { const was = gl.dataset.k; gl.dataset.s = sig0; gl.hidden = !q0; gl.textContent = ''; if (q0) { gl.append(pic(A.icon(q0.ic)), el('span', '', q0.t)); if (q0.need) gl.append(costRow(S, q0.need)); if (q0.sub) gl.append(el('span', 'cost', q0.sub)); gl.className = (q0.make ? 'go' : '') + (q0.warn ? ' warn' : ''); const kk = (q0.make || q0.need || '') + (q0.make ? '!' : '') + q0.ic; if (was !== undefined && was !== kk && !q0.warn) SND.play(q0.make ? 'step' : 'aim'); gl.dataset.k = kk; } }
     const hd = $('hand'), h1 = q0 && $('craft').hidden && $('veil').hidden ? q0.hand : ''; hd.hidden = !h1; if (h1) { const b = { stick, act, goal: gl, skill: $('b-skill'), eat: $('b-eat') }[h1].getBoundingClientRect(); if (joy.id !== null && h1 === 'stick') hd.hidden = true; hd.classList.toggle('drag', h1 === 'stick'); hd.style.left = b.left + b.width * 0.5 - 14 + 'px'; hd.style.top = b.top + b.height * (h1 === 'goal' ? 0.75 : 0.55) + 'px'; }
     const sk = $('b-skill'), cd = Math.ceil(P.sk || 0); if (sk.dataset.c !== P.c + ',' + cd) { if (cd === 0 && sk.dataset.c && !sk.dataset.c.endsWith(',0') && sk.dataset.c[0] === String(P.c)) SND.play('ready'); sk.dataset.c = P.c + ',' + cd; sk.textContent = ''; sk.append(pic(A.I['sk' + P.c]), ROLE[P.c].s); sk.setAttribute('aria-label', '大招 ' + ROLE[P.c].s); sk.classList.toggle('up', !cd); if (cd) { const i = el('i'); i.style.height = (cd / ROLE[P.c].cd) * 100 + '%'; sk.append(i, el('b', '', String(cd))); } }
     [['fo', 'hungry', '飽是 0 會一直扣血，記得吃東西'], ['wa', 'thirsty', '水是 0 會一直扣血，去池塘或用「吃喝」'], ['te', 'cold', '暖是 0 會一直扣血，營火旁邊最暖']].forEach(([a, b, c]) => { const lo = P[a] < 25 && Z.upright(P); if (lo && !G['lo' + a]) { SND.play(b); tip(b, c); } G['lo' + a] = lo; });
-    if (G.inv) { G.inv = 0; const b = $('bag'); b.textContent = ''; Object.keys(Z.ITEM).forEach((k) => { if (!S.inv[k] && !['wood', 'stone'].includes(k)) return; const s = el('span'); s.append(pic(A.I[k]), String(S.inv[k])); s.title = Z.ITEM[k]; s.dataset.k = k; if (S.inv[k] >= Z.CAP) s.style.color = '#ffd98a'; b.append(s); }); if (!$('craft').hidden) drawCraft(); }
+    if (G.inv) { // 最下面一排：材料各自列出，食物和水合成兩格
+      G.inv = 0; const b = $('bag'); b.textContent = ''; const chip = (ic, n, keys, full) => { const s = el('span'); s.append(pic(A.I[ic]), String(n)); s.dataset.k = ' ' + keys.join(' ') + ' '; if (full) s.style.color = '#ffd98a'; b.append(s); };
+      ['wood', 'stone', 'hide', 'seed', 'clay', 'copper'].forEach((k) => { if (S.inv[k] || k === 'wood' || k === 'stone') chip(k, S.inv[k], [k], S.inv[k] >= Z.cap(S)); });
+      const F = Object.keys(Z.FOOD).filter((k) => k !== 'water' && k !== 'coco'), n = F.reduce((q, k) => q + S.inv[k], 0), top = F.filter((k) => S.inv[k]).sort((q, z) => S.inv[z] - S.inv[q])[0]; if (n) chip(top, n, F); const w1 = S.inv.water + S.inv.coco; if (w1) chip(S.inv.water ? 'water' : 'coco', w1, ['water', 'coco']);
+      if (!$('craft').hidden) drawCraft(); }
     if (!$('craft').hidden && !Z.upright(P)) closeCraft();
-    const T1 = Z.target(R, P); G.T = T1; if (G.build && T1 && T1.k === 'rev') setBuild(''); G.tool = !T1 ? '' : T1.k === 'mob' ? (S.tech.bow && T1.d > 2.2 ? 'bow' : S.tech.fang ? 'fang' : S.tech.spear ? 'spear' : S.tech.axe ? 'axe' : '') : T1.k === 'nd' && T1.id === 1 && S.tech.axe ? 'axe' : T1.k === 'nd' && T1.id === 4 && S.tech.pick ? 'pick' : T1.k === 'fish' ? 'spear' : '';
+    const T1 = Z.target(R, P); G.T = T1; if (G.build && T1 && T1.k === 'rev') setBuild(''); G.tool = !T1 ? '' : T1.k === 'mob' ? (S.tech.bow && T1.d > 2.2 ? 'bow' : S.tech.sword ? 'sword' : S.tech.spear ? 'spear' : S.tech.axe ? 'axe' : '') : T1.k === 'nd' && T1.id === 1 && S.tech.axe ? (S.tech.baxe ? 'baxe' : 'axe') : T1.k === 'nd' && (T1.id === 4 || T1.id === 10) && S.tech.pick ? (S.tech.baxe ? 'baxe' : 'pick') : T1.k === 'st' && T1.o.p < 1 ? 'pick' : T1.k === 'fish' ? 'spear' : '';
     const lab = G.build ? '放下' : Z.verb(R, T1) || '行動'; if (lab !== G.lab) { G.lab = lab; act.textContent = lab; act.classList.toggle('dim', lab === '行動'); }
-    const c = $('mini'), m = c.getContext('2d'); m.drawImage(G.miniBase, 0, 0); S.st.forEach((q) => { m.fillStyle = q.k === 'fire' ? '#e8472b' : q.k === 'hut' ? '#ffd75e' : '#5a3826'; m.fillRect(q.x, q.y, q.k === 'fire' ? 2 : 1, q.k === 'fire' ? 2 : 1); }); S.mob.forEach((q) => { if (!Z.MOB[q.k].calm) { m.fillStyle = '#d8324a'; m.fillRect(Math.round(q.x), Math.round(q.y), 2, 2); } }); S.pl.forEach((q) => { if (!q.on || q.dead) return; m.fillStyle = '#2b1c22'; m.fillRect(Math.round(q.x) - 2, Math.round(q.y) - 2, 4, 4); m.fillStyle = q === P ? '#ffffff' : COL[q.c]; m.fillRect(Math.round(q.x) - 1, Math.round(q.y) - 1, 2, 2); });
+    const c = $('mini'), m = c.getContext('2d'); m.drawImage(G.miniBase, 0, 0); S.st.forEach((q) => { if (q.k === 'road') { m.fillStyle = '#d2d0c4'; m.fillRect(q.x, q.y, 1, 1); return; } const g1 = Z.MAKE[q.k].g, z = g1 === 'mark' ? 4 : Z.isFire(q) || Z.ROOF[q.k] ? 3 : 2; m.fillStyle = g1 === 'mark' ? '#ffc94a' : Z.isFire(q) ? '#e8472b' : g1 === 'war' ? '#7a4d2c' : '#ffd98a'; m.fillRect(q.x - (z >> 1), q.y - (z >> 1), z, z); }); S.mob.forEach((q) => { if (!Z.MOB[q.k].calm) { m.fillStyle = '#d8324a'; m.fillRect(Math.round(q.x) - 1, Math.round(q.y) - 1, 3, 3); } else if (q.k === 'dog' && !q.own) { m.fillStyle = '#fff0d8'; m.fillRect(Math.round(q.x), Math.round(q.y), 2, 2); } }); S.pl.forEach((q) => { if (!q.on || q.dead) return; m.fillStyle = '#2b1c22'; m.fillRect(Math.round(q.x) - 3, Math.round(q.y) - 3, 6, 6); m.fillStyle = q === P ? '#ffffff' : COL[q.c]; m.fillRect(Math.round(q.x) - 2, Math.round(q.y) - 2, 4, 4); });
   }
 
   /* ================= 畫面 ================= */
@@ -1484,22 +1638,22 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
   let calmT = 0;
   function noise1(dt, now) { // 依情況決定配樂、環境聲、腳步聲、野獸叫聲
     const S = G.R.S, P = G.me; let coast = 0, fire = 0; if (!P) return; for (let a = 0; a < 8; a++) { const x = Math.floor(P.x + Math.cos(a * 0.785) * 5), y = Math.floor(P.y + Math.sin(a * 0.785) * 5); if (x >= 0 && y >= 0 && x < N && y < N && G.R.M.t[y * N + x] < 2) coast += 0.125; }
-    S.st.forEach((q) => { if (q.k === 'fire' && q.f > 0) fire = Math.max(fire, 1 - Math.hypot(q.x + 0.5 - P.x, q.y + 0.5 - P.y) / 6); }); const night = Z.isNight(S); let foe = 0, big = 0;
-    S.mob.forEach((m) => { const D1 = Z.MOB[m.k], d = Math.hypot(m.x - P.x, m.y - P.y); if (!D1.calm && m.md !== 2) { if (D1.cost > 4 && d < 22) big = 1; if (d < (night ? 12 : 7)) foe = 1; } if (d < 9 && Math.random() < dt * (D1.calm ? 0.07 : 0.1)) snd(m.k + '_cry', m.x, m.y, 0.7); if (m.k === 'mammoth' && m.mv && d < 11) { m.sT = (m.sT || 0) - dt; if (m.sT <= 0) { m.sT = 0.62; snd('stomp', m.x, m.y); if (d < 6) quake(1.6); } } });
+    S.st.forEach((q) => { if (Z.isFire(q) && q.f > 0) fire = Math.max(fire, 1 - Math.hypot(q.x + 0.5 - P.x, q.y + 0.5 - P.y) / 6); }); const night = Z.isNight(S); let foe = 0, big = 0;
+    S.mob.forEach((m) => { const D1 = Z.MOB[m.k], d = Math.hypot(m.x - P.x, m.y - P.y); if (!D1.calm && m.md !== 2) { if (D1.cost > 4 && d < 22) big = 1; if (d < (night ? 12 : 7)) foe = 1; } if (d < 9 && m.at !== 3 && Math.random() < dt * (m.k === 'dog' ? 0.045 : D1.calm ? 0.07 : 0.1)) snd(m.k + '_cry', m.x, m.y, 0.7); if (m.k === 'mammoth' && m.mv && d < 11) { m.sT = (m.sT || 0) - dt; if (m.sT <= 0) { m.sT = 0.62; snd('stomp', m.x, m.y); if (d < 6) quake(1.6); } } });
     if (foe || big) calmT = now + 4000; const war = now < calmT; SND.music(S.ph === 'end' ? 'end' : big ? 'boss' : war ? 'fight' : night ? 'night' : 'day' + (((S.day - 1) % 3) + 1));
     SND.ambient({ coast, night, rain: Z.weather(S), fire: Math.max(0, fire), weak: P.hp < 28 && Z.upright(P) });
-    S.pl.forEach((q) => { if (!q.on || q.dn || q.dead) return; const lx = q.lx === undefined ? q.rx : q.lx, ly = q.ly === undefined ? q.ry : q.ly, d = Math.hypot(q.rx - lx, q.ry - ly); q.lx = q.rx; q.ly = q.ry; if (!d || d > 1) return; q.fs = (q.fs || 0) + d; if (q === P) G.tut.mv += d; if (q.fs < 0.85) return; q.fs = 0; const k = Math.floor(q.ry) * N + Math.floor(q.rx), t = G.R.M.t[k], w = G.R.grid.get(k); snd(w && (w.k === 'wall' || w.k === 'swall') ? 'hop' : t === Z.WET ? 'f_water' : t === Z.SAND ? 'f_sand' : t === Z.ROCKY ? 'f_rock' : 'f_grass', q.rx, q.ry, q === P ? 1 : 0.5); if (t === Z.WET) bits(q.rx, q.ry, 3, ['#d5f2ff'], 1); else if (t === Z.SAND) bits(q.rx, q.ry, 2, ['#f6e7b8'], 0.8); });
+    S.pl.forEach((q) => { if (!q.on || q.dn || q.dead) return; const lx = q.lx === undefined ? q.rx : q.lx, ly = q.ly === undefined ? q.ry : q.ly, d = Math.hypot(q.rx - lx, q.ry - ly); q.lx = q.rx; q.ly = q.ry; if (!d || d > 1) return; q.fs = (q.fs || 0) + d; if (q === P) G.tut.mv += d; if (q.fs < 0.85) return; q.fs = 0; const k = Math.floor(q.ry) * N + Math.floor(q.rx), t = G.R.M.t[k], w = G.R.grid.get(k); snd(w && w.k === 'road' ? 'f_rock' : w && Z.MAKE[w.k].solid === 2 ? 'hop' : t === Z.WET ? 'f_water' : t === Z.SAND ? 'f_sand' : t === Z.ROCKY ? 'f_rock' : 'f_grass', q.rx, q.ry, q === P ? 1 : 0.5); if (t === Z.WET) bits(q.rx, q.ry, 3, ['#d5f2ff'], 1); else if (t === Z.SAND) bits(q.rx, q.ry, 2, ['#f6e7b8'], 0.8); });
     if (S.pl.some((q) => q.dn > 0 && q.rv > 0) && now - (G.rvT || 0) > 230) { G.rvT = now; SND.play('revive'); }
   }
   function title(t) {
-    const box = document.querySelector('.box:not([hidden])').getBoundingClientRect(), top = Math.round((Math.max(H * 0.2, Math.min(H * 0.86, box.top)) * D) / K) + 8; g.setTransform(1, 0, 0, 1, 0, 0); p.r(0, 0, vw, vh, '#efcf94'); A.poster(g, vw, Math.max(top, 60) + 6, calm ? 0 : t);
+    const box = document.querySelector('.box:not([hidden])').getBoundingClientRect(), top = Math.round((Math.max(H * 0.12, Math.min(H * 0.86, box.top)) * D) / K) + 8; g.setTransform(1, 0, 0, 1, 0, 0); p.r(0, 0, vw, vh, '#efcf94'); A.poster(g, vw, Math.max(top, 60) + 6, calm ? 0 : t);
     const cx = Math.round(vw / 2), y = Math.max(top, 60) - 20, pl = [[-40, 2, 2, 1], [-22, -7, 2, 1], [22, -7, 2, -1], [40, 2, 2, -1]]; g.drawImage(A.S.palm[0], cx - 78, y - 46); flip(A.S.palm[1], cx + 42, y - 50, -1); p.e(cx, y + 5, 26, 6, '#ffe3a3'); shadow(cx, y + 6, 8);
     pl.forEach(([x, dy, v, f], i) => { shadow(cx + x, y + dy + 3, 6); flip(A.S.man[i][v][0], cx + x - 9, y + dy - 19 - (calm ? 0 : Math.floor(t * 2 + i * 0.5) % 2), f); }); g.drawImage(A.S.fire, cx - 10, y - 6); g.drawImage(A.S.flame[calm ? 0 : Math.floor(t * 9) % 4], cx - 8, y - 16);
   }
   function move(dt) {
     const R = G.R, P = G.me; if (!P) return; const S = R.S; let x = joy.x, y = joy.y; x += (key.d || key.arrowright ? 1 : 0) - (key.a || key.arrowleft ? 1 : 0); y += (key.s || key.arrowdown ? 1 : 0) - (key.w || key.arrowup ? 1 : 0);
     let l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; l = 1; } P.mv = 0; if (l < 0.18 || !Z.upright(P) || S.pz || S.ph !== 'play') return;
-    let v = 4.15 * Math.max(0.5, l); const k = R.M.t[Math.floor(P.y) * N + Math.floor(P.x)]; if (k === Z.WET) v *= 0.62; const wl = R.grid.get(Math.floor(P.y) * N + Math.floor(P.x)); if (wl && Z.MAKE[wl.k].solid === 2) v *= 0.6; if (P.fo <= 0 || P.wa <= 0) v *= 0.85; P.mv = 1; P.d = Math.abs(x) > Math.abs(y) * 1.05 ? (x < 0 ? 2 : 3) : y < 0 ? 1 : 0; Z.slide(R, P, (x / l) * v * dt, (y / l) * v * dt, 0.27);
+    let v = 4.15 * Math.max(0.5, l); const k = R.M.t[Math.floor(P.y) * N + Math.floor(P.x)]; if (k === Z.WET) v *= 0.62; const wl = R.grid.get(Math.floor(P.y) * N + Math.floor(P.x)); if (wl && Z.MAKE[wl.k].solid === 2) v *= 0.6; else if (wl && wl.k === 'road') v *= 1.35; if (P.fo <= 0 || P.wa <= 0) v *= 0.85; P.mv = 1; P.d = Math.abs(x) > Math.abs(y) * 1.05 ? (x < 0 ? 2 : 3) : y < 0 ? 1 : 0; Z.slide(R, P, (x / l) * v * dt, (y / l) * v * dt, 0.27);
   }
   function draw(t, dt) {
     const R = G.R, S = R.S, M = R.M, P = G.me, look = P && P.dead ? S.pl.find((q) => Z.upright(q)) || P : P || S.pl[0]; if (!look) return;
@@ -1510,25 +1664,29 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       const k = y * N + x, q = M.t[k], px = x * T - X, py = y * T - Y;
       if (q < 2 || q === 6) { const h = Z.hash(x, y, 4), f = (t * 0.35 + h * 7) % 1; if (h < 0.42 && f < 0.5) p.r(px + 2 + Math.floor(h * 20), py + 4 + Math.floor(h * 90) % 8, f < 0.25 ? 6 : 4, 1, q === 0 ? '#3b86ab' : '#a9e0de'); }
-      const id = M.n[k]; if (!id) continue; const off = S.nd[k] && S.nd[k][0] <= 0, sh = G.shake && G.shake.x === x && G.shake.y === y ? (Math.floor(t * 30) % 2 ? 1 : -1) : 0;
+      const id = M.n[k]; if (!id || Z.NODE[id].age > S.age || (R.grid.has(k) && id !== 1)) continue; const off = S.nd[k] && S.nd[k][0] <= 0, sh = G.shake && G.shake.x === x && G.shake.y === y ? (Math.floor(t * 30) % 2 ? 1 : -1) : 0;
       if (off && !Z.NODE[id].stay) { if (id === 1 && !R.grid.has(k)) g.drawImage(A.S.stump, px + 1, py + 3); continue; }
-      if (id === 5) g.drawImage(A.S.twig, px - 1 + sh, py + 1); else if (id === 6) g.drawImage(A.S.drift, px - 2 + sh, py + 3); else if (id === 7) g.drawImage(A.S.pebble, px + sh, py + 3); else L.push([y * T + 15, 0, id, px + sh, py, off, x, y, k]);
+      if (id === 5) g.drawImage(A.S.twig, px - 1 + sh, py + 1); else if (id === 6) g.drawImage(A.S.drift, px - 2 + sh, py + 3); else if (id === 7) g.drawImage(A.S.pebble, px + sh, py + 3); else if (id === 8) g.drawImage(A.S.grain, px + sh, py - 3); else if (id === 9) g.drawImage(A.S.claylump, px - 1 + sh, py + 2); else L.push([y * T + 15, 0, id, px + sh, py, off, x, y, k]);
     }
-    S.st.forEach((q) => { const px = q.x * T - X, py = q.y * T - Y; if (px < -40 || py < -40 || px > vw + 40 || py > vh + 40) return; if (q.k === 'trap') g.drawImage(A.S.trap, px - 1, py + 1); else L.push([q.y * T + (q.k === 'hut' ? 17 : 15), 1, q, px, py]); });
+    S.st.forEach((q) => { const px = q.x * T - X, py = q.y * T - Y; if (px < -56 || py < -40 || px > vw + 56 || py > vh + 72) return; if (q.k === 'trap') g.drawImage(A.S.trap, px - 1, py + 1); else if (q.k === 'road') g.drawImage(A.S.road[Math.floor(Z.hash(q.x, q.y, 6) * 4)], px, py); else if (q.k === 'farm') g.drawImage(A.S.farm[Math.min(4, Math.floor(q.f * 4))], px - 1, py - 1); else L.push([q.y * T + (Z.ROOF[q.k] ? 17 : 15), 1, q, px, py]); });
     S.mob.forEach((m) => L.push([m.ry * T + 3, 2, m])); S.pl.forEach((q) => { if (q.on && !q.dead) L.push([q.ry * T + 3, 3, q]); }); L.sort((a, b) => a[0] - b[0]);
     const mx = P ? P.rx * T - X : 0, my = P ? P.ry * T - Y : 0;
     for (const e of L) {
       if (e[1] === 0) {
         const [, , id, px, py, off, x, y] = e; if (id === 1 || id === 2) { shadow(px + 8, py + 13, 9); const s = id === 1 ? A.S.tree[Z.hash(x, y, 8) > 0.5 ? 1 : 0] : A.S.palm[off ? 1 : 0], hide = P && Math.abs(mx - px - 8) < 15 && my < py + 12 && my > py - 24; if (hide) g.globalAlpha = 0.5; g.drawImage(s, px + 8 - (id === 1 ? 17 : 19), py + 16 - s.height); g.globalAlpha = 1; }
-        else if (id === 3) { shadow(px + 8, py + 13, 7); g.drawImage(A.S.bush[off ? 1 : 0], px - 2, py - 2); } else { shadow(px + 8, py + 13, 8); g.drawImage(A.S.rock[Z.hash(x, y, 8) > 0.5 ? 1 : 0], px - 3, py - 3); }
+        else if (id === 3) { shadow(px + 8, py + 13, 7); g.drawImage(A.S.bush[off ? 1 : 0], px - 2, py - 2); } else { shadow(px + 8, py + 13, 8); g.drawImage(id === 10 ? A.S.ore : A.S.rock[Z.hash(x, y, 8) > 0.5 ? 1 : 0], px - 3, py - 3); }
       } else if (e[1] === 1) {
         const [, , q, px, py] = e, D1 = Z.MAKE[q.k]; const pp = q.pop > 0; if (pp) { q.pop = Math.max(0, q.pop - dt * 3.2); const u = 1 - q.pop, k1 = 1 + Math.sin(u * 9) * 0.28 * (1 - u), k2 = u < 0.25 ? 0.4 + u * 2.4 : 2 - k1; g.save(); g.translate(px + 8, py + 16); g.scale(k1, k2); g.translate(-px - 8, -py - 16); }
         if (q.k === 'fire') { g.drawImage(A.S.fire, px - 2, py + 1); if (q.f > 0) { g.drawImage(A.S.flame[(fr + q.i) % 4], px, py - (q.f > 45 ? 9 : 6), 16, q.f > 45 ? 20 : 15); q.c.forEach((c, i) => g.drawImage(A.I[c[0]], px - 8 + i * 9, py - 12)); } p.r(px, py + 17, 16, 3, '#2b1c22'); p.r(px + 1, py + 18, Math.round(14 * Math.min(1, q.f / 100)), 1, q.f < 30 ? '#ff5a4a' : '#ffb03c'); }
-        else if (q.k === 'hut') { shadow(px + 8, py + 14, 20); g.drawImage(A.S.hut, px - 16, py - 27); } else if (q.k === 'rain') g.drawImage(A.S.rain[q.f >= 1 ? 1 : 0], px - 2, py - 9); else if (q.k === 'basket') g.drawImage(A.S.basket[q.f >= 1 ? 1 : 0], px - 2, py); else g.drawImage(A.S[q.k], px - 1, py - 9);
-        if (D1.fix && q.h < D1.hp - 1) { p.r(px, py - 13, 16, 3, '#2b1c22'); p.r(px + 1, py - 12, Math.max(1, Math.round((14 * q.h) / D1.hp)), 1, '#9ad16f'); } if ((q.k === 'rain' || q.k === 'basket') && q.f >= 1) for (let i = 0; i < Math.floor(q.f); i++) p.r(px + 2 + i * 3, py + 15, 2, 2, q.k === 'rain' ? '#9fdcf7' : '#ffe27a'); if (pp) g.restore();
+        else if (q.k === 'rain') g.drawImage(A.S.rain[q.f >= 1 ? 1 : 0], px - 2, py - 9); else if (q.k === 'basket') g.drawImage(A.S.basket[q.f >= 1 ? 1 : 0], px - 2, py);
+        else { const v = A.S[q.k], s = Array.isArray(v) ? v[q.f >= 1 ? 1 : 0] : v, w1 = s.width, h1 = s.height, bx = px + 8 - Math.round(w1 / 2) + (q.sh > 0 ? (Math.floor(t * 40) % 2 ? 1 : -1) : 0), by = py + (D1.solid === 2 ? 17 : 18) - h1; q.sh = Math.max(0, (q.sh || 0) - dt); if (w1 > 20) shadow(px + 8, py + 14, Math.round(w1 * 0.42));
+          const hide = P && h1 > 30 && !Z.ROOF[q.k] && Math.abs(mx - px - 8) < w1 * 0.42 && my < py + 8 && my > by + 8;
+          if (q.p < 1) { const cut1 = Math.round(h1 * (1 - q.p)); g.globalAlpha = 0.28; g.drawImage(s, bx, by); g.globalAlpha = 1; if (cut1 < h1) g.drawImage(s, 0, cut1, w1, h1 - cut1, bx, by + cut1, w1, h1 - cut1); [0, w1 - 2].forEach((d) => p.r(bx + d, by + Math.max(0, cut1 - 6), 2, h1 - Math.max(0, cut1 - 6), '#a9743f')); if (cut1 > 2 && cut1 < h1) p.r(bx, by + cut1 - 2, w1, 2, '#d8b082'); p.r(px - 10, py + 20, 36, 5, '#2b1c22'); p.r(px - 9, py + 21, Math.round(34 * q.p), 3, '#ffc94a'); }
+          else { if (hide) g.globalAlpha = 0.5; g.drawImage(s, bx, by); g.globalAlpha = 1; } if (q.k === 'brazier') { g.drawImage(A.S.flame[(fr + q.i) % 4], px, by - 14); q.c.forEach((c, i) => g.drawImage(A.I[c[0]], px - 8 + i * 9, by - 20)); } if (q.k === 'forge' && !(q.p < 1) && !calm && Math.random() < dt * 5) G.bits.push({ x: q.x + 0.5 + (Math.random() - 0.5) * 0.4, y: q.y - 2.2, vx: 0.2, vy: -0.9, g: 0, c: '#8d8b80', l: 1.1, s: 3 }); }
+        if (D1.fix && q.h < D1.hp - 1) { p.r(px, py - 13, 16, 3, '#2b1c22'); p.r(px + 1, py - 12, Math.max(1, Math.round((14 * q.h) / D1.hp)), 1, '#9ad16f'); } if (Z.YIELD[q.k] && q.k !== 'farm' && q.f >= 1) for (let i = 0; i < Math.floor(q.f); i++) p.r(px + i * 3, py + 17, 2, 2, Z.YIELD[q.k][0] === 'water' ? '#9fdcf7' : '#ffe27a'); if (q.k === 'farm' && q.f >= 1 && !calm) g.drawImage(A.I.yam, px, py - 12 - Math.round(Math.abs(Math.sin(t * 3)) * 3)); if (pp) g.restore();
       } else if (e[1] === 2) {
-        const m = e[2], D1 = Z.MOB[m.k], s0 = A.S[m.k][m.mv ? fr % 2 : 0], s = m.fl > 0.07 ? A.flash(s0) : s0, px = Math.round(m.rx * T - X), py = Math.round(m.ry * T - Y) + 4; m.fl = Math.max(0, (m.fl || 0) - dt); m.h0 = Math.max(m.h0 || 0, m.h, D1.hp); shadow(px, py - 1, Math.round(s.width * 0.36)); const jx = m.fl > 0 ? (Math.floor(t * 40) % 2 ? 2 : -2) : m.at === 1 ? m.d * -2 : 0;
-        flip(s, px - Math.round(s.width / 2) + jx, py - s.height + 1, m.d); if (m.at === 2) { for (let i = 0; i < 3; i++) { const a = t * 5 + i * 2.1; g.drawImage(A.S.star, Math.round(px + Math.cos(a) * 9 - 3), Math.round(py - s.height - 2 + Math.sin(a) * 3 - 3)); } } else if (m.at) { p.r(px - 1, py - s.height - 8, 3, 5, '#ff4a3a'); p.r(px - 1, py - s.height - 2, 3, 2, '#ff4a3a'); } if (m.h < m.h0 && !D1.calm) { const w = D1.cost > 4 ? 36 : 16; p.r(px - w / 2, py - s.height - 3, w, 3, '#2b1c22'); p.r(px - w / 2 + 1, py - s.height - 2, Math.max(1, Math.round(((w - 2) * m.h) / m.h0)), 1, '#ff5a4a'); }
+        const m = e[2], D1 = Z.MOB[m.k], s0 = m.k === 'dog' ? A.S.dogs[m.i % 4][m.at === 3 ? 2 : m.mv ? fr % 2 : 0] : A.S[m.k][m.mv ? fr % 2 : 0], s = m.fl > 0.07 ? A.flash(s0) : s0, px = Math.round(m.rx * T - X), py = Math.round(m.ry * T - Y) + 4; m.fl = Math.max(0, (m.fl || 0) - dt); m.h0 = Math.max(m.h0 || 0, m.h, D1.hp); shadow(px, py - 1, Math.round(s.width * 0.36)); const jx = m.fl > 0 ? (Math.floor(t * 40) % 2 ? 2 : -2) : m.at === 1 ? m.d * -2 : 0;
+        flip(s, px - Math.round(s.width / 2) + jx, py - s.height + 1, m.d); if (m.k === 'dog') { const O = m.own && S.pl.find((z) => z.id === m.own); if (O) p.r(px + (m.d < 0 ? -4 : 2), py - 8, 3, 2, COL[O.c]); else if (P && !S.mob.some((z) => z.own === uid) && Math.hypot(m.x - P.x, m.y - P.y) < 6) g.drawImage(A.I.meat, px - 8, py - s.height - 17 - (calm ? 0 : Math.round(Math.abs(Math.sin(t * 3)) * 3))); if (m.at === 3) p.r(px + 2 + Math.floor(t * 2) % 3 * 2, py - 14 - Math.floor(t * 2) % 3 * 2, 3, 1, '#fff7e0'); } else if (m.at === 2) { for (let i = 0; i < 3; i++) { const a = t * 5 + i * 2.1; g.drawImage(A.S.star, Math.round(px + Math.cos(a) * 9 - 3), Math.round(py - s.height - 2 + Math.sin(a) * 3 - 3)); } } else if (m.at) { p.r(px - 1, py - s.height - 8, 3, 5, '#ff4a3a'); p.r(px - 1, py - s.height - 2, 3, 2, '#ff4a3a'); } if (m.h < m.h0 && !D1.calm) { const w = D1.cost > 4 ? 36 : 16; p.r(px - w / 2, py - s.height - 3, w, 3, '#2b1c22'); p.r(px - w / 2 + 1, py - s.height - 2, Math.max(1, Math.round(((w - 2) * m.h) / m.h0)), 1, '#ff5a4a'); }
       } else man(e[2], X, Y, t, dt);
     }
     if (G.build && P && Z.upright(P)) { const q = Z.spot(R, P, G.build), px = q.x * T - X, py = q.y * T - Y, s = A.icon(G.build), c = q.ok ? '#c8f08a' : '#ff6a5a'; g.globalAlpha = 0.65; g.drawImage(s, px + 8 - Math.round(s.width / 2), py + 16 - s.height); g.globalAlpha = 1; p.r(px, py, 16, 1, c); p.r(px, py + 15, 16, 1, c); p.r(px, py, 1, 16, c); p.r(px + 15, py, 1, 16, c); }
@@ -1542,7 +1700,7 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
     const k = S.t < Z.DAY - 22 ? 0 : S.t < Z.DAY + 6 ? (S.t - Z.DAY + 22) / 28 : S.t < Z.LEN - 9 ? 1 : (Z.LEN - S.t) / 9, dark = Math.max(k * 0.8, wx === 2 ? 0.34 : wx ? 0.16 : 0);
     if (dark > 0.02) {
       dg.setTransform(1, 0, 0, 1, 0, 0); dg.globalCompositeOperation = 'source-over'; dg.clearRect(0, 0, vw, vh); dg.fillStyle = k > 0.3 ? '#141a45' : '#2a3554'; dg.globalAlpha = dark; dg.fillRect(0, 0, vw, vh); dg.globalCompositeOperation = 'destination-out'; const q = A.pen(dg), glow = (x, y, r) => { dg.globalAlpha = 0.3; q.e(x, y, r, r, '#000'); q.e(x, y, r * 0.8, r * 0.8, '#000'); dg.globalAlpha = 0.45; q.e(x, y, r * 0.6, r * 0.6, '#000'); q.e(x, y, r * 0.4, r * 0.4, '#000'); };
-      S.st.forEach((f) => { if (f.k === 'fire' && f.f > 0) glow(f.x * T + 8 - X, f.y * T + 6 - Y, 66 + Math.min(20, f.f * 0.25) + (calm ? 0 : Math.round(Math.sin(t * 9 + f.i) * 1.5))); }); S.pl.forEach((f) => { if (f.on && !f.dead) glow(Math.round(f.rx * T - X), Math.round(f.ry * T - Y) - 8, S.tech.torch ? 62 : 34); }); g.drawImage(dk, 0, 0); dg.globalAlpha = 1;
+      S.st.forEach((f) => { if (f.k === 'forge' || f.k === 'temple' || f.k === 'kiln') { if (!(f.p < 1)) glow(f.x * T + 8 - X, f.y * T - Y, 40); return; } if (Z.isFire(f) && f.f > 0) glow(f.x * T + 8 - X, f.y * T + 6 - Y, (f.k === 'brazier' ? 88 : 66) + Math.min(20, f.f * 0.25) + (calm ? 0 : Math.round(Math.sin(t * 9 + f.i) * 1.5))); }); S.pl.forEach((f) => { if (f.on && !f.dead) glow(Math.round(f.rx * T - X), Math.round(f.ry * T - Y) - 8, S.tech.torch ? 62 : 34); }); g.drawImage(dk, 0, 0); dg.globalAlpha = 1;
       if (k > 0.4) S.mob.forEach((m) => { if (Z.MOB[m.k].calm) return; const s = A.S[m.k][0], px = Math.round(m.rx * T - X), py = Math.round(m.ry * T - Y) + 4 - s.height, ex = { wolf: [21, 8], boar: [23, 10], saber: [34, 9], mammoth: [52, 18] }[m.k]; p.r(px + (m.d < 0 ? s.width / 2 - ex[0] - 1 : ex[0] - s.width / 2), py + ex[1], 2, 1, '#ffdf4a'); });
     }
     if (wx) { const n = wx === 2 ? 90 : 50, sl = wx === 2 ? 5 : 2; for (let i = 0; i < n; i++) { const h = Z.hash(i, 1, 1), f = (t * (1.3 + h * 0.5) + h * 9) % 1, x = Math.round((Z.hash(i, 2, 1) * (vw + 60) - f * sl * 8 + vw) % (vw + 20)), y = Math.round(f * (vh + 20) - 10); p.l(x, y, x - sl / 2, y + 5, '#cfe8f7'); } if (wx === 2 && !calm && (t * 0.13) % 1 < 0.012) { g.fillStyle = '#ffffff66'; g.fillRect(0, 0, vw, vh); } }
@@ -1551,9 +1709,9 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
   let na = [0, 0]; const store_noarrow = () => { const t = performance.now(); if (t - na[0] > 800) na = [t, store.get('noarrow', 0)]; return na[1]; };
   const VIEW = [0, 1, 2, 2];
   function man(P, X, Y, t, dt) {
-    const wl = G.R.grid.get(Math.floor(P.ry) * N + Math.floor(P.rx)), px = Math.round(P.rx * T - X), py = Math.round(P.ry * T - Y) - (wl && Z.MAKE[wl.k].solid === 2 ? 11 : 0); P.fl = Math.max(0, (P.fl || 0) - dt); let s = A.S.man[P.c][VIEW[P.d]][P.mv && !P.dn ? 1 + (Math.floor(t * 8) % 2) : 0]; if (P.fl > 0.08) s = A.flash(s); shadow(px, py + 1, 6);
-    if (P.dn > 0) { g.save(); g.translate(px, py - 4); g.rotate(-Math.PI / 2); g.drawImage(A.S.man[P.c][0][0], -9, -12); g.restore(); p.r(px - 10, py - 18, 20, 4, '#2b1c22'); p.r(px - 9, py - 17, Math.round(18 * (P.rv > 0 ? P.rv : P.dn / 45)), 2, P.rv > 0 ? '#9ad16f' : '#ff5a4a'); return; }
-    const hold = P === G.me ? G.hold && !G.build : P.in && P.in.h, tl = P === G.me ? G.tool : P.tl; const sg0 = P.sg || 0, act1 = hold && (P !== G.me || G.T); P.sg = act1 ? (sg0 + dt / 0.45) % 1 : 0; const war = tl === 'spear' || tl === 'fang' || (tl === 'axe' && P === G.me && G.T && G.T.k === 'mob'); if (act1 && war && P.sg < sg0 + 1e-9 && (P.sg < sg0 || !sg0)) snd('swing', P.rx, P.ry, P === G.me ? 1 : 0.4); const f = P.d === 2 ? -1 : 1, tool = () => { if (!tl || !A.I[tl] || !hold) return; const a = tl === 'bow' ? 0 : P.sg < 0.5 ? -0.9 + P.sg * 3.6 : 0.9 - (P.sg - 0.5) * 3.6; g.save(); g.translate(px + (P.d < 2 ? 6 : f * 7), py - 5); g.scale(f, 1); g.rotate(a); g.drawImage(A.I[tl], -3, -13); g.restore(); };
+    const wl = G.R.grid.get(Math.floor(P.ry) * N + Math.floor(P.rx)), px = Math.round(P.rx * T - X), py = Math.round(P.ry * T - Y) - (wl && Z.MAKE[wl.k].solid === 2 ? 11 : 0); P.fl = Math.max(0, (P.fl || 0) - dt); const men = A.S.men[G.R.S.tech.armor ? 2 : G.R.S.tech.coat ? 1 : 0]; let s = men[P.c][VIEW[P.d]][P.mv && !P.dn ? 1 + (Math.floor(t * 8) % 2) : 0]; if (P.fl > 0.08) s = A.flash(s); shadow(px, py + 1, 6);
+    if (P.dn > 0) { g.save(); g.translate(px, py - 4); g.rotate(-Math.PI / 2); g.drawImage(men[P.c][0][0], -9, -12); g.restore(); p.r(px - 10, py - 18, 20, 4, '#2b1c22'); p.r(px - 9, py - 17, Math.round(18 * (P.rv > 0 ? P.rv : P.dn / 45)), 2, P.rv > 0 ? '#9ad16f' : '#ff5a4a'); return; }
+    const hold = P === G.me ? G.hold && !G.build : P.in && P.in.h, tl = P === G.me ? G.tool : P.tl; const sg0 = P.sg || 0, act1 = hold && (P !== G.me || G.T); P.sg = act1 ? (sg0 + dt / 0.45) % 1 : 0; const war = tl === 'spear' || tl === 'sword' || (tl === 'axe' && P === G.me && G.T && G.T.k === 'mob'); if (act1 && war && P.sg < sg0 + 1e-9 && (P.sg < sg0 || !sg0)) snd('swing', P.rx, P.ry, P === G.me ? 1 : 0.4); const f = P.d === 2 ? -1 : 1, tool = () => { if (!tl || !A.I[tl] || !hold) return; const a = tl === 'bow' ? 0 : P.sg < 0.5 ? -0.9 + P.sg * 3.6 : 0.9 - (P.sg - 0.5) * 3.6; g.save(); g.translate(px + (P.d < 2 ? 6 : f * 7), py - 5); g.scale(f, 1); g.rotate(a); g.drawImage(A.I[tl], -3, -13); g.restore(); };
     const jx = act1 && P.sg < 0.3 ? [0, 0, -2, 2][P.d] : 0, jy = act1 && P.sg < 0.3 ? [2, -2, 0, 0][P.d] : 0; if (P.d === 1) tool(); flip(s, px - 9 + jx, py - 21 + jy - (hold && !tl && P.sg > 0.5 ? 1 : 0), P.d === 2 ? -1 : 1); if (P.d !== 1) tool(); if (act1 && war && P.sg < 0.42) { const a = A.S.slash[Math.min(2, Math.floor(P.sg / 0.14))]; g.save(); g.translate(px + [0, 0, -7, 7][P.d], py - 9 + [8, -9, 0, 0][P.d]); g.rotate([Math.PI / 2, -Math.PI / 2, Math.PI, 0][P.d]); g.drawImage(a, -13, -13); g.restore(); }
   }
   function words(X, Y, t, dt) {
@@ -1566,7 +1724,7 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
     });
     o.imageSmoothingEnabled = false; const Q = G.goal, P = G.me;
     if (Q && Q.at && P && !store_noarrow()) { const x = sx(Q.at.x), y = sy(Q.at.y); if (x < 10 || x > W - 10 || y < 96 || y > H - 30) { const cx = W / 2, cy = H * 0.47, a = Math.atan2(y - cy, x - cx), r = Math.min(Math.abs((W / 2 - 30) / (Math.cos(a) || 1e-6)), Math.abs((H * 0.2) / (Math.sin(a) || 1e-6))) - (calm ? 0 : Math.abs(Math.sin(t * 4)) * 7), ex = cx + Math.cos(a) * r, ey = cy + Math.sin(a) * r; o.save(); o.translate(ex, ey); o.rotate(a); o.fillStyle = '#2b1c22'; o.beginPath(); o.moveTo(25, 0); o.lineTo(2, -18); o.lineTo(2, 18); o.fill(); o.fillStyle = Q.warn ? '#ff7a5a' : '#ffd75e'; o.beginPath(); o.moveTo(19, 0); o.lineTo(5, -11); o.lineTo(5, 11); o.fill(); o.restore(); label(Math.round(Math.hypot(Q.at.x - P.x, Q.at.y - P.y)) + ' 步', ex - Math.cos(a) * 20, ey - Math.sin(a) * 20 + 5, '#fff7e0', 14); } }
-    G.fly = G.fly.filter((f) => (f.l += dt * 2.1) < 1); if (G.fly.length) { const bg = $('bag'); G.fly.forEach((f) => { const q = (bg.querySelector('[data-k=' + f.ic + ']') || bg).getBoundingClientRect(), x0 = sx(f.x), y0 = sy(f.y), tx = q.left + 11, ty = q.top + 11; for (let i = 0; i < f.n; i++) { const u = Math.max(0, Math.min(1, f.l * 1.35 - i * 0.09)), e = u * u; if (u <= 0 || u >= 1) continue; o.drawImage(A.I[f.ic], x0 + (tx - x0) * e - 12, y0 + (ty - y0) * e - Math.sin(u * 3.14) * 60 - 12, 24, 24); } }); }
+    G.fly = G.fly.filter((f) => (f.l += dt * 2.1) < 1); if (G.fly.length) { const bg = $('bag'); G.fly.forEach((f) => { const q = (bg.querySelector('[data-k*=" ' + f.ic + ' "]') || bg).getBoundingClientRect(), x0 = sx(f.x), y0 = sy(f.y), tx = q.left + 11, ty = q.top + 11; for (let i = 0; i < f.n; i++) { const u = Math.max(0, Math.min(1, f.l * 1.35 - i * 0.09)), e = u * u; if (u <= 0 || u >= 1) continue; o.drawImage(A.I[f.ic], x0 + (tx - x0) * e - 12, y0 + (ty - y0) * e - Math.sin(u * 3.14) * 60 - 12, 24, 24); } }); }
     if (G.bad) { G.bad.l -= dt; if (G.bad.l <= 0 || !P) G.bad = null; else { o.globalAlpha = Math.min(1, G.bad.l * 3); label(G.bad.t, Math.max(100, Math.min(W - 100, sx(P.rx))), sy(P.ry) - 27 * c, '#ffc9a0', 17); o.globalAlpha = 1; } }
     if (G.show) { G.show.l -= dt; if (G.show.l <= 0 || !P) G.show = null; else { const s = A.icon(G.show.ic), u = 1.5 - G.show.l, z = 56 * Math.min(1, u * 5); o.globalAlpha = Math.min(1, G.show.l * 3); o.drawImage(s, sx(P.rx) - z / 2, sy(P.ry) - 30 * c - z - Math.sin(Math.min(1, u * 3) * 1.57) * 14, z, z * (s.height / s.width)); o.globalAlpha = 1; } }
     if (G.card) { const q = G.card; q.l -= dt; if (q.l <= 0) G.card = null; else { const u = Math.min(1, q.l * 2.5, 9), y = H * 0.3; o.globalAlpha = u; o.fillStyle = '#2b1c22c8'; o.fillRect(0, y - 58, W, q.b ? 112 : 84); o.fillStyle = '#ffd98a'; o.fillRect(0, y - 58, W, 4); o.fillRect(0, y + (q.b ? 50 : 22), W, 4); label(q.a, W / 2, y - 4, '#fff7e0', 46); if (q.b) label(q.b, W / 2, y + 30, '#ffd98a', 20); o.globalAlpha = 1; } }
@@ -1576,7 +1734,7 @@ ic('sk0', (p) => { p.e(5, 8, 3, 5, '#fff7e0'); p.r(2, 6, 3, 5, '#e8472b'); [[9, 
   /* ================= 啟動 ================= */
   $('b-host').onclick = () => { SND.wake(); SND.play('tap'); openRoom(null); }; $('b-join').onclick = () => { SND.wake(); SND.play('tap'); $('joinrow').hidden = !$('joinrow').hidden; if (!$('joinrow').hidden) $('codein').focus(); }; $('b-go').onclick = () => enterRoom($('codein').value); $('codein').onkeydown = (e) => { if (e.key === 'Enter') enterRoom($('codein').value); }; $('nick').onkeydown = (e) => { if (e.key === 'Enter') $('nick').blur(); };
   $('b-solo').onclick = () => { SND.wake(); SND.play('tap'); G.role = 'solo'; G.crew = [me()]; launch(null); };
-  $('b-load').onclick = () => { SND.wake(); SND.play('tap'); const q = store.get('saves2', [])[0]; if (!q) return; if (noNet) { const m = me(); G.role = 'solo'; G.crew = [m]; launch(q.S); } else openRoom(q.S); };
+  $('b-load').onclick = () => { SND.wake(); SND.play('tap'); const q = store.get('saves3', [])[0]; if (!q) return; if (noNet) { const m = me(); G.role = 'solo'; G.crew = [m]; launch(q.S); } else openRoom(q.S); };
   $('b-invite').onclick = () => invite($('b-invite')); $('b-start').onclick = () => { SND.wake(); launch(G.load); }; $('b-back').onclick = leave;
   ['pointerdown', 'touchend', 'click'].forEach((t) => addEventListener(t, () => SND.wake(), true)); document.addEventListener('visibilitychange', () => { if (document.hidden) save(); else { NET.kick(); if (G.R) { lockScreen(); G.at = performance.now(); } } }); addEventListener('pagehide', save);
   const noNet = !!(window.claude || /claudeusercontent|claude\.ai/.test(location.hostname)); if (noNet) { $('nonet').hidden = false; $('b-host').hidden = true; $('b-join').hidden = true; $('b-solo').classList.add('hot'); }

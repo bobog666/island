@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>原始部落</title>
+<meta name="claude:search" content="像素風荒島求生合作遊戲，1 到 4 人一起玩。選獵人、巫醫、工匠或廚師，白天採集、做工具、蓋營火和圍牆，晚上抵擋狼、野豬和劍齒虎，蓋起文明地標，從石器時代走到青銅時代，還能收服狗狗一起打架。有 8 位元音樂和音效。Co-op pixel art island survival game for phones, with four roles, crafting, five ages, landmarks, farms, tame dogs and night raids.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#176a78">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="原始部落｜荒島求生">
+<meta property="og:description" content="點開就能一起玩，不用安裝、不用登入。">
+<style>
+/*FONT*/
+:root{color-scheme:light;--ink:#2b1c22;--cream:#f7e7c1;--wood:#5a3826;--dark:#43281d;--ember:#e8572e;--sea:#176a78;--sand:#efcf94;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--sea)}
+body{color:var(--ink);font:16px/1.45 Isle,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:fixed;inset:0}
+canvas{image-rendering:pixelated;display:block}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit;border:0;border-radius:0;margin:0}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid #ffe27a;outline-offset:2px}
+h1,h2,h3,p{margin:0;font-weight:400}
+.pan{background:var(--wood);color:var(--cream);box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink),inset 0 3px 0 #7d5038,inset 0 -3px 0 var(--dark)}
+.btn{min-height:48px;padding:8px 14px 11px;background:var(--cream);color:var(--ink);box-shadow:inset 0 -5px 0 #d8b67c,0 -3px 0 var(--ink),0 3px 0 var(--ink),-3px 0 0 var(--ink),3px 0 0 var(--ink);font-size:18px}
+.btn:active{box-shadow:inset 0 3px 0 #d8b67c,0 -3px 0 var(--ink),0 3px 0 var(--ink),-3px 0 0 var(--ink),3px 0 0 var(--ink);padding:11px 14px 8px}
+.btn.hot{background:var(--ember);color:#fff7e0;box-shadow:inset 0 -5px 0 #b23a1e,0 -3px 0 var(--ink),0 3px 0 var(--ink),-3px 0 0 var(--ink),3px 0 0 var(--ink)}
+.btn:disabled{background:#a48d72;color:#5d4a3c;box-shadow:inset 0 -5px 0 #8a7560,0 -3px 0 var(--ink),0 3px 0 var(--ink),-3px 0 0 var(--ink),3px 0 0 var(--ink);cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#world,#over{position:absolute;left:0;top:0}#over{pointer-events:none;image-rendering:auto}
+#red{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 10px #d8324a,inset 0 0 60px 10px #d8324a;opacity:0}
+#home{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow-y:auto;padding:calc(20px + var(--sat)) 16px calc(16px + var(--sab))}
+#home header{text-align:center;color:#fff7e0;padding-top:min(4vh,40px)}
+#home h1{font-size:clamp(44px,13.5vw,76px);line-height:1.05;text-shadow:0 4px 0 var(--ink),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 -4px 0 var(--ink),4px 4px 0 var(--ink),-4px 4px 0 var(--ink),0 9px 0 var(--ink)}
+#home.room{justify-content:flex-end}#home.room header{display:none}
+#home header p{margin-top:16px;font-size:18px;text-shadow:0 2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
+.box{width:100%;max-width:420px;padding:16px}
+.box h2{font-size:20px;margin-bottom:10px}
+.row{display:flex;gap:12px;align-items:stretch}.row>*{flex:1}
+.gap{display:grid;gap:14px}
+input[type=text]{width:100%;min-height:48px;padding:6px 12px;background:#fff7e0;color:var(--ink);box-shadow:inset 0 4px 0 #d8b67c,0 0 0 3px var(--ink);font-size:18px;-webkit-user-select:text;user-select:text}
+#faces,#crew{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:15px}
+#faces button,#crew button{background:#7d5038;color:var(--cream);box-shadow:0 0 0 3px var(--ink);padding:0 2px 7px;min-height:96px;overflow:hidden;line-height:1.2}
+#faces button[aria-pressed=true],#crew .me{background:#ffd98a;color:var(--ink);box-shadow:0 0 0 3px var(--ink),0 0 0 6px #fff7e0}
+#faces canvas,#crew canvas{width:54px;height:72px;margin:-6px auto 0}
+#crew span{display:block;white-space:nowrap;overflow:hidden}#crew small{display:block;font-size:13px;opacity:.85}#crew .off{background:var(--dark);color:#c9a98a}#crew .off canvas{opacity:.35}
+#roleinfo,.rbox{display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 10px;align-items:center;background:var(--dark);box-shadow:0 0 0 3px var(--ink);padding:9px 11px 11px;font-size:15px;line-height:1.35}#roleinfo canvas,.rbox canvas{width:36px;height:36px;grid-row:span 2}#roleinfo b,.rbox b{font-weight:400;color:#ffd98a}
+.small{font-size:14px;color:#e6cba0}.warn{color:#ffc9a0}
+#code{font-size:44px;letter-spacing:.1em;text-align:center;background:#fff7e0;color:var(--ink);padding:4px 0 8px .1em;box-shadow:0 0 0 3px var(--ink);-webkit-user-select:all;user-select:all}
+#recs{display:grid;gap:4px;font-size:14px;margin-top:4px}
+</style>
+<canvas id="world"></canvas><canvas id="over"></canvas><div id="red"></div>
+
+<main id="home">
+  <header><h1>原始<br>部落</h1><p>荒島求生，1 到 4 人一起玩</p></header>
+  <section class="box pan gap" id="s-start">
+    <label class="gap" style="gap:6px"><span>你的名字</span><input type="text" id="nick" maxlength="8" autocomplete="off" enterkeyhint="done" placeholder="朋友看得到的名字"></label>
+    <div class="gap" style="gap:10px"><span>你的專長</span><div id="faces" role="group" aria-label="選專長"></div><div id="roleinfo"></div></div>
+    <div id="joinrow" class="row" hidden><input type="text" id="codein" maxlength="6" placeholder="房間代碼" autocomplete="off" autocapitalize="characters" aria-label="房間代碼"><button class="btn hot" id="b-go">進房間</button></div>
+    <button class="btn hot" id="b-host">開新的島</button>
+    <div class="row"><button class="btn" id="b-join">加入朋友</button><button class="btn" id="b-solo">自己玩</button></div>
+    <button class="btn" id="b-load" hidden></button>
+    <p class="small warn" id="nonet" hidden>這裡只能自己玩。把遊戲放到 GitHub Pages 後，就能開房間和朋友連線。</p>
+    <div id="recs" class="small"></div>
+  </section>
+  <section class="box pan gap" id="s-room" hidden>
+    <h2 id="roomt">房間代碼</h2>
+    <div id="code"></div>
+    <button class="btn" id="b-invite">傳邀請連結給朋友</button>
+    <div id="crew"></div>
+    <div id="roleroom" class="rbox"></div>
+    <p class="small" id="roomn"></p>
+    <button class="btn hot" id="b-start">出發</button>
+    <button class="btn" id="b-back">離開房間</button>
+  </section>
+  <section class="box pan" id="growing" hidden style="text-align:center;font-size:20px">正在長出一座島…</section>
+</main>
+
+<style>
+#hud{position:absolute;inset:0;pointer-events:none}
+#hud .t{position:absolute;color:#fff7e0;text-shadow:0 2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
+#bars{left:calc(12px + var(--sal));top:calc(10px + var(--sat));display:grid;gap:5px}
+#bars div{display:flex;align-items:center;gap:6px}
+#bars span{width:1em;font-size:15px;line-height:1}#bars i{display:block;width:84px;height:13px;background:#4a2f22;box-shadow:0 0 0 2px var(--ink);position:relative}
+#bars b{position:absolute;inset:0 auto 0 0;background:var(--c);box-shadow:inset 0 3px 0 #ffffff55}
+#bars .low{animation:blink .5s steps(2) infinite}@keyframes blink{50%{opacity:.35}}
+#mates{left:calc(12px + var(--sal));top:calc(104px + var(--sat));display:grid;gap:4px;font-size:14px}
+#mates div{display:flex;align-items:center;gap:6px}#mates i{width:52px;height:7px;background:#4a2f22;box-shadow:0 0 0 2px var(--ink);position:relative;display:block}#mates b{position:absolute;inset:0 auto 0 0;background:#e23b4a}
+#day{top:calc(8px + var(--sat));left:50%;transform:translateX(-50%);text-align:center;font-size:22px;line-height:1.1;white-space:nowrap}
+#clock{width:104px;height:10px;margin:7px auto 0;box-shadow:0 0 0 2px var(--ink);background:linear-gradient(90deg,#ffd75e 0 66.6%,#3d4f8f 66.6%);position:relative}
+#clock b{position:absolute;top:-4px;width:6px;height:18px;margin-left:-3px;background:#fff7e0;box-shadow:0 0 0 2px var(--ink)}
+#sky{font-size:15px;margin-top:5px;line-height:1.25}#agen{color:#ffd98a}
+#side{position:absolute;right:calc(12px + var(--sar));top:calc(10px + var(--sat));display:grid;justify-items:end;gap:10px}
+#mini{width:88px;height:88px;box-shadow:0 0 0 3px var(--ink);pointer-events:auto}
+#mini.big{width:min(76vw,340px);height:min(76vw,340px)}
+.sq{pointer-events:auto;color:var(--ink);width:44px;height:44px;padding:0;background:var(--cream);box-shadow:inset 0 -4px 0 #d8b67c,0 0 0 3px var(--ink);display:grid;place-items:center;font-size:18px}
+#bag{position:absolute;left:0;right:0;bottom:calc(6px + var(--sab));display:flex;justify-content:center;gap:4px 9px;flex-wrap:wrap;padding:0 8px;color:#fff7e0;font-size:16px;text-shadow:0 2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
+#bag span{display:flex;align-items:center;gap:2px}#bag canvas{width:22px;height:22px}
+#goal{position:absolute;left:50%;transform:translateX(-50%);top:calc(112px + var(--sat));max-width:300px;pointer-events:none;display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 8px;align-items:center;text-align:left;font-size:15px;line-height:1.3;padding:7px 10px 9px 8px;background:#2b1c22e6;color:#fff7e0;box-shadow:0 0 0 2px var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+#goal>canvas{width:30px;height:32px;object-fit:contain}#goal .cost{grid-column:2;font-size:15px}#goal .cost .ok{color:#b8f08a}
+#goal.go{pointer-events:auto;background:var(--ember);box-shadow:inset 0 -5px 0 #b23a1e,0 0 0 3px var(--ink);animation:hop .7s steps(2) infinite}#goal.warn{background:#a02a35e6}@keyframes hop{50%{margin-top:-4px}}
+#hand{position:absolute;width:48px;height:48px;pointer-events:none;z-index:3;animation:poke .8s steps(3) infinite alternate}#hand.drag{animation:drag 1.6s ease-in-out infinite}@keyframes poke{to{transform:translate(-7px,-9px)}}@keyframes drag{0%,100%{transform:translateX(-34px)}50%{transform:translateX(34px)}}
+@media(max-width:620px){#goal{left:calc(132px + var(--sal));right:calc(68px + var(--sar));transform:none;width:auto;max-width:none}}
+#toast{position:absolute;left:50%;transform:translateX(-50%);top:clamp(150px,26%,210px);word-break:keep-all;overflow-wrap:anywhere;width:max-content;max-width:88vw;text-align:center;font-size:22px;line-height:1.3;padding:10px 18px 12px;transition:opacity .25s;opacity:0}
+@media(max-width:380px){#bars i{width:66px!important}#clock{width:84px!important}#goal{left:calc(114px + var(--sal))!important}}
+@media(max-height:700px){.hush #goal{visibility:hidden}#toast{top:150px;font-size:19px}}
+@media(max-height:480px){#goal{top:calc(66px + var(--sat))}#toast{top:calc(62px + var(--sat))}#talk{right:calc(190px + var(--sar))!important;bottom:calc(16px + var(--sab))!important;grid-template-columns:auto auto}}
+#pad{position:absolute;left:0;bottom:0;width:56%;height:62%;pointer-events:auto;touch-action:none}
+#stick{position:absolute;width:116px;height:116px;margin:-58px 0 0 -58px;background:#2b1c2255;box-shadow:0 0 0 4px #2b1c2277;clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%)}
+#stick b{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;background:var(--cream);box-shadow:inset 0 -6px 0 #d8b67c;clip-path:polygon(22% 0,78% 0,100% 22%,100% 78%,78% 100%,22% 100%,0 78%,0 22%)}
+#keys{position:absolute;right:calc(16px + var(--sar));bottom:calc(46px + var(--sab));display:grid;grid-template-columns:62px 96px;gap:14px;align-items:end;justify-items:end}
+#b-skill{position:relative;background:#ffd98a;overflow:hidden}#b-skill i{position:absolute;left:0;right:0;bottom:0;background:#2b1c22b0}#b-skill b{position:absolute;inset:0;display:grid;place-items:center;font-weight:400;font-size:24px;color:#fff7e0;text-shadow:0 2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}#b-skill.up{animation:glow 1s steps(2) infinite}@keyframes glow{50%{background:#fff7e0}}
+#keys button{pointer-events:auto;touch-action:none}
+#act{width:96px;height:96px;font-size:22px;line-height:1.15;padding:4px 4px 10px;grid-row:span 2;background:var(--ember);color:#fff7e0;box-shadow:inset 0 -8px 0 #b23a1e,inset 0 4px 0 #ff8a55,0 0 0 4px var(--ink)}
+#act.on{box-shadow:inset 0 6px 0 #b23a1e,0 0 0 4px var(--ink);padding:10px 4px 4px}#act.dim{background:#a8765c;box-shadow:inset 0 -8px 0 #805440,0 0 0 4px var(--ink)}
+.key{color:var(--ink);width:62px;height:58px;padding:0 0 4px;background:var(--cream);box-shadow:inset 0 -5px 0 #d8b67c,0 0 0 3px var(--ink);display:grid;place-items:center;font-size:14px;line-height:1;align-content:center;gap:1px}.key canvas{width:30px;height:30px}
+#talk{position:absolute;right:calc(16px + var(--sar));bottom:calc(196px + var(--sab));display:grid;grid-template-columns:auto auto;gap:10px;justify-items:end}
+#talk .btn{pointer-events:auto;min-height:44px;font-size:16px;padding:4px 12px 8px}
+</style>
+<div id="hud" hidden>
+  <div id="pad"><div id="stick"><b></b></div></div>
+  <div id="bars" class="t"></div><div id="mates" class="t"></div>
+  <div id="day" class="t"><span id="dayn"></span><div id="clock"><b></b></div><div id="sky"><span id="agen"></span><span id="wxn"></span></div></div>
+  <div id="side"><canvas id="mini" width="96" height="96" role="img" aria-label="小地圖"></canvas><button class="sq" id="b-menu" aria-label="選單">選單</button></div>
+  <button id="goal" type="button"></button><div id="toast" class="pan" role="status"></div>
+  <div id="bag"></div>
+  <div id="talk" hidden></div>
+  <div id="keys"><button class="key" id="b-skill"></button><button id="act">行動</button><button class="key" id="b-eat"></button><button class="key" id="b-chat" aria-label="喊話"></button><button class="key" id="b-make"></button></div>
+  <canvas id="hand" width="16" height="16" hidden></canvas>
+</div>
+
+<style>
+.sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,520px);max-height:66%;display:flex;flex-direction:column;padding:12px 14px calc(12px + var(--sab))}
+.sheet header{display:flex;gap:10px;align-items:center;margin-bottom:12px}.sheet header h2{flex:1;font-size:20px}
+.tabs{display:flex;gap:10px;margin-bottom:12px}.tabs button{flex:1;min-height:44px;background:var(--dark);color:var(--cream);box-shadow:0 0 0 3px var(--ink)}.tabs button[aria-pressed=true]{background:var(--sand);color:var(--ink)}
+#list{overflow-y:auto;display:grid;gap:10px;padding:3px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--dark);padding:10px;box-shadow:0 0 0 3px var(--ink)}
+.it>canvas{width:44px;height:48px;object-fit:contain}.it h3{font-size:18px}.it p{font-size:14px;color:#e6cba0}
+.cost{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:14px}.cost span{display:flex;align-items:center;gap:3px}.cost canvas{width:20px;height:20px}.cost .no{color:#ff9f8a}
+.it.age{background:#7a3a24;box-shadow:0 0 0 3px var(--ink),0 0 0 6px #ffc94a;margin:3px 3px 4px;grid-template-columns:52px minmax(0,1fr) auto}.it.age>canvas{width:52px;height:64px}.chk{display:grid;gap:1px;font-size:15px;color:#ffcfae}.chk .y{color:#b8f08a}
+.it.top{background:#6b4129;box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--sand);margin:6px 3px 4px}.it.lock{grid-template-columns:minmax(0,1fr);background:none;box-shadow:none;color:#e6cba0;font-size:15px;padding:4px 2px}.sec{font-size:15px;color:#ffd98a;padding-top:4px}
+#intro{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(86vw,340px);padding:16px;text-align:center;z-index:4}#intro>canvas{width:81px;height:108px;margin:-10px auto 0}#intro h2{font-size:28px;color:#ffd98a}#intro #roleinfo2{text-align:left}
+#veil{position:absolute;inset:0;background:#2b1c22b8;display:grid;place-items:center;padding:16px;overflow-y:auto}
+#veil .box{max-height:100%;overflow-y:auto}
+#endn{font-size:40px;line-height:1.1;color:#ffd98a}
+.res{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;align-items:center;background:var(--dark);padding:4px 10px 8px;box-shadow:0 0 0 3px var(--ink)}.res canvas{width:44px;height:58px;grid-row:span 2}.res p{font-size:14px;color:#e6cba0}
+#lost{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:min(88vw,360px);padding:16px;text-align:center}
+.how{font-size:15px;line-height:1.55;display:grid;gap:6px}
+</style>
+<section id="craft" class="sheet pan" hidden><header><h2>製作</h2><button class="sq" id="b-close" aria-label="關閉">關</button></header><div class="tabs" id="tabs"></div><div id="list"></div></section>
+<div id="intro" class="pan gap" hidden></div>
+<div id="lost" class="pan gap" hidden><p id="lostn"></p><button class="btn hot" id="b-take" hidden>由我接手繼續</button></div>
+<div id="veil" hidden><section class="box pan gap" id="v-menu"></section><section class="box pan gap" id="v-end" hidden></section></div>
+<!--SCRIPTS-->
+</body>
+</html>
